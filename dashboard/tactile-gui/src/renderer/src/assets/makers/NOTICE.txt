@@ -1,0 +1,12 @@
+Maker logos
+
+- orca.png: ORCA Dexterity logo from https://www.orcahand.com/logo-dark.png (site header), downloaded
+  2026-10-28 and scaled to 48 px height.
+- dh-robotics.png: DH Robotics logo from https://en.dh-robotics.com/wp-content/themes/dh-robotics/images/logo-white-en.png
+  (site header, white on transparent), downloaded 2026-10-28, recoloured to #141414 with the original alpha
+  for a light background and scaled to 84 px height.
+- dobot.svg: Dobot logo, the inline SVG in the site header of https://www.dobot-robots.com/ (header-logo), copied
+  2026-11-04 with fill #141414 added for a light background (the site colours it by CSS).
+
+All are trademarks of their owners, used only to label the presets in this internal app. Check the owners'
+terms before any external distribution.

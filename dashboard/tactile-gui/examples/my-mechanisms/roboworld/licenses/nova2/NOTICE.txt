@@ -1,0 +1,9 @@
+Dobot Nova 2 model assets
+Source: https://github.com/Dobot-Arm/DOBOT_6Axis_ROS2_V4
+Commit: ec201c40d5db63185a3593ec9c39f80fe25aa527
+Upstream paths: dobot_rviz/urdf/nova2_robot.urdf, dobot_rviz/meshes/nova2/*.STL
+Files: the URDF and seven visual STL meshes (base_link, Link1-Link6), preserved byte-for-byte.
+License: MIT (LICENSE in this folder, copied from the repository root).
+The application's MIT declaration does not relicense these model assets.
+This is a display model for the GUI (S15P31C105-221); dimensions and joint
+calibration against the arm used by the team are unverified.

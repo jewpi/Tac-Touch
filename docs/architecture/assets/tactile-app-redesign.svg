@@ -1,0 +1,177 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 1260" width="1600" height="1260" role="img" aria-labelledby="title description">
+  <title id="title">촉각센서 제품 앱 목표 아키텍처</title>
+  <desc id="description">GUI와 MCP는 하나의 Gateway를 통해 같은 앱 API를 사용한다. GUI와 독립된 메인 런처는 백엔드와 등록된 시나리오 프로세스를 관리한다. 시나리오는 단계 이벤트와 그리퍼 요청을 앱에 보내고 로봇암 이동을 직접 실행한다. 백엔드의 그리퍼 명령 모듈이 단계별 명령권과 대기 명령을 관리하며 각 장비의 gripper_cmd에 유일하게 발행한다. 기존 gripper_node는 수신한 명령을 자기 그리퍼에 RS485로 쓴다.</desc>
+  <defs>
+    <marker id="arrow" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto-start-reverse" markerUnits="strokeWidth">
+      <path d="M 0 0 L 8 4 L 0 8 Z" fill="#174c72"/>
+    </marker>
+    <marker id="stateArrow" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto-start-reverse" markerUnits="strokeWidth">
+      <path d="M 0 0 L 8 4 L 0 8 Z" fill="#687483"/>
+    </marker>
+    <style>
+      text { font-family: "Noto Sans CJK KR", "Malgun Gothic", "Apple SD Gothic Neo", sans-serif; fill: #172c3e; }
+      .title { font-size: 36px; font-weight: 700; }
+      .subtitle { font-size: 18px; fill: #40576a; }
+      .section { font-size: 23px; font-weight: 700; }
+      .group-title { font-size: 17px; font-weight: 700; fill: #214967; }
+      .label { font-size: 17px; font-weight: 700; }
+      .detail { font-size: 14px; fill: #41586c; }
+      .note { font-size: 15px; fill: #41586c; }
+      .wire-label { font-size: 14px; fill: #31546e; }
+      .lane { fill: #fff; stroke: #d4dfe8; stroke-width: 1.5; }
+      .runtime { fill: #edf5fb; stroke: #a5c5dd; stroke-width: 1.5; }
+      .node { fill: #fff; stroke: #bccddd; stroke-width: 1.5; }
+      .node-accent { fill: #e5f1f9; stroke: #8bb5d1; stroke-width: 1.5; }
+      .wire { fill: none; stroke: #174c72; stroke-width: 2.3; stroke-linejoin: round; }
+      .state-wire { fill: none; stroke: #687483; stroke-width: 1.8; stroke-dasharray: 5 4; stroke-linejoin: round; }
+      .bus { fill: none; stroke: #809bb0; stroke-width: 1.5; stroke-linejoin: round; }
+    </style>
+  </defs>
+
+  <rect width="1600" height="1260" fill="#f4f8fb"/>
+  <path d="M 46 39 H 88" stroke="#246f9c" stroke-width="5" stroke-linecap="round"/>
+  <text class="title" x="46" y="84">촉각센서 제품 앱 목표 아키텍처</text>
+  <text class="subtitle" x="46" y="118">메인 런처 · 단일 헤드리스 백엔드 · 이벤트 인계 · 앱의 단일 그리퍼 발행</text>
+  <rect x="1360" y="52" width="194" height="37" rx="18.5" fill="#e1edf6"/>
+  <text class="group-title" x="1457" y="77" text-anchor="middle">목표 구조 · 설계안</text>
+
+  <rect class="lane" x="46" y="149" width="1508" height="151" rx="14"/>
+  <text class="section" x="73" y="184">프로세스 실행 관리 · GUI 없이 실행</text>
+  <path class="state-wire" d="M 470 237 H 620" marker-start="url(#stateArrow)" marker-end="url(#stateArrow)"/>
+  <path class="state-wire" d="M 470 247 H 520 V 205 H 1078 V 237 H 1120" marker-start="url(#stateArrow)" marker-end="url(#stateArrow)"/>
+  <text class="detail" x="738" y="196">기동·종료 요청 / 종료 상태</text>
+  <rect class="node-accent" x="74" y="211" width="396" height="61" rx="8"/>
+  <text class="label" x="90" y="236">메인 런처</text>
+  <text class="detail" x="90" y="258">백엔드·등록 시나리오의 실행과 종료 감지</text>
+  <rect class="node" x="620" y="217" width="350" height="55" rx="8"/>
+  <text class="label" x="637" y="240">앱 백엔드 프로세스</text>
+  <text class="detail" x="637" y="260">센서·보정·기록·공용 API</text>
+  <rect class="node" x="1120" y="211" width="396" height="61" rx="8"/>
+  <text class="label" x="1137" y="236">등록 시나리오 프로세스</text>
+  <text class="detail" x="1137" y="258">hold.py 등 · 실행 ID와 단계 이벤트</text>
+  <text class="note" x="74" y="289">GUI·MCP는 공용 API로 실행을 요청한다. ROS 장비 드라이버는 외부에서 기동한 장비에 연결한다.</text>
+
+  <g transform="translate(0 180)">
+  <rect class="lane" x="46" y="149" width="1508" height="464" rx="14"/>
+  <text class="section" x="73" y="187">앱 운영과 센서 데이터</text>
+  <path class="wire" d="M 1160 180 H 1190" marker-end="url(#arrow)"/>
+  <text class="detail" x="1202" y="185">데이터·명령</text>
+  <path class="state-wire" d="M 1330 180 H 1360" marker-end="url(#stateArrow)"/>
+  <text class="detail" x="1372" y="185">장비 상태</text>
+
+  <rect class="runtime" x="377" y="208" width="809" height="367" rx="12"/>
+  <text class="group-title" x="403" y="238">앱 백엔드 · GUI 없이 실행</text>
+  <path class="wire" d="M 286 252 H 335 V 268 H 403" marker-start="url(#arrow)" marker-end="url(#arrow)"/>
+  <path class="wire" d="M 286 322 H 352 V 303 H 403" marker-start="url(#arrow)" marker-end="url(#arrow)"/>
+  <path class="wire" d="M 638 285 H 672" marker-start="url(#arrow)" marker-end="url(#arrow)"/>
+  <path class="bus" d="M 886 319 V 350 M 515 382 V 350 H 1038 V 382 M 778 350 V 382"/>
+  <text class="wire-label" x="898" y="342">공용 API 호출·상태 전달</text>
+
+  <path class="wire" d="M 286 408 H 403" marker-end="url(#arrow)"/>
+  <path class="wire" d="M 286 474 H 331 V 445 H 403" marker-end="url(#arrow)"/>
+  <path class="wire" d="M 286 540 H 350 V 482 H 403" marker-end="url(#arrow)"/>
+  <text class="wire-label" x="304" y="398">포트 A</text>
+  <text class="wire-label" x="339" y="436">포트 B</text>
+  <path class="wire" d="M 629 440 H 665" marker-end="url(#arrow)"/>
+  <path class="wire" d="M 893 440 H 926" marker-end="url(#arrow)"/>
+  <path class="wire" d="M 515 501 V 537 H 665" marker-end="url(#arrow)"/>
+  <path class="state-wire" d="M 1230 443 H 1208 V 537 H 1156" marker-end="url(#stateArrow)"/>
+  <path class="state-wire" d="M 1156 528 H 1171 V 297 H 1106" marker-end="url(#stateArrow)"/>
+
+  <rect class="node" x="74" y="225" width="212" height="54" rx="8"/>
+  <text class="label" x="90" y="248">GUI</text>
+  <text class="detail" x="90" y="269">연결·프로필 편집·상태</text>
+  <rect class="node" x="74" y="295" width="212" height="54" rx="8"/>
+  <text class="label" x="90" y="318">MCP 도구</text>
+  <text class="detail" x="90" y="339">GUI 동작 확인 후 공개</text>
+
+  <rect class="node" x="74" y="381" width="212" height="54" rx="8"/>
+  <text class="label" x="90" y="403">센서 A</text>
+  <text class="detail" x="90" y="424">장치 ID A · 일반 49열 CSV</text>
+  <rect class="node" x="74" y="447" width="212" height="54" rx="8"/>
+  <text class="label" x="90" y="469">센서 B</text>
+  <text class="detail" x="90" y="490">장치 ID B · Motion</text>
+  <rect class="node" x="74" y="513" width="212" height="54" rx="8"/>
+  <text class="label" x="90" y="535">센서 제품 프로필</text>
+  <text class="detail" x="90" y="556">채널·축·센서 위치·회전</text>
+
+  <rect class="node-accent" x="403" y="252" width="235" height="67" rx="8"/>
+  <text class="label" x="420" y="277">Gateway 하나</text>
+  <text class="detail" x="420" y="300">기존 공통 메시지 · 장치별 source</text>
+  <rect class="node-accent" x="672" y="252" width="434" height="67" rx="8"/>
+  <text class="label" x="689" y="277">공용 앱 API</text>
+  <text class="detail" x="689" y="300">장치 연결·배정·기록·보정·시나리오 이벤트</text>
+
+  <rect class="node" x="403" y="382" width="226" height="119" rx="8"/>
+  <text class="label" x="420" y="411">장치별 연결·정규화</text>
+  <text class="detail" x="420" y="436">장치 ID·포트·연결 세대</text>
+  <text class="detail" x="420" y="459">입력별 파서와 팁 프로필</text>
+  <text class="detail" x="420" y="482">공통 센서 프레임 생성</text>
+  <rect class="node" x="665" y="382" width="228" height="119" rx="8"/>
+  <text class="label" x="682" y="411">센서와 장비 배정</text>
+  <text class="detail" x="682" y="436">제품 팁 → 장착 기구</text>
+  <text class="detail" x="682" y="459">→ 대상 그리퍼</text>
+  <text class="detail" x="682" y="482">설치 설정에 팁 장착 자세</text>
+  <rect class="node" x="926" y="382" width="230" height="119" rx="8"/>
+  <text class="label" x="943" y="411">감지·보정</text>
+  <text class="detail" x="943" y="436">배정된 입력에서 보정량 계산</text>
+  <text class="detail" x="943" y="459">앱 명령 모듈에 내부 호출</text>
+  <text class="detail" x="943" y="482">수신부터 계산까지 내부 호출</text>
+  <rect class="node" x="665" y="518" width="228" height="38" rx="8"/>
+  <text class="detail" x="682" y="542">정본 기록·재생 · 축약 전 수신</text>
+  <rect class="node" x="926" y="518" width="230" height="38" rx="8"/>
+  <text class="detail" x="943" y="542">ROS 상태 어댑터 · 장비별 구독</text>
+  <rect class="node" x="1230" y="402" width="286" height="81" rx="8"/>
+  <text class="label" x="1247" y="428">로봇 A·B 상태</text>
+  <text class="detail" x="1247" y="453">장비별 토픽 · 관절과 그리퍼 상태</text>
+  <text class="note" x="74" y="599">센서 A의 CH0과 센서 B의 CH0은 출처로 구분한다. 연결·만료 상태는 장비별로 관리한다.</text>
+
+  <rect class="lane" x="46" y="634" width="1508" height="402" rx="14"/>
+  <text class="section" x="73" y="676">앱의 그리퍼 명령권과 ROS 발행 경로</text>
+
+  <path class="wire" d="M 292 752 H 348 V 727 H 402" marker-end="url(#arrow)"/>
+  <path class="wire" d="M 292 854 H 369 V 743 H 402" marker-start="url(#arrow)" marker-end="url(#arrow)"/>
+  <path class="wire" d="M 718 793 H 808" marker-end="url(#arrow)"/>
+  <path class="wire" d="M 718 880 H 808" marker-end="url(#arrow)"/>
+  <path class="wire" d="M 1100 793 H 1257" marker-end="url(#arrow)"/>
+  <path class="wire" d="M 1100 880 H 1257" marker-end="url(#arrow)"/>
+  <text class="wire-label" x="1154" y="784">RS485 A</text>
+  <text class="wire-label" x="1154" y="871">RS485 B</text>
+  <path class="wire" d="M 175 889 V 960 H 1257" marker-end="url(#arrow)"/>
+  <text class="wire-label" x="1022" y="950">선택한 로봇암의 ROS 제어 서비스</text>
+
+  <rect class="node" x="74" y="721" width="218" height="62" rx="8"/>
+  <text class="label" x="90" y="746">감지·보정 모듈</text>
+  <text class="detail" x="90" y="768">내부 호출로 보정 명령 요청</text>
+  <rect class="node" x="74" y="821" width="218" height="68" rx="8"/>
+  <text class="label" x="90" y="848">등록 시나리오</text>
+  <text class="detail" x="90" y="871">앱 API 요청·이벤트 / 인계 확인</text>
+
+  <rect class="node-accent" x="402" y="709" width="316" height="220" rx="10"/>
+  <text class="label" x="420" y="739">앱의 그리퍼 명령 모듈</text>
+  <path d="M 420 752 H 700 M 420 837 H 700" stroke="#aac5d8" stroke-width="1"/>
+  <text class="detail" x="420" y="785">장비별 소유자·인계 세대·대기 큐</text>
+  <text class="label" x="420" y="810">/robot_a/gripper_cmd</text>
+  <text class="detail" x="420" y="872">앱 ROS 어댑터가 유일하게 발행</text>
+  <text class="label" x="420" y="897">/robot_b/gripper_cmd</text>
+
+  <rect class="node-accent" x="808" y="757" width="292" height="72" rx="8"/>
+  <text class="label" x="826" y="786">기존 gripper_node A</text>
+  <text class="detail" x="826" y="809">명령 수신 · 외부 장비 드라이버</text>
+  <rect class="node-accent" x="808" y="844" width="292" height="72" rx="8"/>
+  <text class="label" x="826" y="873">기존 gripper_node B</text>
+  <text class="detail" x="826" y="896">명령 수신 · 외부 장비 드라이버</text>
+  <rect class="node" x="1257" y="763" width="259" height="60" rx="8"/>
+  <text class="label" x="1274" y="790">그리퍼 A</text>
+  <text class="detail" x="1274" y="812">자기 장비에 쓰기</text>
+  <rect class="node" x="1257" y="850" width="259" height="60" rx="8"/>
+  <text class="label" x="1274" y="877">그리퍼 B</text>
+  <text class="detail" x="1274" y="899">자기 장비에 쓰기</text>
+  <rect class="node" x="1257" y="932" width="259" height="56" rx="8"/>
+  <text class="label" x="1274" y="955">로봇암 A·B</text>
+  <text class="detail" x="1274" y="977">모든 이동은 시나리오가 실행</text>
+
+  <text class="note" x="74" y="1013">파지·인계 완료 → 앱 보정 → 놓기 준비·인계 완료 → 시나리오 해제. 명령권 전환과 대기 큐 정리는 앱에서 처리한다.</text>
+  </g>
+</svg>

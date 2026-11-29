@@ -1,0 +1,9 @@
+DH Robotics AG95 model assets
+Source: https://github.com/DH-Robotics/dh_gripper_ros
+Commit: f59f9c2f4bc8eb116448b1d798791424bf64e337
+Upstream path: dh_robotics_ag95_gripper/dh_robotics_ag95_description
+Files: expanded URDF and five visual STL meshes, preserved byte-for-byte.
+Upstream package.xml declares BSD; a separate license text was not found.
+The application's MIT declaration does not relicense these model assets.
+This is a local visualization test; physical dimensions, sensing and motion
+calibration remain unverified. Confirm asset license notices before distribution.

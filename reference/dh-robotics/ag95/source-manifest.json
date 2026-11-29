@@ -1,0 +1,58 @@
+{
+  "repository": "https://github.com/DH-Robotics/dh_gripper_ros",
+  "commit": "f59f9c2f4bc8eb116448b1d798791424bf64e337",
+  "retrieved_on": "2026-10-27",
+  "package": "dh_robotics_ag95_description",
+  "files": [
+    {
+      "path": "meshes/visual/base_link.STL",
+      "bytes": 915884,
+      "git_blob_sha1": "057dd54b4cf753a2c4a855a3ffce43572e05392d"
+    },
+    {
+      "path": "meshes/visual/crank_Link.STL",
+      "bytes": 67284,
+      "git_blob_sha1": "1ec09b19137e21e7c72753c6d2fbfc94a559ab40"
+    },
+    {
+      "path": "meshes/visual/distal_phalanx_Link.STL",
+      "bytes": 383384,
+      "git_blob_sha1": "ff8048c7099c416365491bfd5f7356e80b001fae"
+    },
+    {
+      "path": "meshes/visual/proximal_phalanx_Link.STL",
+      "bytes": 90584,
+      "git_blob_sha1": "60d2715c8047da8aad14dff690a8612cae973b88"
+    },
+    {
+      "path": "meshes/visual/rod_Link.STL",
+      "bytes": 56584,
+      "git_blob_sha1": "40d534c6c44b217f177626a12fdd5df93f74b65c"
+    },
+    {
+      "path": "package.xml",
+      "bytes": 537,
+      "git_blob_sha1": "219e39efe71b8c4be328333b1c47c9dcaf5af52d"
+    },
+    {
+      "path": "urdf/dh_robotics_ag95.urdf",
+      "bytes": 17739,
+      "git_blob_sha1": "76a0521db704b221756f846b737269fbcf00585a"
+    },
+    {
+      "path": "urdf/dh_robotics_ag95_gripper.transmission.xacro",
+      "bytes": 3433,
+      "git_blob_sha1": "295b1fc03064a397ddab6fa3ee82ad24166193a3"
+    },
+    {
+      "path": "urdf/dh_robotics_ag95_gripper.urdf.xacro",
+      "bytes": 15451,
+      "git_blob_sha1": "01283b395430fc560e34c4d89ef7fc706d59d5e0"
+    },
+    {
+      "path": "urdf/dh_robotics_ag95_gripper.xacro",
+      "bytes": 1565,
+      "git_blob_sha1": "ada5bb9cd7a705b69fb33a2a423f54c25c8ca2b0"
+    }
+  ]
+}

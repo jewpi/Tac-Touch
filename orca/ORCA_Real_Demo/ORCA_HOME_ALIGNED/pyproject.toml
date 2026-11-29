@@ -1,0 +1,10 @@
+[project]
+name = "myorcacmd"
+version = "0.1.0"
+requires-python = ">=3.13,<3.14"
+dependencies = [
+  "dynamixel-sdk==3.8.4",
+  "pyserial==3.5",
+  "PyYAML==6.0.3",
+  "numpy==2.5.3",
+]

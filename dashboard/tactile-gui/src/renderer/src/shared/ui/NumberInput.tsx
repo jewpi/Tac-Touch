@@ -1,4 +1,4 @@
-// Number field that keeps what is being typed. A controlled <input type="number"> reads "-", "-0."
+// Number field that keeps what is being typed (S15P31C105-221). A controlled <input type="number"> reads "-", "-0."
 // or an emptied field as no number; writing the last value back then wiped the minus sign, so a negative value could
 // not be typed. Here the typed text stays while editing, a value is passed on only when it reads as a number, and
 // leaving the field shows the current value again. Callers may choose a value for an empty field on blur.

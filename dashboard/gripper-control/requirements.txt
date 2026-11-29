@@ -1,0 +1,2 @@
+# Only needed for an explicitly selected physical serial backend.
+pyserial==3.5

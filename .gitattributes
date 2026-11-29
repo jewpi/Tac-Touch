@@ -1,0 +1,29 @@
+* text=auto
+.gitattributes text eol=lf
+.gitignore text eol=lf
+*.md text eol=lf
+*.json text eol=lf
+*.yml text eol=lf
+*.yaml text eol=lf
+*.c text eol=lf
+*.cpp text eol=lf
+*.h text eol=lf
+*.py text eol=lf
+*.ts text eol=lf
+*.tsx text eol=lf
+*.docx binary
+*.png binary
+*.jpg binary
+*.pdf binary
+*.ino -text
+*.txt -text
+
+# 공식 모델 원본의 해시와 줄바꿈 보존
+dashboard/legacy2/Tactile-Touch-GUI/src/assets/orca-v2-left/*.stl -text
+dashboard/legacy2/Tactile-Touch-GUI/src/assets/orca-v2-left/*.urdf -text
+dashboard/legacy2/Tactile-Touch-GUI/src/assets/orca-v2-left/LICENSE -text
+dashboard/legacy2/Tactile-Touch-GUI/src/assets/nova2/*.urdf -text
+dashboard/legacy2/Tactile-Touch-GUI/src/assets/nova2/meshes/** -text
+dashboard/legacy2/Tactile-Touch-GUI/src/assets/nova2/LICENSE -text
+
+# 전시용 MY 기구(S15P31C105-238): 앱이 저장한 URDF와 함께 복사된 공식 메시·고지의 바이트 보존

@@ -1,0 +1,11 @@
+{
+  "name": "project-harness-tools",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=24"
+  },
+  "dependencies": {
+    "mdast-util-from-markdown": "2.1.0"
+  }
+}

@@ -1,0 +1,771 @@
+{
+  "schemaVersion": 1,
+  "source": "synthetic",
+  "config": {
+    "channelCount": 8,
+    "frames": 11,
+    "startTimeMs": 1000,
+    "intervalMs": 10
+  },
+  "frames": [
+    {
+      "timeMs": 1000,
+      "channels": [
+        {
+          "dx": 0,
+          "dy": 0,
+          "frameAvg": 140,
+          "shutter": 36,
+          "iqa": 120,
+          "ok": true
+        },
+        {
+          "dx": 0,
+          "dy": 0,
+          "frameAvg": 141,
+          "shutter": 37,
+          "iqa": 121,
+          "ok": true
+        },
+        {
+          "dx": 0,
+          "dy": 0,
+          "frameAvg": 142,
+          "shutter": 38,
+          "iqa": 122,
+          "ok": true
+        },
+        {
+          "dx": 0,
+          "dy": 0,
+          "frameAvg": 143,
+          "shutter": 39,
+          "iqa": 123,
+          "ok": true
+        },
+        {
+          "dx": 0,
+          "dy": 0,
+          "frameAvg": 144,
+          "shutter": 40,
+          "iqa": 124,
+          "ok": true
+        },
+        {
+          "dx": 0,
+          "dy": 0,
+          "frameAvg": 145,
+          "shutter": 41,
+          "iqa": 125,
+          "ok": true
+        },
+        {
+          "dx": 0,
+          "dy": 0,
+          "frameAvg": 146,
+          "shutter": 42,
+          "iqa": 126,
+          "ok": true
+        },
+        {
+          "dx": 0,
+          "dy": 0,
+          "frameAvg": 147,
+          "shutter": 43,
+          "iqa": 127,
+          "ok": true
+        }
+      ]
+    },
+    {
+      "timeMs": 1010,
+      "channels": [
+        {
+          "dx": 3,
+          "dy": 5,
+          "frameAvg": 140,
+          "shutter": 36,
+          "iqa": 120,
+          "ok": true
+        },
+        {
+          "dx": 6,
+          "dy": 10,
+          "frameAvg": 141,
+          "shutter": 37,
+          "iqa": 121,
+          "ok": true
+        },
+        {
+          "dx": 9,
+          "dy": 15,
+          "frameAvg": 142,
+          "shutter": 38,
+          "iqa": 122,
+          "ok": true
+        },
+        {
+          "dx": 12,
+          "dy": 20,
+          "frameAvg": 143,
+          "shutter": 39,
+          "iqa": 123,
+          "ok": true
+        },
+        {
+          "dx": 15,
+          "dy": 25,
+          "frameAvg": 144,
+          "shutter": 40,
+          "iqa": 124,
+          "ok": true
+        },
+        {
+          "dx": 18,
+          "dy": 30,
+          "frameAvg": 145,
+          "shutter": 41,
+          "iqa": 125,
+          "ok": true
+        },
+        {
+          "dx": 21,
+          "dy": 35,
+          "frameAvg": 146,
+          "shutter": 42,
+          "iqa": 126,
+          "ok": true
+        },
+        {
+          "dx": 24,
+          "dy": 40,
+          "frameAvg": 147,
+          "shutter": 43,
+          "iqa": 127,
+          "ok": true
+        }
+      ]
+    },
+    {
+      "timeMs": 1020,
+      "channels": [
+        {
+          "dx": -7,
+          "dy": -11,
+          "frameAvg": 140,
+          "shutter": 36,
+          "iqa": 120,
+          "ok": true
+        },
+        {
+          "dx": -14,
+          "dy": -22,
+          "frameAvg": 141,
+          "shutter": 37,
+          "iqa": 121,
+          "ok": true
+        },
+        {
+          "dx": -21,
+          "dy": -33,
+          "frameAvg": 142,
+          "shutter": 38,
+          "iqa": 122,
+          "ok": true
+        },
+        {
+          "dx": -28,
+          "dy": -44,
+          "frameAvg": 143,
+          "shutter": 39,
+          "iqa": 123,
+          "ok": true
+        },
+        {
+          "dx": -35,
+          "dy": -55,
+          "frameAvg": 144,
+          "shutter": 40,
+          "iqa": 124,
+          "ok": true
+        },
+        {
+          "dx": -42,
+          "dy": -66,
+          "frameAvg": 145,
+          "shutter": 41,
+          "iqa": 125,
+          "ok": true
+        },
+        {
+          "dx": -49,
+          "dy": -77,
+          "frameAvg": 146,
+          "shutter": 42,
+          "iqa": 126,
+          "ok": true
+        },
+        {
+          "dx": -56,
+          "dy": -88,
+          "frameAvg": 147,
+          "shutter": 43,
+          "iqa": 127,
+          "ok": true
+        }
+      ]
+    },
+    {
+      "timeMs": 1030,
+      "channels": [
+        {
+          "dx": 13,
+          "dy": -17,
+          "frameAvg": 140,
+          "shutter": 36,
+          "iqa": 120,
+          "ok": true
+        },
+        {
+          "dx": 0,
+          "dy": 0,
+          "frameAvg": 141,
+          "shutter": 37,
+          "iqa": 121,
+          "ok": true
+        },
+        {
+          "dx": 0,
+          "dy": 0,
+          "frameAvg": 142,
+          "shutter": 38,
+          "iqa": 122,
+          "ok": true
+        },
+        {
+          "dx": 0,
+          "dy": 0,
+          "frameAvg": 143,
+          "shutter": 39,
+          "iqa": 123,
+          "ok": true
+        },
+        {
+          "dx": 0,
+          "dy": 0,
+          "frameAvg": 144,
+          "shutter": 40,
+          "iqa": 124,
+          "ok": true
+        },
+        {
+          "dx": 0,
+          "dy": 0,
+          "frameAvg": 145,
+          "shutter": 41,
+          "iqa": 125,
+          "ok": true
+        },
+        {
+          "dx": 0,
+          "dy": 0,
+          "frameAvg": 146,
+          "shutter": 42,
+          "iqa": 126,
+          "ok": true
+        },
+        {
+          "dx": 0,
+          "dy": 0,
+          "frameAvg": 147,
+          "shutter": 43,
+          "iqa": 127,
+          "ok": true
+        }
+      ]
+    },
+    {
+      "timeMs": 1040,
+      "channels": [
+        {
+          "dx": 0,
+          "dy": 0,
+          "frameAvg": 140,
+          "shutter": 36,
+          "iqa": 120,
+          "ok": true
+        },
+        {
+          "dx": 26,
+          "dy": -34,
+          "frameAvg": 141,
+          "shutter": 37,
+          "iqa": 121,
+          "ok": true
+        },
+        {
+          "dx": 0,
+          "dy": 0,
+          "frameAvg": 142,
+          "shutter": 38,
+          "iqa": 122,
+          "ok": true
+        },
+        {
+          "dx": 0,
+          "dy": 0,
+          "frameAvg": 143,
+          "shutter": 39,
+          "iqa": 123,
+          "ok": true
+        },
+        {
+          "dx": 0,
+          "dy": 0,
+          "frameAvg": 144,
+          "shutter": 40,
+          "iqa": 124,
+          "ok": true
+        },
+        {
+          "dx": 0,
+          "dy": 0,
+          "frameAvg": 145,
+          "shutter": 41,
+          "iqa": 125,
+          "ok": true
+        },
+        {
+          "dx": 0,
+          "dy": 0,
+          "frameAvg": 146,
+          "shutter": 42,
+          "iqa": 126,
+          "ok": true
+        },
+        {
+          "dx": 0,
+          "dy": 0,
+          "frameAvg": 147,
+          "shutter": 43,
+          "iqa": 127,
+          "ok": true
+        }
+      ]
+    },
+    {
+      "timeMs": 1050,
+      "channels": [
+        {
+          "dx": 0,
+          "dy": 0,
+          "frameAvg": 140,
+          "shutter": 36,
+          "iqa": 120,
+          "ok": true
+        },
+        {
+          "dx": 0,
+          "dy": 0,
+          "frameAvg": 141,
+          "shutter": 37,
+          "iqa": 121,
+          "ok": true
+        },
+        {
+          "dx": 39,
+          "dy": -51,
+          "frameAvg": 142,
+          "shutter": 38,
+          "iqa": 122,
+          "ok": true
+        },
+        {
+          "dx": 0,
+          "dy": 0,
+          "frameAvg": 143,
+          "shutter": 39,
+          "iqa": 123,
+          "ok": true
+        },
+        {
+          "dx": 0,
+          "dy": 0,
+          "frameAvg": 144,
+          "shutter": 40,
+          "iqa": 124,
+          "ok": true
+        },
+        {
+          "dx": 0,
+          "dy": 0,
+          "frameAvg": 145,
+          "shutter": 41,
+          "iqa": 125,
+          "ok": true
+        },
+        {
+          "dx": 0,
+          "dy": 0,
+          "frameAvg": 146,
+          "shutter": 42,
+          "iqa": 126,
+          "ok": true
+        },
+        {
+          "dx": 0,
+          "dy": 0,
+          "frameAvg": 147,
+          "shutter": 43,
+          "iqa": 127,
+          "ok": true
+        }
+      ]
+    },
+    {
+      "timeMs": 1060,
+      "channels": [
+        {
+          "dx": 0,
+          "dy": 0,
+          "frameAvg": 140,
+          "shutter": 36,
+          "iqa": 120,
+          "ok": true
+        },
+        {
+          "dx": 0,
+          "dy": 0,
+          "frameAvg": 141,
+          "shutter": 37,
+          "iqa": 121,
+          "ok": true
+        },
+        {
+          "dx": 0,
+          "dy": 0,
+          "frameAvg": 142,
+          "shutter": 38,
+          "iqa": 122,
+          "ok": true
+        },
+        {
+          "dx": 52,
+          "dy": -68,
+          "frameAvg": 143,
+          "shutter": 39,
+          "iqa": 123,
+          "ok": true
+        },
+        {
+          "dx": 0,
+          "dy": 0,
+          "frameAvg": 144,
+          "shutter": 40,
+          "iqa": 124,
+          "ok": true
+        },
+        {
+          "dx": 0,
+          "dy": 0,
+          "frameAvg": 145,
+          "shutter": 41,
+          "iqa": 125,
+          "ok": true
+        },
+        {
+          "dx": 0,
+          "dy": 0,
+          "frameAvg": 146,
+          "shutter": 42,
+          "iqa": 126,
+          "ok": true
+        },
+        {
+          "dx": 0,
+          "dy": 0,
+          "frameAvg": 147,
+          "shutter": 43,
+          "iqa": 127,
+          "ok": true
+        }
+      ]
+    },
+    {
+      "timeMs": 1070,
+      "channels": [
+        {
+          "dx": 0,
+          "dy": 0,
+          "frameAvg": 140,
+          "shutter": 36,
+          "iqa": 120,
+          "ok": true
+        },
+        {
+          "dx": 0,
+          "dy": 0,
+          "frameAvg": 141,
+          "shutter": 37,
+          "iqa": 121,
+          "ok": true
+        },
+        {
+          "dx": 0,
+          "dy": 0,
+          "frameAvg": 142,
+          "shutter": 38,
+          "iqa": 122,
+          "ok": true
+        },
+        {
+          "dx": 0,
+          "dy": 0,
+          "frameAvg": 143,
+          "shutter": 39,
+          "iqa": 123,
+          "ok": true
+        },
+        {
+          "dx": 65,
+          "dy": -85,
+          "frameAvg": 144,
+          "shutter": 40,
+          "iqa": 124,
+          "ok": true
+        },
+        {
+          "dx": 0,
+          "dy": 0,
+          "frameAvg": 145,
+          "shutter": 41,
+          "iqa": 125,
+          "ok": true
+        },
+        {
+          "dx": 0,
+          "dy": 0,
+          "frameAvg": 146,
+          "shutter": 42,
+          "iqa": 126,
+          "ok": true
+        },
+        {
+          "dx": 0,
+          "dy": 0,
+          "frameAvg": 147,
+          "shutter": 43,
+          "iqa": 127,
+          "ok": true
+        }
+      ]
+    },
+    {
+      "timeMs": 1080,
+      "channels": [
+        {
+          "dx": 0,
+          "dy": 0,
+          "frameAvg": 140,
+          "shutter": 36,
+          "iqa": 120,
+          "ok": true
+        },
+        {
+          "dx": 0,
+          "dy": 0,
+          "frameAvg": 141,
+          "shutter": 37,
+          "iqa": 121,
+          "ok": true
+        },
+        {
+          "dx": 0,
+          "dy": 0,
+          "frameAvg": 142,
+          "shutter": 38,
+          "iqa": 122,
+          "ok": true
+        },
+        {
+          "dx": 0,
+          "dy": 0,
+          "frameAvg": 143,
+          "shutter": 39,
+          "iqa": 123,
+          "ok": true
+        },
+        {
+          "dx": 0,
+          "dy": 0,
+          "frameAvg": 144,
+          "shutter": 40,
+          "iqa": 124,
+          "ok": true
+        },
+        {
+          "dx": 78,
+          "dy": -102,
+          "frameAvg": 145,
+          "shutter": 41,
+          "iqa": 125,
+          "ok": true
+        },
+        {
+          "dx": 0,
+          "dy": 0,
+          "frameAvg": 146,
+          "shutter": 42,
+          "iqa": 126,
+          "ok": true
+        },
+        {
+          "dx": 0,
+          "dy": 0,
+          "frameAvg": 147,
+          "shutter": 43,
+          "iqa": 127,
+          "ok": true
+        }
+      ]
+    },
+    {
+      "timeMs": 1090,
+      "channels": [
+        {
+          "dx": 0,
+          "dy": 0,
+          "frameAvg": 140,
+          "shutter": 36,
+          "iqa": 120,
+          "ok": true
+        },
+        {
+          "dx": 0,
+          "dy": 0,
+          "frameAvg": 141,
+          "shutter": 37,
+          "iqa": 121,
+          "ok": true
+        },
+        {
+          "dx": 0,
+          "dy": 0,
+          "frameAvg": 142,
+          "shutter": 38,
+          "iqa": 122,
+          "ok": true
+        },
+        {
+          "dx": 0,
+          "dy": 0,
+          "frameAvg": 143,
+          "shutter": 39,
+          "iqa": 123,
+          "ok": true
+        },
+        {
+          "dx": 0,
+          "dy": 0,
+          "frameAvg": 144,
+          "shutter": 40,
+          "iqa": 124,
+          "ok": true
+        },
+        {
+          "dx": 0,
+          "dy": 0,
+          "frameAvg": 145,
+          "shutter": 41,
+          "iqa": 125,
+          "ok": true
+        },
+        {
+          "dx": 91,
+          "dy": -119,
+          "frameAvg": 146,
+          "shutter": 42,
+          "iqa": 126,
+          "ok": true
+        },
+        {
+          "dx": 0,
+          "dy": 0,
+          "frameAvg": 147,
+          "shutter": 43,
+          "iqa": 127,
+          "ok": true
+        }
+      ]
+    },
+    {
+      "timeMs": 1100,
+      "channels": [
+        {
+          "dx": 0,
+          "dy": 0,
+          "frameAvg": 140,
+          "shutter": 36,
+          "iqa": 120,
+          "ok": true
+        },
+        {
+          "dx": 0,
+          "dy": 0,
+          "frameAvg": 141,
+          "shutter": 37,
+          "iqa": 121,
+          "ok": true
+        },
+        {
+          "dx": 0,
+          "dy": 0,
+          "frameAvg": 142,
+          "shutter": 38,
+          "iqa": 122,
+          "ok": true
+        },
+        {
+          "dx": 0,
+          "dy": 0,
+          "frameAvg": 143,
+          "shutter": 39,
+          "iqa": 123,
+          "ok": true
+        },
+        {
+          "dx": 0,
+          "dy": 0,
+          "frameAvg": 144,
+          "shutter": 40,
+          "iqa": 124,
+          "ok": true
+        },
+        {
+          "dx": 0,
+          "dy": 0,
+          "frameAvg": 145,
+          "shutter": 41,
+          "iqa": 125,
+          "ok": true
+        },
+        {
+          "dx": 0,
+          "dy": 0,
+          "frameAvg": 146,
+          "shutter": 42,
+          "iqa": 126,
+          "ok": true
+        },
+        {
+          "dx": 104,
+          "dy": -136,
+          "frameAvg": 147,
+          "shutter": 43,
+          "iqa": 127,
+          "ok": true
+        }
+      ]
+    }
+  ]
+}

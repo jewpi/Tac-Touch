@@ -1,0 +1,52 @@
+센서 회귀시험 결과 보고서
+상태: prepared / 모드: prepare / 종료 코드: 0
+제품 코어 호출: 없음 (productCoreInvoked: false)
+대상: python-core / 상태: unavailable / 버전: 미제공 (target_version_not_provided)
+제품 실행 불가 사유: No product sensor byte/parser API has been provided; preparation never substitutes a parser.
+제품 사례: 입력 6개 / 사례 66개 / 실행 0 / 통과 0 / 실패 0 / 건너뜀 미제공 (product_skip_count_not_provided)
+준비 66 / 차단 0
+정책 보류: 고유 입력 행 9 / 시나리오 반복 기대 판정 99 (제품 사례·비교 항목 집계와 별도)
+전송 시나리오 근거: tests/fixtures/sensor-csv/transfer-scenarios.json
+
+입력·전송 시나리오
+- normal-1ch / 1채널 / 11사례
+  입력: tests/fixtures/sensor-csv/normal-1ch.csv / 설정: tests/fixtures/sensor-csv/normal-1ch.config.json / 기대·근거: tests/fixtures/sensor-csv/normal-1ch.expected.json
+  시나리오: lf-whole, lf-boundaries, lf-fixed, lf-multiline, lf-gap, crlf-whole, crlf-boundaries, crlf-fixed, crlf-multiline, crlf-gap, crlf-between
+  상태·사유: prepared / product_not_executed
+- errors-1ch / 1채널 / 11사례
+  입력: tests/fixtures/sensor-csv/errors-1ch.csv / 설정: tests/fixtures/sensor-csv/normal-1ch.config.json / 기대·근거: tests/fixtures/sensor-csv/errors-1ch.expected.json
+  시나리오: lf-whole, lf-boundaries, lf-fixed, lf-multiline, lf-gap, crlf-whole, crlf-boundaries, crlf-fixed, crlf-multiline, crlf-gap, crlf-between
+  상태·사유: prepared / product_not_executed
+- normal-4ch / 4채널 / 11사례
+  입력: tests/fixtures/sensor-csv/normal-4ch.csv / 설정: tests/fixtures/sensor-csv/normal-4ch.config.json / 기대·근거: tests/fixtures/sensor-csv/normal-4ch.expected.json
+  시나리오: lf-whole, lf-boundaries, lf-fixed, lf-multiline, lf-gap, crlf-whole, crlf-boundaries, crlf-fixed, crlf-multiline, crlf-gap, crlf-between
+  상태·사유: prepared / product_not_executed
+- errors-4ch / 4채널 / 11사례
+  입력: tests/fixtures/sensor-csv/errors-4ch.csv / 설정: tests/fixtures/sensor-csv/normal-4ch.config.json / 기대·근거: tests/fixtures/sensor-csv/errors-4ch.expected.json
+  시나리오: lf-whole, lf-boundaries, lf-fixed, lf-multiline, lf-gap, crlf-whole, crlf-boundaries, crlf-fixed, crlf-multiline, crlf-gap, crlf-between
+  상태·사유: prepared / product_not_executed
+- normal-8ch / 8채널 / 11사례
+  입력: tests/fixtures/sensor-csv/normal-8ch.csv / 설정: tests/fixtures/sensor-csv/normal-8ch.config.json / 기대·근거: tests/fixtures/sensor-csv/normal-8ch.expected.json
+  시나리오: lf-whole, lf-boundaries, lf-fixed, lf-multiline, lf-gap, crlf-whole, crlf-boundaries, crlf-fixed, crlf-multiline, crlf-gap, crlf-between
+  상태·사유: prepared / product_not_executed
+- errors-8ch / 8채널 / 11사례
+  입력: tests/fixtures/sensor-csv/errors-8ch.csv / 설정: tests/fixtures/sensor-csv/normal-8ch.config.json / 기대·근거: tests/fixtures/sensor-csv/errors-8ch.expected.json
+  시나리오: lf-whole, lf-boundaries, lf-fixed, lf-multiline, lf-gap, crlf-whole, crlf-boundaries, crlf-fixed, crlf-multiline, crlf-gap, crlf-between
+  상태·사유: prepared / product_not_executed
+
+합성 비교 예제 (제품 실행·합격 수에 포함하지 않음)
+비교 사례: 3 / 통과 2 / 실패 1
+비교 항목: 통과 226 / 실패 1 / 건너뜀 0
+- normal-1ch/lf-whole / 시나리오 lf-whole / 1채널 / passed
+  합성 예제 source: sensor:synthetic-example / 행(1부터): 2
+  입력: tests/fixtures/sensor-csv/normal-1ch.csv / 설정: tests/fixtures/sensor-csv/normal-1ch.config.json / 기대·근거: tests/fixtures/sensor-csv/normal-1ch.expected.json
+- normal-4ch/lf-whole / 시나리오 lf-whole / 4채널 / failed
+  합성 예제 source: sensor:synthetic-example / 행(1부터): 2
+  입력: tests/fixtures/sensor-csv/normal-4ch.csv / 설정: tests/fixtures/sensor-csv/normal-4ch.config.json / 기대·근거: tests/fixtures/sensor-csv/normal-4ch.expected.json
+  fail payload.channels[0].shutter / 기대 channel_id(0부터): 0 / 열(1부터): 5 / 기대: 36 / 실제: 37 / 사유: value_mismatch
+- normal-8ch/lf-whole / 시나리오 lf-whole / 8채널 / passed
+  합성 예제 source: sensor:synthetic-example / 행(1부터): 2
+  입력: tests/fixtures/sensor-csv/normal-8ch.csv / 설정: tests/fixtures/sensor-csv/normal-8ch.config.json / 기대·근거: tests/fixtures/sensor-csv/normal-8ch.expected.json
+
+준비·차단 결과와 합성 비교는 실제 제품의 파싱·수신 시험 완료를 입증하지 않음.
+CSV ok·legacyOk는 read_ok가 아니며, 정책 보류를 통과로 바꾸지 않음.

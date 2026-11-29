@@ -1,0 +1,3 @@
+# ORCA 데모는 SHA-256으로 원본 파일을 검사한다.
+/ORCA_Real_Demo/** -text
+/ORCA_Real_Demo/models/*.npz binary

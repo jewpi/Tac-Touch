@@ -1,0 +1,27 @@
+{
+  "core_session": null,
+  "provenance": {
+    "kind": "synthetic",
+    "reference": "tests/fixtures/sensor-csv/normal-1ch.csv"
+  },
+  "equipment": {
+    "host_os": null,
+    "devices": [
+      {
+        "device_key": "fixture-1ch",
+        "model": null,
+        "source": "sensor:fixture-1ch",
+        "port": null,
+        "device_id": null,
+        "source_profile": "csv",
+        "channel_ids": [0]
+      }
+    ]
+  },
+  "versions": {
+    "code": null,
+    "firmware": null,
+    "configuration": null
+  },
+  "notes": "1채널 고정 합성 CSV를 참조하는 시험 준비 설정 예제다. device_key/source는 논리 입력 식별자이며 실제 장비 연결·바이트 수집·제품 코어 실행을 뜻하지 않는다. OS·장비·버전은 미확인이다."
+}

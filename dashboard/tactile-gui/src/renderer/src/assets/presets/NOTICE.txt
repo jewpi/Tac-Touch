@@ -1,0 +1,12 @@
+Preset thumbnails (160x160 PNG, transparent background)
+
+Rendered by Tactile-Touch-GUI's mechanism view from the model assets merged in S15P31C105-36,
+captured on 2026-10-28. They are derived images of those models and follow their notices:
+- orca-left.png: ORCA v2 left hand official description, MIT
+  (../../../../../legacy2/Tactile-Touch-GUI/src/assets/orca-v2-left/LICENSE).
+- nova2.png: Dobot Nova 2 official description, MIT (../../../../../legacy2/Tactile-Touch-GUI/src/assets/nova2/LICENSE),
+  rendered in tactile-gui's mechanism view on 2026-10-29 (S15P31C105-221).
+
+Re-rendered on 2026-11-13 with a transparent background: the same mechanism-view stage (viewer/stage.ts default
+camera, viewer/robotModel.ts default pose) drawn at 640px in a hidden Electron window, cropped to the model and
+scaled to 160px. The models and their notices are unchanged.

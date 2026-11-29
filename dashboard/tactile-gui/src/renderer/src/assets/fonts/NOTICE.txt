@@ -1,0 +1,5 @@
+Fonts
+
+- SpoqaHanSansNeo-{Regular,Medium,Bold}.woff2: Spoqa Han Sans Neo 3.3.0 (subset) from
+  https://cdn.jsdelivr.net/gh/spoqa/spoqa-han-sans@3.3.0/Subset/SpoqaHanSansNeo/, downloaded 2026-11-04.
+  Licensed under the SIL Open Font License 1.1 (OFL.txt). Used for the top bar and ribbon.

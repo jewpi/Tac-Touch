@@ -1,0 +1,5453 @@
+/* Values from Figma 「Tactile-Touch-GUI 3.0.0 와이어프레임」 (1-1 node 2012:945, 3-3 node 2074:3075).
+   Tokens follow the wireframe design system: TTG color / TTG shape. */
+/* Chrome follows "graphite ink on warm paper": achromatic, flat (1px hairlines, no drop shadows), 10px corners,
+   5% black veil on hover. Status / E-STOP / record / sensor and chart data colors keep their hue. */
+:root {
+  --ink: #0d0d0d;
+  --ink-2: #5d5d5d;
+  --ink-3: #737373; /* 3차 글자: --bg 위 4.74. --bg-2·--chrome·--fill 위 글자는 --ink-2 (D10) */
+  --ink-disabled: #8f8f8f; /* 비활성 글자 (대비 기준 제외) */
+  --bg: #ffffff;
+  --bg-2: #f9f9f9;
+  --chrome: #f2f2f2;
+  --fill: #e6e6e6;
+  --veil: rgba(0, 0, 0, 0.05);
+  --line: rgba(0, 0, 0, 0.1);
+  --line-2: rgba(0, 0, 0, 0.1);
+  --line-strong: rgba(0, 0, 0, 0.15);
+  --line-control: #838383; /* 입력·선택·보조 버튼 경계: 네 바탕 위 3:1 이상 */
+  --grip: #8f8f8f;
+  --icon-strong: var(--ink);
+  --scrim: rgba(0, 0, 0, 0.5);
+  --ok: #21a35c;
+  --warn: #a37a00; /* 상태 점 전용(글자는 --warn-ink): 네 바탕 위 3:1 이상 */
+  --alert: #d92b2b;
+  /* Soft status surfaces and their ink (E-STOP, record pill, warnings), named so dark mode can swap them. */
+  --alert-soft: #fff4f4;
+  --alert-soft-hover: #fff6f6; /* --alert 글자 4.5:1 유지. hover는 테두리로 보인다 */
+  --alert-edge: rgba(217, 43, 43, 0.35);
+  --ok-edge: rgba(31, 122, 77, 0.45); /* 실시간 outline (no data yet) */
+  --alert-ink: #b42323;
+  --rec-soft: #fdecec;
+  --ok-soft: #e9f8ee;
+  --ok-ink: #1f7a4d;
+  --info-soft: #e8f3fe;
+  --info-ink: #1f5bb8;
+  --info-edge: rgba(31, 91, 184, 0.4);
+  --warn-ink: #9a6b00;
+  --accent: #2764e7;
+  --edge-shade: rgb(0 0 0 / 0.12);
+  --edge-shadow: rgb(0 0 0 / 0.22);
+  /* Glass surfaces after the Astryx Neutral theme (meta/astryx, MIT; @astryxdesign/theme-neutral 0.7.16): its page
+     gray with a faint lilac wash (its purple background color at 30%), frosted panels (its
+     surface white at 62%, 90% for floating ones so text behind a menu does not read through), a light edge and its three shadow steps. --bg/--bg-2/--chrome/--fill
+     stay opaque; the glass rules at the end of this file turn control faces (fields, chips, buttons) see-through
+     too (--glass-control/--glass-well), so guiQa's token contrast does not cover text on them. */
+  --page: #f1f1f1;
+  --page-wash-2: rgb(247 213 255 / 0.3);
+  --surface: rgb(255 255 255 / 0.62);
+  --surface-strong: rgb(255 255 255 / 0.9);
+  --surface-edge: #f2f2f2;
+  --shadow-low: 0 2px 4px rgb(0 0 0 / 5%), 0 4px 8px rgb(0 0 0 / 10%);
+  --shadow-med: 0 2px 4px rgb(0 0 0 / 5%), 0 4px 12px rgb(0 0 0 / 10%);
+  --shadow-high: 0 4px 6px rgb(0 0 0 / 10%), 0 12px 24px rgb(0 0 0 / 15%);
+  /* Raised marks (chart cells, lines): a light sheen on top, a highlight edge, a faint lift shadow. */
+  --sheen: rgb(255 255 255 / 0.22);
+  --sheen-edge: rgb(255 255 255 / 0.35);
+  --lift: rgb(0 0 0 / 0.18);
+  /* Controls on glass (buttons, fields, chips, segmented tracks): a frosted face with a faint edge and a top
+     highlight instead of the gray hairline; wells are a faint tint below the surface; tree lines and the focus glow. */
+  --glass-control: rgb(255 255 255 / 0.7);
+  --glass-control-hover: rgb(255 255 255 / 0.95);
+  --glass-edge: rgb(0 0 0 / 0.08);
+  --glass-highlight: inset 0 1px 0 rgb(255 255 255 / 0.8);
+  --glass-well: rgb(0 0 0 / 0.04);
+  --shadow-xs: 0 1px 2px rgb(0 0 0 / 6%);
+  --tree-line: rgb(0 0 0 / 0.1);
+  --focus-glow: 0 0 0 4px rgb(39 100 231 / 0.18);
+  /* 전단 벡터 칸 바탕: --bg에 --accent를 |v|(--t 0~1)만큼 섞는 최대 비율(.vector-view.tint). 화살표는 --accent. */
+  --vector-wash: 12%;
+  /* 히트맵 7단계: accent 색상(OKLCH h 262.7) 한 색의 순차 램프, 클수록 진함. --heat-ink가 모든 단계에서 4.5:1 이상. */
+  --heat-0: #ecf2fe;
+  --heat-1: #d1e0fc;
+  --heat-2: #b7cdf7;
+  --heat-3: #9ebbf2;
+  --heat-4: #85a8ec;
+  --heat-5: #6c96e6;
+  --heat-6: #5483e0;
+  --heat-ink: #0d0d0d;
+  /* 뷰 큐브 면: 비스듬한 면(dim)에서 정면(lit)까지 섞는다. robotModel.ts가 --cube-lit 0~1을 넣는다. */
+  --cube-face-dim: #dcdcdc;
+  --cube-face-lit: #ffffff;
+  /* 그래프 선 슬롯: 1번은 --accent, 나머지는 차분한 색. 순서 파랑·청록·장미·황토·보라·벽돌·하늘·초록은 라이트·다크가 같다.
+     8선이 한꺼번에 보이므로 인접 쌍이 아닌 전체 쌍을 본다: 명도를 나눠 정상·적록(deut·prot) 시뮬레이션 OKLab ΔE 최소 6.4
+     (이전 황토·벽돌 deut 1.2), 대비 3:1 이상 --bg·--bg-2. */
+  --series-1: #2764e7;
+  --series-2: #009a7f;
+  --series-3: #a44770;
+  --series-4: #8b6900;
+  --series-5: #9f7ed6;
+  --series-6: #8c3800;
+  --series-7: #0f84a6;
+  --series-8: #539244;
+  /* 아이콘 색 (icons.tsx, D7). 그라데이션은 --icon-<이름>-from·-to, 단색은 --icon-<이름>. 기록 바 조작창 레일은
+     --bg·hover·--fill 위 3:1이 되게 원래 색보다 진하게 했다. 기록 바 폴더는 사용자 결정(11-12)으로 Fluent 원색을 쓴다. */
+  --icon-orange-from: #ffb357;
+  --icon-orange-to: #f26a10;
+  --icon-orange-deep-from: #f58a2a;
+  --icon-orange-deep-to: #d4570a;
+  --icon-silver-from: #f1f3f5;
+  --icon-silver-to: #b9c0c7;
+  --icon-metal-from: #c9ced3;
+  --icon-metal-to: #7e868d;
+  --icon-graphite-from: #7a8289;
+  --icon-graphite-to: #4a5056;
+  --icon-blue-from: #3bd5ff;
+  --icon-blue-to: #2764e7;
+  --icon-pcb-from: #5fd38b;
+  --icon-pcb-to: #1f9461;
+  --icon-gold-from: #ffd978;
+  --icon-gold-to: #e3a22e;
+  --icon-navy-from: #5a7bb3;
+  --icon-navy-to: #22314e;
+  --icon-add-from: #52d17c;
+  --icon-add-to: #22918b;
+  --icon-steel-from: #70777d;
+  --icon-steel-to: #b9c0c7;
+  --icon-sky-from: #29b4fb;
+  --icon-sky-to: #2764e7;
+  --icon-table-from: #b0f098;
+  --icon-table-to: #98f0b0;
+  --icon-table-cell-from: #42b870;
+  --icon-table-cell-to: #1a7f7c;
+  --icon-line-blue-from: #0fafff;
+  --icon-line-blue-to: #2764e7;
+  --icon-line-orange-from: #ffb347;
+  --icon-line-orange-to: #f2651c;
+  --icon-heat-1: #2764e7;
+  --icon-heat-2: #0fafff;
+  --icon-heat-3: #42b870;
+  --icon-heat-4: #ff921f;
+  --icon-heat-5: #e82c41;
+  --icon-bar-from: #16bbda;
+  --icon-bar-to: #0067bf;
+  --icon-card-from: #b3e0ff;
+  --icon-card-to: #8cd0ff;
+  --icon-digits-from: #0094f0;
+  --icon-digits-to: #2764e7;
+  --icon-rec-ring-from: #ffe0e0;
+  --icon-rec-ring-to: #ffb4b4;
+  --icon-rec-from: #ff7a7a;
+  --icon-rec-to: #d92b2b;
+  --icon-save-shutter-from: #e3f2ff;
+  --icon-save-shutter-to: #a9d6ff;
+  --icon-save-label-from: #ffffff;
+  --icon-save-label-to: #dceeff;
+  --icon-folder-doc-from: #bb45ea;
+  --icon-folder-doc-to: #9c6cfe;
+  --icon-folder-page-1: #2764e7;
+  --icon-folder-page-2: #5cd1ff;
+  --icon-folder-page-3: #6ce0ff;
+  --icon-folder-1: #ffd638;
+  --icon-folder-2: #fab500;
+  --icon-folder-3: #ca6407;
+  --icon-rail-from: #79838a;
+  --icon-rail-to: #778492;
+  --icon-board-port: #4a5055;
+  --icon-board-header: #163b37;
+  --icon-board-pin: #f2c94c;
+  --icon-board-dot: #9aa1a8;
+  --icon-board-led: #ffb547;
+  --icon-glyph: #ffffff;
+  --icon-step-done: #21a35c;
+  --icon-step-warn: #a87a00; /* white ! and both theme backgrounds at 3:1 or more */
+  /* 대상(B) 타일: 흰 글리프와 4.3~4.8:1(기구·보드 3.8~4.0), 다크 --bg·--bg-2와 3.2:1 이상이라 다크 재정의가 없다. */
+  --icon-tile-mechanism: #dd5a12;
+  --icon-tile-board: #1f9254;
+  --icon-tile-array: #2f6fe4;
+  --icon-tile-shear: #2f6fe4;
+  --icon-tile-pressure: #0a7f9e;
+  --icon-tile-force: #7a5af0;
+  --icon-tile-vibration: #cc3d8f;
+  --icon-tile-temperature: #e0393e;
+  --icon-tile-layout: #64748b;
+  /* Preset thumbnails (transparent; the white nova2 arm) and maker logos (dark marks) sit on this light plate in both themes (D13). */
+  --icon-plate: #f2f2f2;
+  --icon-plate-line: #d6d6d6;
+  color-scheme: light;
+
+  --radius-control: 10px;
+  --radius-card: 12px; /* Astryx --radius-container */
+  --radius-dialog: 20px;
+  --radius-pill: 9999px;
+  --radius-badge: var(--radius-control);
+
+  /* Spoqa Han Sans Neo (bundled, see @font-face below) has real 400/500/700 weights; Malgun Gothic has only
+     400/700, so 500 rendered as regular and the weight steps did not show. */
+  --font-sans: 'Spoqa Han Sans Neo', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Malgun Gothic',
+    'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif;
+  /* Hangul has no glyphs in the mono fonts; fall back to the Korean sans for those characters. */
+  --font-mono: 'Cascadia Mono', Consolas, 'Spoqa Han Sans Neo', 'Noto Sans KR', 'Malgun Gothic', monospace;
+
+  /* Type scale: the graphite reference adapted to a dense desktop tool. One size per role, 11px floor. */
+  --text-caption: 11px; /* axis ticks, badges, group labels, helper meta */
+  --text-small: 12px; /* secondary text, compact controls, fields */
+  --text-body: 13px; /* body, buttons, inputs, tabs, menu items */
+  --text-title: 14px; /* sidebar names, panel and section titles */
+  --text-heading: 16px; /* dialog and tab header titles */
+  --text-display: 20px; /* one large value (value tile) */
+
+  /* Spacing scale for padding, margin and gap. 10·14 and geometry-linked values (tree indents, axis 34,
+     offsets that cancel each other, negatives) stay literal; see the design system document. */
+  --space-1: 2px;
+  --space-2: 4px;
+  --space-3: 6px;
+  --space-4: 8px;
+  --space-5: 12px;
+  --space-6: 16px;
+  --space-7: 20px;
+  --space-8: 24px;
+
+  /* Control heights (D4): sm for pane tools and compact selects, md for buttons and fields, lg for header icon
+     buttons. Square icon buttons use the same token for width. Composite heights (segments) are calc. */
+  --control-sm: 24px;
+  --control-md: 28px;
+  --control-lg: 32px;
+  /* Row and bar heights follow density, not hit target, so they are a separate scale. */
+  --row-sm: 26px; /* sensor tree row */
+  --row-md: 32px; /* array tree row, menu item */
+  --row-lg: 42px; /* device tree row, empty tree */
+  --bar-top: 52px;
+  --bar-tabs: 40px;
+  --bar-pane: 34px; /* pane, wizard and mini mechanism heads */
+  --bar-log: 36px;
+  --bar-exhibit: 48px;
+  --app-min-height: 600px; /* bars + ribbon + a usable dashboard; a shorter window scrolls (#root) */
+
+  /* Weights (D11): three steps only. Leading: tight for one large value, normal for body, loose for prose. */
+  --weight-regular: 400;
+  --weight-medium: 500;
+  --weight-bold: 700;
+  --leading-tight: 1.05;
+  --leading-normal: 1.43;
+  --leading-loose: 1.5;
+
+  /* Icon sizes (2.2 tiers): SVG width attributes cannot read var(), so these size CSS boxes that stand in for icons. */
+  --icon-xs: 10px;
+  --icon-sm: 14px;
+  --icon-md: 16px;
+  --icon-lg: 20px;
+  --icon-xl: 28px;
+  --focus-ring: 2px solid var(--accent);
+  /* Motion: 0 under reduced motion (below). The sidebar fold stays 180ms to match FOLD_MS in App.tsx. */
+  --motion-fast: 120ms;
+  --motion-base: 200ms;
+  /* Stacking inside the 기구 view and over the app; dialogs use the top layer (showModal) and need none. */
+  --z-raised: 1;
+  --z-overlay: 2;
+  --z-floating: 3;
+  --z-drop: 5;
+  --z-wizard: 10;
+  --z-menu: 20;
+  /* Glass bars are their own stacking contexts: the ribbon at --z-menu, the top bar (its MCP popover) above it, and
+     the full-window 전시 모드 above both. */
+  --z-bar: 21;
+  --z-cover: 22;
+  /* Dialog widths: confirm, default, wide, product. */
+  --dialog-sm: 380px;
+  --dialog-md: 560px;
+  --dialog-lg: 720px;
+  --dialog-xl: 1180px;
+  /* Disabled color icons (A·B·C·F·G tiers) and the record timeline: grayscale plus this fade (4.1, D12). */
+  --opacity-disabled: 0.45;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --motion-fast: 0ms;
+    --motion-base: 0ms;
+  }
+}
+
+/* Dark mode ("graphite ink on warm paper" inverted to "paper ink on graphite"): the same achromatic, flat chrome with
+   1px light hairlines; panels sit a step above the frame, status colors brighten a little to keep their contrast.
+   Set by data-theme on <html> (useTheme). Chart series, heatmap steps and the vector wash have their own dark tokens. */
+:root[data-theme='dark'] {
+  --ink: #ececec;
+  --ink-2: #a8a8a8;
+  --ink-3: #8c8c8c;
+  --ink-disabled: #7a7a7a;
+  --bg: #1f1f1f;
+  --bg-2: #242424;
+  --chrome: #171717;
+  --fill: #333333;
+  --veil: rgba(255, 255, 255, 0.06);
+  --line: rgba(255, 255, 255, 0.1);
+  --line-2: rgba(255, 255, 255, 0.1);
+  --line-strong: rgba(255, 255, 255, 0.17);
+  --line-control: #7d7d7d;
+  --grip: #7a7a7a;
+  --scrim: rgba(0, 0, 0, 0.6);
+  --ok: #3dbb73;
+  --warn: #f0c03a;
+  --alert: #f05656;
+  --alert-soft: #3a1f1f;
+  --alert-soft-hover: #4a2626;
+  --alert-edge: rgba(240, 86, 86, 0.45);
+  --ok-edge: rgba(111, 220, 154, 0.45);
+  --alert-ink: #ff8a8a;
+  --rec-soft: #3a1f1f;
+  --ok-soft: #173322;
+  --ok-ink: #6fdc9a;
+  --info-soft: #172a44;
+  --info-ink: #8cb8ff;
+  --info-edge: rgba(140, 184, 255, 0.45);
+  --warn-ink: #f0c03a;
+  --accent: #5b8ef0;
+  --edge-shade: rgb(0 0 0 / 0.35);
+  --edge-shadow: rgb(0 0 0 / 0.5);
+  --vector-wash: 16%;
+  /* 히트맵: 같은 accent 순차 램프, 클수록 밝음(L 0.27 → 0.53). --heat-ink(= --ink)가 모든 단계에서 4.5:1 이상. */
+  --heat-0: #1d2638;
+  --heat-1: #22314d;
+  --heat-2: #273b63;
+  --heat-3: #2c4679;
+  --heat-4: #315191;
+  --heat-5: #365ca9;
+  --heat-6: #3a67c1;
+  --heat-ink: #ececec;
+  --cube-face-dim: #3a3a3a;
+  --cube-face-lit: #5c5c5c; /* --ink 글자 5.66 */
+  /* 라이트와 같은 색상 순서. 전체 쌍 정상·deut·prot OKLab ΔE 최소 6.4(이전 보라·하늘 deut 1.3), 대비 3:1 이상 --bg·--chrome. */
+  --series-1: #5b8ef0;
+  --series-2: #1dab8f;
+  --series-3: #a65175;
+  --series-4: #a17e12;
+  --series-5: #8f71c0;
+  --series-6: #a8592b;
+  --series-7: #3aadd4;
+  --series-8: #75b068;
+  /* 아이콘 색: --fill(눌린 리본) 위 3:1이 안 되는 어두운 끝만 밝혔다. 나머지는 라이트 값을 그대로 쓴다. */
+  --icon-graphite-to: #747e87;
+  --icon-blue-to: #4378ea;
+  --icon-navy-from: #5d7eb5;
+  --icon-navy-to: #5f7eb9;
+  --icon-steel-from: #777f85;
+  --icon-sky-to: #4378ea;
+  --icon-table-cell-to: #1d8c88;
+  --icon-line-blue-to: #4378ea;
+  --icon-heat-1: #4378ea;
+  --icon-heat-5: #e93549;
+  --icon-bar-to: #007de8;
+  --icon-digits-to: #4378ea;
+  --icon-rec-to: #de4747;
+  --icon-folder-page-1: #4378ea;
+  --icon-rail-from: #8c959b;
+  --icon-rail-to: #a3acb5;
+  /* Astryx Neutral dark: page #1b1b1b, surface #262626, its dark yellow/purple washes, deeper shadows with a faint
+     light inner edge. */
+  --page: #1b1b1b;
+  --page-wash-2: rgb(74 47 81 / 0.3);
+  --surface: rgb(38 38 38 / 0.62);
+  --surface-strong: rgb(38 38 38 / 0.92);
+  --surface-edge: #333333;
+  --shadow-low: 0 2px 4px rgb(0 0 0 / 25%), 0 4px 8px rgb(0 0 0 / 40%), inset 0 0 0 1px rgb(255 255 255 / 8%);
+  --shadow-med: 0 2px 4px rgb(0 0 0 / 35%), 0 4px 12px rgb(0 0 0 / 50%), inset 0 0 0 1px rgb(255 255 255 / 12%);
+  --shadow-high: 0 4px 6px rgb(0 0 0 / 50%), 0 12px 24px rgb(0 0 0 / 70%), inset 0 0 0 1px rgb(255 255 255 / 15%);
+  --glass-control: rgb(58 58 58 / 0.62);
+  --glass-control-hover: rgb(74 74 74 / 0.82);
+  --glass-edge: rgb(255 255 255 / 0.1);
+  --glass-highlight: inset 0 1px 0 rgb(255 255 255 / 0.07);
+  --glass-well: rgb(255 255 255 / 0.05);
+  --shadow-xs: 0 1px 2px rgb(0 0 0 / 30%);
+  --tree-line: rgb(255 255 255 / 0.13);
+  --focus-glow: 0 0 0 4px rgb(91 142 240 / 0.28);
+  color-scheme: dark;
+}
+
+/* The navy logo would sink into the graphite bar: invert its lightness but keep the hue (navy → light blue). */
+:root[data-theme='dark'] .logo {
+  filter: invert(1) hue-rotate(180deg);
+}
+
+/* Product/application feature panels share the existing desktop design tokens. */
+/* Workspace notices under the tab strip: replay and service messages in --ink-2 (a service message can be a success),
+   a workspace save problem as the error line (ErrorText, --alert-ink). */
+.workspace-notice { padding: var(--space-3) var(--space-6); color: var(--ink-2); white-space: normal; }
+.product-form { display: flex; align-items: end; flex-wrap: wrap; gap: var(--space-5); }
+.product-form label { display: flex; flex-direction: column; gap: var(--space-3); color: var(--ink-2); font-size: var(--text-small); }
+.product-form input { width: 160px; }
+.product-form input[type=file] { width: 220px; }
+.coordinate-inputs { display: flex; gap: var(--space-2); }
+.coordinate-inputs input, .product-form .coordinate-inputs input { width: 64px; }
+.profile-sensors { overflow-x: auto; max-height: 310px; }
+.profile-sensors table { width: 100%; border-collapse: collapse; }
+.profile-sensors th, .profile-sensors td { padding: var(--space-3); text-align: left; border-bottom: 1px solid var(--line); }
+.profile-sensors th { color: var(--ink-2); font-size: var(--text-small); font-weight: var(--weight-medium); }
+.profile-sensors td > input { width: 108px; }
+.profile-sensors td small { display: block; color: var(--ink-3); margin-top: var(--space-2); }
+.installation-form { padding-top: 14px; border-top: 1px solid var(--line); }
+/* Footer status line (FootNote): fills the row left of the buttons; a failure is the error line (role=alert). */
+.dialog-foot > :is([role=status], [role=alert]) { flex: 1 1 12em; min-width: 0; white-space: normal; font-size: var(--text-small); }
+/* 설정 › 앱 설정: 일반 and 기록 저장 tabs (S15P31C105-216). */
+/* minmax(0, 1fr): a long path shrinks inside the dialog instead of widening it. */
+.app-settings .dialog-body { display: grid; grid-template-columns: minmax(0, 1fr); align-content: start; gap: 14px; min-height: 160px; white-space: normal; }
+.app-settings p { margin: 0; }
+.settings-section { display: grid; grid-template-columns: minmax(0, 1fr); gap: 10px; }
+.settings-field { display: flex; align-items: center; justify-content: space-between; gap: var(--space-6); padding: var(--space-2) 0; }
+.settings-field label { display: grid; gap: var(--space-1); }
+.settings-field strong { font-weight: var(--weight-medium); }
+.settings-field small { color: var(--ink-2); font-size: var(--text-small); }
+.settings-range { display: flex; align-items: center; gap: 10px; }
+.settings-range input { width: 160px; margin: 0; }
+.settings-range output { min-width: 76px; text-align: right; font: var(--text-small) var(--font-mono); color: var(--ink-2); }
+.settings-field select { min-width: 140px; }
+.settings-intro { color: var(--ink-2); line-height: var(--leading-normal); }
+.settings-path { display: flex; align-items: center; gap: 10px; padding: var(--space-4) 10px; border: 1px solid var(--line); border-radius: var(--radius-control); }
+.settings-path .btn { flex: none; }
+.settings-path code, .settings-path span { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.settings-path code { font: var(--text-small) var(--font-mono); }
+.settings-path span { color: var(--ink-2); }
+.operation-sections { display: grid; min-width: 0; gap: var(--space-6); }
+.operation-sections section { display: grid; min-width: 0; gap: 10px; padding-bottom: var(--space-6); border-bottom: 1px solid var(--line); }
+.operation-sections section:last-child { padding-bottom: 0; border-bottom: none; }
+.operation-sections h3 { font-size: var(--text-title); font-weight: var(--weight-bold); }
+.operation-sections p { white-space: normal; overflow-wrap: anywhere; line-height: var(--leading-loose); }
+.operation-actions { display: flex; flex-wrap: wrap; gap: var(--space-4); }
+.ros-section, .ros-advanced { display: grid; gap: 10px; min-width: 0; }
+.ros-section h3 { font-size: var(--text-title); font-weight: var(--weight-bold); }
+.ros-section p, .ros-advanced p, .ros-start-confirm p { line-height: var(--leading-loose); overflow-wrap: anywhere; }
+.scenario-picker { min-width: 0; }
+.scenario-picker-trigger.btn {
+  anchor-name: --scenario-picker;
+  justify-content: space-between;
+  width: 100%;
+  min-width: 0;
+  text-align: left;
+}
+.scenario-picker-trigger span { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.scenario-picker-trigger svg { flex: none; }
+.scenario-picker-list {
+  position: fixed;
+  position-anchor: --scenario-picker;
+  position-area: block-end span-inline-end;
+  position-try-fallbacks: flip-block;
+  position-visibility: anchors-visible;
+  justify-self: start;
+  inline-size: anchor-size(width);
+  max-block-size: min(18rem, 44vh, calc(100% - 2 * var(--space-1)));
+  margin: var(--space-1) 0;
+  padding: var(--space-1);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  border: 1px solid var(--line-control);
+  border-radius: var(--radius-control);
+  background: var(--bg);
+  color: var(--ink);
+  white-space: normal;
+}
+.scenario-picker-list [role="option"] {
+  padding: var(--space-3) var(--space-5);
+  border-radius: calc(var(--radius-control) - var(--space-1));
+  cursor: pointer;
+  overflow-wrap: anywhere;
+}
+.scenario-picker-list [aria-selected="true"] { font-weight: var(--weight-bold); }
+.scenario-picker-list [data-active], .scenario-picker-list [role="option"]:hover { background: var(--veil); }
+.scenario-library { display: grid; min-width: 0; gap: calc(var(--space-4) + var(--space-1)); }
+.scenario-library .scenario-file-name { overflow-wrap: anywhere; }
+.scenario-library .scenario-name-field input { width: min(360px, 100%); min-width: 220px; }
+/* The app sets white-space: nowrap on body; the start confirmation wraps instead of scrolling sideways (S15P31C105-385). */
+.ros-start-confirm .dialog-body { overflow-x: hidden; }
+.ros-start-confirm p, .ros-start-confirm strong, .ros-start-confirm .ros-check { white-space: normal; word-break: keep-all; overflow-wrap: anywhere; }
+.ros-start-confirm code { word-break: break-all; }
+.firmware-upload .dialog-body { overflow-x: hidden; }
+.firmware-upload p, .firmware-upload dd { white-space: normal; word-break: keep-all; overflow-wrap: anywhere; line-height: var(--leading-loose); }
+.ros-fields { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-5); }
+.ros-fields .field { min-width: 0; font-size: var(--text-small); }
+.ros-fields .text-input, .ros-inline .text-input { width: 100%; min-width: 0; }
+.ros-full-width { grid-column: 1 / -1; }
+.ros-inline { display: flex; align-items: center; gap: var(--space-4); }
+.ros-inline > .btn { flex: 0 0 auto; }
+.ros-actions { display: flex; flex-wrap: wrap; gap: var(--space-4); }
+.ros-advanced { border-top: 1px solid var(--line); padding-top: 10px; }
+.ros-advanced > summary { cursor: pointer; font-weight: var(--weight-bold); }
+.ros-advanced[open] > summary { margin-bottom: 10px; }
+.ros-advanced[open] > :not(summary) + :not(summary) { margin-top: var(--space-4); }
+.ros-status { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-4); }
+.ros-status > p { flex: 1 1 220px; min-width: 0; }
+.ros-device-status { border: 1px solid var(--line); border-radius: var(--radius-card); padding: var(--space-4) var(--space-5); min-width: 0; }
+.ros-device-status > div { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: var(--space-3); }
+.ros-device-status > p { margin-top: var(--space-2); }
+.ros-check { display: flex; align-items: flex-start; gap: var(--space-4); line-height: var(--leading-loose); }
+.ros-check > input { margin-top: 3px; }
+.ros-tab { display: grid; gap: 14px; min-width: 0; }
+/* A short line or heading with its ⓘ Hint beside it (P3.5: the rest of the explanation lives in the Hint). */
+.ros-note { display: flex; align-items: center; gap: var(--space-3); }
+.ros-driver-start { border-top: 1px solid var(--line); padding-top: 14px; }
+.firmware-note { display: flex; align-items: center; gap: var(--space-3); }
+.firmware-notices > summary { cursor: pointer; color: var(--ink-2); font-size: var(--text-small); }
+.firmware-notices > p { margin-top: var(--space-3); font-size: var(--text-small); }
+/* 센서 전체 재검사: state chip beside the title, channel results as a row of chips. */
+.motion-full-head { display: flex; align-items: center; flex-wrap: wrap; gap: var(--space-4); }
+.motion-full-channels { display: flex; flex-wrap: wrap; gap: var(--space-2); }
+.ros-role-config { min-width: 0; display: grid; align-content: start; gap: 10px; padding: var(--space-5); border: 1px solid var(--line); border-radius: var(--radius-card); }
+.ros-role-config .ros-fields { grid-template-columns: minmax(0, 1fr); }
+.ros-argument { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) auto; align-items: end; gap: var(--space-3); }
+.ros-start-roles { display: flex; flex-wrap: wrap; gap: var(--space-5) var(--space-8); }
+.ros-start-roles small { display: block; margin-left: 22px; }
+.ros-driver-summary { min-width: 0; padding: var(--space-4) var(--space-5); border: 1px solid var(--line); border-radius: var(--radius-card); }
+.scenario-run { display: flex; flex-wrap: wrap; min-width: 0; align-items: flex-start; gap: var(--space-4) var(--space-5); line-height: var(--leading-loose); }
+.scenario-run > span { flex: 1 1 260px; min-width: 0; white-space: normal; overflow-wrap: anywhere; }
+.scenario-run small { display: block; margin-top: 3px; color: var(--ink-2); }
+.scenario-run > button.btn { flex: 0 1 auto; min-width: 0; max-width: 100%; height: auto; min-height: var(--control-md); padding: var(--space-2) var(--space-5); white-space: normal; overflow-wrap: anywhere; line-height: var(--leading-normal); }
+/* 기록: one row per recording, scrolling inside the dialog and never wider than it. */
+.recordings-dialog .dialog-body { overflow-x: hidden; white-space: normal; }
+.recording-empty { margin: var(--space-4) 0; }
+.recording-list { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--space-1); max-height: min(52vh, 420px); overflow-y: auto; }
+.recording-item {
+  display: flex; align-items: center; justify-content: space-between; gap: var(--space-5); min-width: 0; padding: var(--space-4) var(--space-5);
+  border-radius: var(--radius-control); text-align: left; color: var(--ink);
+}
+.recording-item:hover:not(:disabled) { background: var(--veil); }
+.recording-item > span:first-child { display: grid; gap: var(--space-1); min-width: 0; }
+.recording-item strong { font-weight: var(--weight-medium); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.recording-item small { color: var(--ink-2); font-size: var(--text-small); }
+/* 기록 중 (incomplete recording) as the warn state chip: dot + word, the same pill as .state-chip (D12). */
+.recording-badge { flex: none; height: 22px; padding: 0 var(--space-4) 0 var(--space-3); border-radius: var(--radius-pill); display: inline-flex; align-items: center; gap: var(--space-3); white-space: nowrap; background: var(--bg-2); color: var(--ink-2); font-size: var(--text-caption); font-weight: var(--weight-medium); }
+.recording-badge::before { content: ''; flex: none; width: 7px; height: 7px; border-radius: 50%; background: var(--warn); }
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html,
+body,
+#root {
+  height: 100%;
+}
+
+/* A window shorter than .app's min-height scrolls up and down; a narrow one folds the ribbon (Ribbon.tsx), so no
+   sideways scroll. */
+#root {
+  overflow: hidden auto;
+}
+
+body {
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--font-sans);
+  font-size: var(--text-body);
+  white-space: nowrap;
+  overflow: hidden;
+  accent-color: var(--ink); /* native checkbox / radio / range: no Chromium blue */
+  /* An app, not a page: labels are not selected or dragged as text. Fields and the generated code stay selectable. */
+  user-select: none;
+}
+
+/* A modal <dialog> and a popover sit in the top layer, where Chromium starts them over at user-select: text instead
+   of taking body's none: set it on them too, so dialog and popover labels do not select either. */
+dialog,
+[popover] {
+  user-select: none;
+}
+
+input,
+textarea {
+  user-select: text;
+}
+
+button,
+select {
+  font: inherit;
+  color: inherit;
+}
+
+b,
+strong {
+  font-weight: var(--weight-bold);
+}
+
+button {
+  border: none;
+  background: none;
+  cursor: pointer;
+}
+
+/* One disabled cursor (4.1, D12): the arrow, for buttons and fields alike. */
+:disabled {
+  cursor: default;
+}
+
+:focus-visible {
+  outline: var(--focus-ring);
+  outline-offset: 2px;
+}
+
+.app {
+  height: 100%;
+  min-height: var(--app-min-height);
+  display: flex;
+  flex-direction: column;
+}
+
+/* ---------- top bar ---------- */
+/* App type (--font-sans): Spoqa Han Sans Neo (SIL OFL 1.1, assets/fonts/NOTICE.txt), bundled for the CSP. */
+@font-face {
+  font-family: 'Spoqa Han Sans Neo';
+  font-weight: var(--weight-regular);
+  src: url('./assets/fonts/SpoqaHanSansNeo-Regular.woff2') format('woff2');
+}
+@font-face {
+  font-family: 'Spoqa Han Sans Neo';
+  font-weight: var(--weight-medium);
+  src: url('./assets/fonts/SpoqaHanSansNeo-Medium.woff2') format('woff2');
+}
+@font-face {
+  font-family: 'Spoqa Han Sans Neo';
+  font-weight: var(--weight-bold);
+  src: url('./assets/fonts/SpoqaHanSansNeo-Bold.woff2') format('woff2');
+}
+
+.topbar {
+  height: var(--bar-top);
+  flex: none;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 0 var(--space-6);
+  background: var(--chrome);
+  border-bottom: 1px solid var(--line);
+}
+
+.topbar-actions {
+  display: flex;
+  align-items: center;
+  gap: inherit;
+  margin-left: auto;
+  min-width: 0;
+}
+
+.topbar-actions > button {
+  flex: none;
+}
+
+/* Backend mode (모의·재생·연결 끊김) as a neutral state chip, the same pill as .state-chip. */
+.backend-status {
+  min-width: 0;
+  height: 22px;
+  padding: 0 var(--space-4) 0 var(--space-3);
+  border-radius: var(--radius-pill);
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-3);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  background: var(--bg-2);
+  color: var(--ink-2);
+  font-size: var(--text-caption);
+  font-weight: var(--weight-medium);
+}
+
+.backend-status::before {
+  content: '';
+  flex: none;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--warn);
+}
+
+.backend-status:empty {
+  display: none;
+}
+
+.backend-status.muted::before {
+  background: var(--ink-3);
+}
+
+.backend-status.alert::before {
+  background: var(--alert);
+}
+
+/* 상단 바 MCP 상태: the state chip as a button (plug + dot + MCP), its status popover right-aligned under it. */
+.mcp-status-wrap {
+  position: relative;
+  flex: none;
+}
+
+.mcp-status {
+  gap: var(--space-2);
+}
+
+.mcp-status:hover,
+.mcp-status[aria-expanded='true'] {
+  background: var(--veil);
+  color: var(--ink);
+}
+
+.mcp-status svg {
+  color: var(--icon-strong);
+}
+
+/* Placed after .menu-popover in the cascade by the wrapper class. */
+.mcp-status-wrap .mcp-popover {
+  top: calc(100% + 8px);
+  left: auto;
+  right: 0;
+  width: min(280px, calc(100vw - 2 * var(--space-5))); /* never past the window edge */
+  padding: var(--space-5);
+  gap: 10px;
+}
+
+.mcp-popover-head {
+  display: flex;
+  align-items: center;
+  gap: var(--space-4);
+  color: var(--icon-strong);
+}
+
+.mcp-popover-head h2 {
+  margin: 0 auto 0 0;
+  color: var(--ink);
+  font-size: var(--text-body);
+  font-weight: var(--weight-bold);
+}
+
+.mcp-popover-facts {
+  margin: 0;
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: var(--space-2) var(--space-5);
+  font-size: var(--text-small);
+}
+
+.mcp-popover-facts dt {
+  color: var(--ink-3);
+}
+
+.mcp-popover-facts dd {
+  margin: 0;
+  min-width: 0;
+  overflow-wrap: anywhere;
+  color: var(--ink);
+}
+
+.mcp-popover-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: var(--space-3);
+}
+
+/* MCP 활동: a spinner in the dot's place while a GUI command runs, and 지금 수행 중·최근 요청 in the popover. */
+.mcp-spinner {
+  flex: none;
+  width: 9px;
+  height: 9px;
+  border: 2px solid var(--line-strong);
+  border-top-color: var(--ok);
+  border-radius: 50%;
+  animation: spin 0.8s linear infinite;
+}
+
+.mcp-status-text {
+  max-width: 160px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.mcp-live {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.mcp-activity h3 {
+  margin: 0 0 var(--space-2);
+  color: var(--ink-3);
+  font-size: var(--text-small);
+  font-weight: var(--weight-medium);
+}
+
+.mcp-activity ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: grid;
+  gap: var(--space-2);
+}
+
+.mcp-activity li {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  font-size: var(--text-small);
+}
+
+.mcp-activity p {
+  margin: 0;
+  color: var(--ink-2);
+  font-size: var(--text-small);
+}
+
+.mcp-activity-name {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  color: var(--ink);
+}
+
+/* 최근 요청: one row, chip or spinner + name, cut with an ellipsis instead of widening the popover. */
+.mcp-latest {
+  overflow: hidden;
+}
+
+.mcp-latest-row {
+  min-width: 0;
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+}
+
+.mcp-latest-row .state-chip {
+  flex: none;
+}
+
+/* 설정 › MCP 연결 최근 수행 작업: up to 10 one-line rows in a box that scrolls after about five. */
+.mcp-recent-list {
+  margin: 0;
+  padding: var(--space-3) var(--space-4);
+  list-style: none;
+  display: grid;
+  gap: var(--space-2);
+  max-height: calc(5.5 * (var(--control-sm) + var(--space-2)) + 2 * var(--space-3));
+  overflow-y: auto;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-control);
+}
+
+.mcp-recent-list li {
+  min-width: 0;
+  min-height: var(--control-sm);
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  font-size: var(--text-small);
+}
+
+.mcp-recent-list .state-chip {
+  flex: none;
+}
+
+/* Nothing in the MCP 연결 dialog widens it past the window: long names and paths wrap or cut. */
+.mcp-connection-dialog .dialog-body {
+  overflow-x: hidden;
+}
+
+.mcp-connection-dialog .dialog-body > * {
+  min-width: 0;
+  max-width: 100%;
+}
+
+.mcp-connection-dialog .dialog-body code {
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+
+.mcp-activity-time {
+  flex: none;
+  color: var(--ink-2);
+  font-variant-numeric: tabular-nums;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  /* No turning: a still ring (half lit) beside the 처리 중 words. */
+  .mcp-spinner {
+    animation: none;
+    border-right-color: var(--ok);
+  }
+}
+
+.logo {
+  display: inline-flex;
+  align-items: center;
+  font-weight: 700;
+  white-space: nowrap;
+  height: var(--control-lg);
+  width: auto;
+  user-select: none;
+}
+
+/* Icon-only button (4.2 아이콘 버튼), one base for every button that shows only an icon: pane tools, tree gear, tab
+   ×, record bar, dialog ‹ ×, header buttons. Press area --control-sm (24px) unless a size class makes it larger; the
+   name is aria-label (title only adds the tooltip). States: hover veil + --ink, focus the shared ring, disabled the
+   shared rule, selected (.on) a --fill face kept on hover. .attach-home adds a bordered face; the floating 조작창
+   (.control-window) is a special button of its own. */
+.icon-button {
+  flex: none;
+  width: var(--control-sm);
+  height: var(--control-sm);
+  border-radius: var(--radius-control);
+  color: var(--ink-2);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.icon-button:hover:not(:disabled, .on) {
+  background: var(--veil);
+  color: var(--ink);
+}
+
+/* Selected tool (차트 대상 목록 편집 open). */
+.icon-button.on {
+  background: var(--fill);
+  color: var(--ink);
+}
+
+/* Top bar and exhibit header (사이드바 토글 · 전체 화면 · 리셋 · 끝내기): the logo's 32px (--control-lg); text
+   controls on the bar are --control-md (D4). */
+.head-icon-button {
+  width: var(--control-lg);
+  height: var(--control-lg);
+  color: var(--icon-strong);
+}
+
+.topbar-divider {
+  width: 1px;
+  height: 18px;
+  background: var(--line);
+}
+
+/* A narrow window (down to 420 wide): the logo and its divider give way so 전체 화면 and the MCP chip stay on screen. */
+@media (max-width: 560px) {
+  .topbar .logo,
+  .topbar-divider {
+    display: none;
+  }
+}
+
+.menu {
+  display: flex;
+  gap: 14px;
+}
+
+.menu-pill {
+  height: var(--control-md);
+  padding: 0 var(--space-5);
+  border: 1px solid transparent;
+  border-radius: var(--radius-control);
+  color: var(--ink-2);
+  font-size: var(--text-small);
+  font-weight: var(--weight-medium);
+}
+
+.menu-pill:hover:not(:disabled, [aria-pressed='true']) {
+  background: var(--veil);
+  color: var(--ink);
+}
+
+/* Selected menu: a white chip on the grey bar, continuing into the white ribbon below. */
+.menu-pill[aria-pressed='true'] {
+  background: var(--bg);
+  border-color: var(--line);
+  color: var(--ink);
+}
+
+/* ---------- ribbon ---------- */
+.ribbon {
+  height: 84px;
+  flex: none;
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-5);
+  padding: var(--space-3) var(--space-6) var(--space-2);
+  background: var(--bg);
+  border-bottom: 1px solid var(--line);
+  /* The hidden measuring row is as wide as every group laid out in full: clipped sideways, it does not widen the page
+     (a focus there would scroll #root sideways). Menus and fold-outs below still show (clip keeps y visible). */
+  overflow-x: clip;
+}
+
+.ribbon-group {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-2);
+}
+
+.ribbon-group-buttons {
+  display: flex;
+  gap: var(--space-2);
+}
+
+.ribbon-tool {
+  width: 64px;
+  height: 54px;
+  border-radius: var(--radius-control);
+  color: var(--ink-2);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-1);
+  position: relative;
+}
+
+/* The menu chevron sits in the bottom padding, out of the centering, so icon and label line up with plain tools. */
+.ribbon-chevron {
+  position: absolute;
+  bottom: 1px;
+}
+
+.ribbon-tool.narrow {
+  width: auto;
+  min-width: 56px;
+  padding: 0 var(--space-3);
+}
+
+.ribbon-tool span {
+  font-size: var(--text-caption);
+  font-weight: var(--weight-medium);
+  white-space: nowrap;
+}
+
+/* Label --ink, icon chevron --ink-2. Disabled: the label inherits the shared --ink-disabled (4.1). */
+.ribbon-tool:not(:disabled) span {
+  color: var(--ink);
+}
+
+.ribbon-tool:hover:not(:disabled, [aria-pressed='true'], .active) {
+  background: var(--veil);
+}
+
+/* Pressed: the tool whose menu is open (기구 추가 ⌄ 등); a folded group's button while open or holding a pressed tool. */
+.ribbon-tool[aria-pressed='true'],
+.ribbon-tool.active {
+  background: var(--fill);
+  box-shadow: inset 0 0 0 1px var(--line-strong);
+}
+
+.ribbon-group-label {
+  color: var(--ink-3);
+  font-size: var(--text-caption);
+}
+
+.ribbon-divider {
+  width: 1px;
+  height: 62px;
+  background: var(--line);
+}
+
+.ribbon-collapse {
+  margin-left: auto;
+}
+
+/* Narrow window (Ribbon.tsx, ribbonLayout): groups fold from the right to one button as tall as the group (first tool's
+   icon, group name, ⌄) whose tools open in a fold-out below it, the menu surface; past that ◀ ▶ page through the
+   groups one at a time. The measuring row (every group in full and folded) is out of the flow and unseen. */
+.ribbon-group.folded {
+  align-self: stretch;
+  position: relative;
+}
+
+.ribbon-fold {
+  height: 100%;
+}
+
+/* Under the group name, as PowerPoint's folded groups. */
+.ribbon-fold .ribbon-chevron {
+  position: static;
+}
+
+.ribbon-flyout {
+  position: absolute;
+  top: calc(100% + var(--space-3));
+  left: 0;
+  z-index: var(--z-menu);
+  padding: var(--space-3) var(--space-4) var(--space-2);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-card);
+  background: var(--bg);
+}
+
+.ribbon-page {
+  align-self: stretch;
+  height: auto;
+}
+
+/* A bolder arrow than the 10px chevron glyph (no hairlines). */
+.ribbon-page svg {
+  transform: scale(1.4);
+}
+
+.ribbon-page.next {
+  margin-left: auto;
+}
+
+.ribbon-page.next + .ribbon-collapse {
+  margin-left: 0;
+}
+
+.ribbon-measure {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: max-content;
+  height: 0;
+  display: flex;
+  overflow: hidden;
+  visibility: hidden;
+  pointer-events: none;
+}
+
+.ribbon-measure > * {
+  flex: none;
+}
+
+/* ---------- body & sidebar ---------- */
+.body {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+}
+
+/* Width comes from App (dragged with .sidebar-resizer); 240px until changed. */
+.sidebar {
+  width: 240px;
+  flex: none;
+  background: var(--bg-2);
+  border-right: 1px solid var(--line);
+  overflow-y: auto;
+  overflow-x: hidden; /* rows fit the width: names and ports end in … instead of scrolling sideways */
+}
+
+/* Dragged past the minimum: shrink to nothing, then App folds the sidebar (FOLD_MS). */
+.sidebar.folding {
+  width: 0 !important;
+  opacity: 0;
+  overflow: hidden;
+  transition:
+    width 180ms ease,
+    opacity 180ms ease;
+}
+
+/* Sidebar right edge: drag (or arrow keys) to change the sidebar width. */
+.sidebar-resizer {
+  width: 6px;
+  margin: 0 -3px;
+  z-index: var(--z-floating);
+  flex: none;
+  cursor: col-resize;
+}
+
+.sidebar-resizer:hover,
+.sidebar-resizer.dragging,
+.sidebar-resizer:focus-visible {
+  background: var(--grip);
+  outline: none;
+}
+
+.tree {
+  list-style: none;
+  padding: var(--space-4);
+}
+
+.tree.collector {
+  border-top: 1px solid var(--line);
+}
+
+/* Empty state, one set (4.1, D12): --ink-2 words at --text-body, a headline in it --ink, the picture tier G (32px).
+   A failed read is not empty: it says so with the error line (.mechanism-error). */
+.empty-message,
+.tree-empty,
+.wizard-empty,
+.home-view,
+.recording-empty,
+.graph-empty-message {
+  color: var(--ink-2);
+  font-size: var(--text-body);
+}
+
+.tree-empty {
+  height: var(--row-lg);
+  padding: 0 var(--space-4) 0 10px;
+  display: flex;
+  align-items: center;
+}
+
+.tree-row {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  padding-right: 10px;
+  border-radius: var(--radius-control);
+  color: var(--ink-2);
+}
+
+.tree-row.device {
+  height: var(--row-lg);
+  padding-left: var(--space-4);
+}
+
+/* Rows you can open (double-click) or drag: pointer, hover veil. Sensor channel rows stay plain. */
+.tree-row.draggable {
+  cursor: grab;
+}
+
+.tree-row.selectable {
+  cursor: pointer;
+}
+
+.tree-row.selectable:hover,
+.tree-row.draggable:hover {
+  background: var(--veil);
+}
+
+/* Item of the active tab (its own tab, or a sensor shown on it): no outline, a raised glass card that casts a soft
+   shadow below, as the glass surfaces do. */
+.tree-row.current {
+  background: var(--surface-strong);
+  box-shadow: var(--shadow-low);
+}
+
+.tree-row.current.selectable:hover,
+.tree-row.current.draggable:hover {
+  background: var(--surface-strong);
+  box-shadow: var(--shadow-med);
+}
+
+/* Settings gear (.icon-button): only while the row is hovered or has focus. */
+.tree-gear {
+  margin-left: auto;
+  visibility: hidden;
+}
+
+.tree-gear + .tree-status {
+  margin-left: var(--space-2);
+}
+
+.tree-row:hover .tree-gear,
+.tree-row:focus-within .tree-gear {
+  visibility: visible;
+}
+
+/* Drag image: a copy of the row with its outline (removed right after dragstart). */
+.tree-row.drag-ghost {
+  position: fixed;
+  top: -1000px;
+  left: 0;
+  margin: 0;
+  list-style: none;
+  background: var(--fill);
+  box-shadow: inset 0 0 0 1px var(--grip);
+}
+
+.tree-row.drag-ghost::before,
+.tree-row.drag-ghost::after,
+.tree-row.drag-ghost .tree-gear {
+  display: none;
+}
+
+.tree-chevron,
+.tree-chevron-space {
+  flex: none;
+  width: var(--icon-sm);
+  margin-left: calc(-1 * var(--space-2));
+}
+
+/* Name and port give way (…) before the icon, gear and status dot do; the full name is in the title. */
+.tree-name,
+.tree-row.array strong {
+  flex: 0 1 auto;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.tree-name {
+  color: var(--ink);
+  font-size: var(--text-title);
+  font-weight: var(--weight-bold);
+}
+
+.tree-port {
+  flex: 0 10000 auto; /* shrinks to nothing before the name starts to truncate */
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  color: var(--ink-2);
+  font: var(--text-caption) var(--font-mono);
+}
+
+/* Indented by margin so the hover fill and outline start at the row's content. */
+.tree-row.array {
+  height: var(--row-md);
+  margin-left: 40px;
+  padding-left: var(--space-4);
+}
+
+.tree-row.array strong {
+  color: var(--ink);
+  font: var(--weight-medium) var(--text-body) var(--font-sans);
+}
+
+.tree-children {
+  list-style: none;
+}
+
+.tree-row.sensor {
+  height: var(--row-sm);
+  padding-left: 82px;
+  gap: var(--space-2);
+}
+
+.tree-row.sensor .tree-port {
+  font-size: var(--text-caption);
+}
+
+/* connector lines (└) */
+.tree-row.array::before,
+.tree-row.sensor::before {
+  content: '';
+  position: absolute;
+  left: 28px;
+  top: 0;
+  bottom: 0;
+  border-left: 1px solid var(--line-strong);
+}
+
+.tree-row.array::after,
+.tree-row.sensor::after {
+  content: '';
+  position: absolute;
+  top: 50%;
+  border-top: 1px solid var(--line-strong);
+}
+
+.tree-row.array::before {
+  left: -12px;
+}
+
+.tree-row.array::after {
+  left: -12px;
+  width: 14px;
+}
+
+.tree-row.sensor::after {
+  left: 68px;
+  width: 10px;
+  border-left: 1px solid var(--line-strong);
+  top: 0;
+  height: 50%;
+  border-top: none;
+  border-bottom: 1px solid var(--line-strong);
+}
+
+/* Sensor kind next to its icon: plain caption text, no block (the icon already tells the kinds apart). */
+.type-tag {
+  flex: none;
+  color: var(--ink-2);
+  font-size: var(--text-caption);
+}
+
+/* One dot for every row (D12): the level is the row's indent and icon, the state is the colour (and the title). */
+.tree-status {
+  margin-left: auto;
+  flex: none;
+  box-sizing: border-box;
+  width: var(--icon-xs);
+  height: var(--icon-xs);
+  padding: 1px;
+  border-radius: 50%;
+  background-color: var(--ok);
+  background-clip: content-box;
+}
+
+/* Same 10px box at every level so the centres line up; the painted circle steps down with depth
+   (board/mechanism 10 → group 8 → sensor 6). */
+.tree-row.device > .tree-status {
+  padding: 0;
+}
+
+.tree-row.sensor > .tree-status {
+  padding: var(--space-1);
+}
+
+/* Board connecting or open without rows (no_data). */
+.tree-status.warn {
+  background-color: var(--warn);
+}
+
+/* No current state: the grip gray, 3:1 on the sidebar where --fill was 1.19. */
+.tree-status.none {
+  background-color: var(--grip);
+}
+
+/* ---------- main ---------- */
+.main {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+.empty-message {
+  margin: auto;
+  padding: 0 var(--space-6);
+  line-height: var(--leading-loose);
+  text-align: center;
+  white-space: normal; /* wraps in a narrow window */
+}
+
+.dashboard {
+  position: relative;
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+/* Browser-style tab strip: grey strip, the selected tab is white and joins the content below. */
+.view-tabs {
+  height: var(--bar-tabs);
+  flex: none;
+  display: flex;
+  align-items: flex-end;
+  padding: 0 var(--space-4) 0 var(--space-6);
+  background: var(--bg-2);
+}
+
+/* A tab holds the tab button and its close button. */
+.tab-pill {
+  position: relative;
+  height: calc(var(--bar-tabs) - var(--space-3)); /* 34: the strip's top gap shows the grey above the tab */
+  flex: 0 1 220px;
+  min-width: 0;
+  border-radius: var(--radius-control) var(--radius-control) 0 0;
+  isolation: isolate;
+  user-select: none;
+  display: inline-flex;
+  align-items: center;
+  color: var(--ink-2);
+}
+
+/* Separator between unselected tabs, hidden next to the selected or hovered tab. */
+.tab-pill + .tab-pill::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 9px;
+  bottom: 10px;
+  border-left: 1px solid var(--line-strong);
+}
+
+.tab-pill:hover::before,
+.tab-pill:hover + .tab-pill::before,
+.tab-pill.selected + .tab-pill::before {
+  opacity: 0;
+}
+
+/* Hover: a rounded fill inset in the tab; the tab itself keeps its size. */
+.tab-pill:not(.selected)::after {
+  content: '';
+  position: absolute;
+  inset: var(--space-2) var(--space-1) 5px;
+  z-index: -1;
+  border-radius: calc(var(--radius-control) - var(--space-1));
+}
+
+.tab-pill:not(.selected):hover::after,
+.tab-pill.dragging:not(.selected)::after {
+  background: var(--veil);
+}
+
+/* Separator before +, hidden next to the selected or hovered tab. */
+.view-tab.add {
+  position: relative;
+}
+
+.view-tab.add::before {
+  content: '';
+  position: absolute;
+  left: -6px;
+  top: 7px;
+  bottom: 7px;
+  border-left: 1px solid var(--line-strong);
+}
+
+.tab-pill.selected + .view-tab.add::before,
+.tab-pill:hover + .view-tab.add::before,
+.view-tabs > .view-tab.add:first-child::before {
+  opacity: 0;
+}
+
+.tab-pill.selected {
+  z-index: var(--z-raised);
+  background: var(--bg);
+  color: var(--ink);
+}
+
+/* Outward curves at the selected tab's bottom corners. */
+.tab-pill.selected::before,
+.tab-pill.selected::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  width: var(--radius-control);
+  height: var(--radius-control);
+  border: none;
+  opacity: 1;
+}
+
+.tab-pill.selected::before {
+  left: calc(-1 * var(--radius-control));
+  top: auto;
+  background: radial-gradient(circle at 0 0, transparent 9.5px, var(--bg) 10px);
+}
+
+.tab-pill.selected::after {
+  right: calc(-1 * var(--radius-control));
+  background: radial-gradient(circle at 100% 0, transparent 9.5px, var(--bg) 10px);
+}
+
+/* Reordering by drag: the dragged tab follows the pointer, the others slide aside. */
+.view-tabs.reordering .tab-pill {
+  transition: transform var(--motion-fast) ease;
+}
+
+.view-tabs.reordering .tab-pill:not(.selected)::before {
+  opacity: 0;
+}
+
+.tab-pill.dragging {
+  z-index: var(--z-overlay);
+  transition: none !important;
+}
+
+
+.tab-pill:has(:focus-visible) {
+  outline: var(--focus-ring);
+  outline-offset: -2px;
+}
+
+.view-tab {
+  height: 100%;
+  flex: 1;
+  min-width: 0;
+  padding: 0 var(--space-5) 0 14px;
+  border-radius: inherit;
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-3);
+  color: inherit;
+  font-size: var(--text-body);
+}
+
+.view-tab span {
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.tab-pill .view-tab:focus-visible,
+.tab-pill .view-tab-close:focus-visible {
+  outline: none;
+}
+
+.tab-pill.selected .view-tab {
+  font-weight: var(--weight-medium);
+}
+
+.tab-pill:has(.view-tab-close) .view-tab {
+  padding-right: var(--space-2);
+}
+
+/* Tab × (.icon-button): 24px press area, 2px nearer the edge than the old 20px box so the tab keeps its width. */
+.view-tab-close {
+  margin-right: var(--space-2);
+}
+
+/* Small round + right after the last tab (Chrome-like); it never stretches like a tab. */
+.view-tab.add {
+  flex: none;
+  width: var(--control-md);
+  height: var(--control-md);
+  margin: 0 0 0 var(--space-4);
+  padding: 0;
+  border-radius: var(--radius-control);
+  justify-content: center;
+  color: var(--ink-2);
+}
+
+.view-tab.add:hover {
+  background: var(--veil);
+  color: var(--ink);
+}
+
+.dashboard-content {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  padding: var(--space-7) 36px 96px var(--space-8);
+}
+
+.robot-section {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  padding-bottom: var(--space-7);
+  border-bottom: 1px solid var(--line);
+}
+
+.robot-head {
+  height: 25px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.robot-head h2 {
+  font-size: var(--text-heading);
+  font-weight: var(--weight-bold);
+}
+
+.slip-badge {
+  height: 22px;
+  padding: 0 var(--space-4) 0 var(--space-3);
+  border-radius: var(--radius-pill);
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-3);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  background: var(--bg-2);
+  color: var(--ink-2);
+  font: var(--weight-medium) var(--text-caption) var(--font-sans);
+}
+
+/* Header status (수신 중 · 링크 미지정 …) as the neutral state chip: dot + text, the same pill as .state-chip (D12). */
+.slip-badge::before {
+  content: '';
+  flex: none;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--ink-3);
+}
+
+/* 오류 표시: a device or sensor error in the header, drawn as the alert state chip (dot + text, D12);
+   the full list is in the tooltip. */
+.slip-badge.fault {
+  max-width: 420px;
+  background: var(--alert-soft);
+  color: var(--alert-ink);
+}
+
+.slip-badge.fault::before {
+  background: var(--alert);
+}
+
+/* Exhibit header: the fault badge and 리셋 sit on the right, before the exit button. */
+.exhibit-fault {
+  margin-left: auto;
+}
+
+.exhibit-reset {
+  margin-left: auto;
+}
+
+.exhibit-fault + .exhibit-reset {
+  margin-left: 0;
+}
+
+/* E-STOP: the header tools' hairline button in a light red, with the red stop-sign icon. Unavailable (not wired to
+   the core yet) it is a plain gray button with a grayscale sign, like the record bar's disabled tools, so it never
+   looks ready to stop anything while it cannot. */
+.estop {
+  height: var(--control-md);
+  padding: 0 var(--space-5) 0 var(--space-4);
+  border: 1px solid var(--alert-edge);
+  border-radius: var(--radius-control);
+  background: var(--alert-soft);
+  color: var(--alert);
+  font: var(--weight-bold) var(--text-small) var(--font-sans);
+  letter-spacing: 0.02em;
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-3);
+}
+
+:root[data-theme='dark'] .estop:not(:disabled) {
+  color: var(--alert-ink); /* --alert는 --alert-soft 위 4.42 */
+}
+
+.estop:hover:not(:disabled) {
+  border-color: var(--alert);
+  background: var(--alert-soft-hover);
+}
+
+/* Gray face; the words and the sign follow the shared disabled rule. */
+.estop:disabled {
+  border-color: var(--line);
+  background: var(--bg-2);
+}
+
+
+
+
+/* ---------- sensor dock ---------- */
+.sensor-dock {
+  padding-top: 14px;
+  display: flex;
+  flex-direction: column;
+}
+
+.layout-board {
+  display: flex;
+  flex-direction: column;
+}
+
+.layout-row {
+  display: flex;
+}
+
+.layout-row > * {
+  flex: 1;
+  min-width: 0;
+}
+
+/* A split: its children side by side (row) or top to bottom (column), 8px splitter tracks between. */
+.layout-split {
+  display: grid;
+  min-width: 0;
+  min-height: 0;
+}
+
+.layout-split.row {
+  grid-template-rows: minmax(0, 1fr);
+}
+
+.layout-split.column {
+  grid-template-columns: minmax(0, 1fr);
+}
+
+/* Space below the last row; becomes a drop target for a new bottom row. */
+.layout-tail {
+  min-height: 160px;
+  border: 2px dashed transparent;
+  border-radius: var(--radius-card);
+}
+
+.layout-tail.over {
+  border-color: var(--ink);
+  background: var(--veil);
+}
+
+.cell-slot {
+  position: relative;
+  min-width: 0;
+  min-height: 0;
+  display: flex;
+}
+
+.cell-slot > .pane,
+.cell-slot > .empty-cell {
+  flex: 1;
+  min-width: 0;
+}
+
+.pane-header[draggable='true'] {
+  cursor: grab;
+}
+
+.pane-header[draggable='true'] button {
+  cursor: pointer;
+}
+
+.dialog-foot .push-left,
+.dialog-foot .push-left-btn {
+  margin-right: auto;
+}
+
+.dialog-foot .push-left {
+  white-space: normal;
+}
+
+/* Drop preview: the half the panel will take, or the whole cell for replace/swap. */
+.drop-zone {
+  position: absolute;
+  z-index: var(--z-drop);
+  border: 2px solid var(--ink);
+  border-radius: var(--radius-card);
+  background: var(--veil);
+  pointer-events: none;
+}
+
+.drop-zone.center {
+  inset: 0;
+}
+
+.drop-zone.left {
+  inset: 0 50% 0 0;
+}
+
+.drop-zone.right {
+  inset: 0 0 0 50%;
+}
+
+.drop-zone.top {
+  inset: 0 0 50% 0;
+}
+
+.drop-zone.bottom {
+  inset: 50% 0 0 0;
+}
+
+.splitter {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  touch-action: none;
+}
+
+.splitter.col {
+  cursor: col-resize;
+}
+
+.splitter.row {
+  height: 8px;
+  cursor: row-resize;
+}
+
+.splitter::after {
+  content: '';
+  border-radius: 1px;
+  background: var(--grip);
+}
+
+.splitter.col::after {
+  width: 2px;
+  height: 28px;
+}
+
+.splitter.row::after {
+  width: 28px;
+  height: 2px;
+}
+
+.splitter:hover::after,
+.splitter:focus-visible::after,
+.splitter.dragging::after {
+  background: var(--ink);
+}
+
+.splitter.col:hover::after,
+.splitter.col.dragging::after {
+  height: 48px;
+}
+
+.splitter.row:hover::after,
+.splitter.row.dragging::after {
+  width: 48px;
+}
+
+.empty-cell {
+  position: relative;
+  border: 1px dashed var(--grip);
+  border-radius: var(--radius-card);
+  background: var(--bg-2);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.empty-close {
+  position: absolute;
+  top: 6px;
+  right: 6px;
+}
+
+.empty-add {
+  width: 56px;
+  height: 56px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-control);
+  background: var(--bg);
+  color: var(--ink-2);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.empty-add:hover:not(:disabled) {
+  background-image: linear-gradient(var(--veil), var(--veil));
+  color: var(--ink);
+}
+
+.empty-choices,
+.empty-groups {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: var(--space-4);
+  padding: var(--space-4);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-card);
+  background: var(--bg);
+}
+
+.empty-groups {
+  flex-wrap: wrap;
+  justify-content: center;
+  max-width: 80%;
+}
+
+/* One choice button for both steps (chart form, then sensor): the secondary button's border and hover, the chart
+   picture stacked over its name. The corner × stays the pane's own close tool (.icon-button.pane-tool). */
+.empty-pick {
+  min-width: 64px;
+  min-height: var(--control-md);
+  padding: var(--space-2) 10px;
+  border: 1px solid var(--line-control);
+  border-radius: var(--radius-control);
+  color: var(--ink);
+  font-size: var(--text-small);
+  font-weight: var(--weight-medium);
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-1);
+}
+
+.empty-pick:hover {
+  background: var(--veil);
+}
+
+.pane {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  border: 1px solid var(--line-2);
+  border-radius: var(--radius-card);
+  background: var(--bg);
+  overflow: hidden;
+}
+
+/* The mechanism tab's 3D cell (default dashboard, like 전체 화면): the view fills the pane. */
+.mechanism-pane {
+  position: relative;
+}
+
+.mechanism-pane > .mechanism-view,
+.mechanism-pane > .home-view {
+  flex: 1;
+  min-height: 0;
+}
+
+.pane-header {
+  height: var(--bar-pane);
+  flex: none;
+  display: flex;
+  align-items: center;
+  gap: var(--space-1);
+  padding: 0 var(--space-3) 0 10px;
+  border-bottom: 1px solid var(--line);
+}
+
+.pane-title {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-3);
+  min-width: 0;
+  white-space: nowrap;
+  overflow: hidden;
+}
+
+.pane-title strong,
+.pane-title span {
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.pane-title span {
+  flex: 0 1 auto;
+}
+
+.pane-title strong {
+  font: var(--weight-bold) var(--text-small) var(--font-sans);
+}
+
+.pane-title span {
+  color: var(--ink-3);
+  font: var(--text-caption) var(--font-mono);
+}
+
+.pane-tools {
+  margin-left: auto;
+  flex: 0 1 auto;
+  min-width: 0;
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+}
+
+/* A narrow pane: the tools scroll sideways (mouse wheel) and 닫기 stays visible. */
+.pane-tools-scroll {
+  min-width: 0;
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+
+.pane-tools-scroll > * {
+  flex: none;
+}
+
+/* The strip's cut-off ends: a soft shadow; hovering one shows an arrow that scrolls the hidden tools into view. */
+.pane-tools-strip {
+  position: relative;
+  min-width: 0;
+  display: inline-flex;
+  align-items: center;
+}
+
+.tools-edge {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 18px;
+  padding: 0;
+  border: none;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  /* Rounded on every side, so the shadow and the hover face end softly instead of on a hard line. */
+  border-radius: var(--radius-pill);
+  color: var(--ink-2);
+  cursor: pointer;
+  transition: background-color var(--motion-fast), box-shadow var(--motion-fast);
+}
+
+.tools-edge.left {
+  left: 0;
+  background: linear-gradient(to right, var(--edge-shade), transparent);
+}
+
+.tools-edge.right {
+  right: 0;
+  background: linear-gradient(to left, var(--edge-shade), transparent);
+}
+
+.tools-edge svg {
+  opacity: 0;
+  transition: opacity var(--motion-fast);
+}
+
+.tools-edge:hover,
+.tools-edge:focus-visible {
+  background: color-mix(in srgb, var(--bg) 78%, transparent);
+}
+
+.tools-edge.left:hover,
+.tools-edge.left:focus-visible {
+  box-shadow: 4px 0 6px -3px var(--edge-shadow);
+}
+
+.tools-edge.right:hover,
+.tools-edge.right:focus-visible {
+  box-shadow: -4px 0 6px -3px var(--edge-shadow);
+}
+
+/* A light hint, not a solid button: the tools under it stay readable. */
+.tools-edge:hover svg,
+.tools-edge:focus-visible svg {
+  opacity: 0.5;
+}
+
+.view-toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-1);
+}
+
+/* 따로 / 한번에: icon segments in the pane strip, each its own Mist chip (no track, so the divider stays outside),
+   as tall as the pane tools beside it (--control-sm). Hover and the chosen chip: the shared segment rules (.segmented). */
+.view-toggle button {
+  width: var(--control-md);
+  height: var(--control-sm);
+  border-radius: calc(var(--radius-control) - var(--space-1));
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--ink-2);
+  background: var(--bg-2);
+}
+
+.view-toggle-divider {
+  width: 1px;
+  height: 14px;
+  margin-left: var(--space-2);
+  background: var(--line);
+}
+
+.pane-body {
+  flex: 1;
+  min-height: 0;
+  padding: var(--space-5);
+  display: flex;
+  justify-content: center;
+}
+
+.vector-view {
+  position: relative;
+  flex: 1;
+  min-width: 0;
+  min-height: 0;
+  overflow: hidden;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-control);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* 1×1 (Σ 합성·단일 채널): one soft tile inside the pane, the same corner as the pane (no hairline, so no second
+   frame); grid cells keep a hairline to read apart. */
+.pane-body > .vector-view {
+  border: 0;
+  border-radius: var(--radius-card);
+}
+
+.vector-view.empty {
+  background: var(--chrome);
+}
+
+/* |v| as one lightness step: --bg washed with a little --accent, --t = |v| / MAG_MAX (set per cell), up to
+   --vector-wash. The accent arrow and --ink-2 text keep their contrast at the strongest wash. */
+.vector-view.tint {
+  background: color-mix(in oklab, var(--accent) calc(var(--t) * var(--vector-wash)), var(--bg));
+}
+
+.vector-label {
+  position: absolute;
+  top: 7px;
+  left: 9px;
+  color: var(--ink-2);
+  font: var(--weight-medium) var(--text-caption) var(--font-sans);
+}
+
+/* The 1×1 tile's text keeps clear of its rounder corner. */
+.pane-body > .vector-view .vector-label {
+  top: 12px;
+  left: 14px;
+}
+
+.pane-body > .vector-view .vector-values {
+  bottom: 10px;
+  left: 14px;
+}
+
+.vector-values {
+  position: absolute;
+  bottom: 6px;
+  left: 9px;
+  color: var(--ink-2);
+  font: var(--text-body) var(--font-mono);
+  white-space: pre;
+}
+
+/* Slip magnitude |v| above dx·dy: larger and darker so it reads first. */
+/* Slip size |v| first and large, with a small muted 크기 label above; dx·dy below as small, muted key/value pairs, so
+   the two levels read apart at a glance. Numbers use tabular figures so they do not jitter while values change. */
+.vector-mag {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  margin-bottom: var(--space-2);
+  color: var(--ink);
+  font: var(--weight-medium) var(--text-display)/var(--leading-tight) var(--font-mono);
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -0.01em;
+}
+
+.vector-axes small {
+  color: var(--ink-2); /* --ink-3은 가장 진한 --vector-wash 위 L 4.04·D 3.97로 4.5:1 미달 */
+  font: var(--weight-medium) var(--text-caption) var(--font-sans);
+  letter-spacing: 0;
+}
+
+/* The magnitude mark: a small arrow in a softer tone, so the number stays the strongest thing in the cell. */
+.vector-mag-icon {
+  flex: none;
+  color: var(--ink-3);
+}
+
+.vector-axes {
+  display: flex;
+  gap: var(--space-5);
+  font-size: var(--text-small);
+  font-variant-numeric: tabular-nums;
+}
+
+.vector-axes > span {
+  display: inline-flex;
+  align-items: baseline;
+  gap: var(--space-2);
+}
+
+.vector-grid .vector-mag {
+  margin-bottom: var(--space-1);
+  font-size: var(--text-heading);
+}
+
+.vector-grid .vector-mag {
+  gap: var(--space-2);
+}
+
+.vector-grid .vector-axes {
+  gap: var(--space-4);
+  font-size: var(--text-caption);
+}
+
+.vector-arrow {
+  width: 100%;
+  height: 100%;
+  max-width: 240px;
+  max-height: 240px;
+}
+
+/* Fits the pane body: height follows the body, width follows the array's aspect ratio, capped by the body width. */
+.vector-grid {
+  flex: none;
+  height: 100%;
+  max-width: 100%;
+  min-height: 0;
+  display: grid;
+  gap: var(--space-3);
+}
+
+.vector-grid .vector-label {
+  top: 4px;
+  left: 6px;
+}
+
+.vector-grid .vector-values {
+  bottom: 3px;
+  left: 6px;
+  font-size: var(--text-caption);
+}
+
+/* ---------- floating controls ---------- */
+.log-bar {
+  position: absolute;
+  right: 70px;
+  bottom: 16px;
+  /* Narrower than 480 in a narrow window (the window goes down to 420 wide), keeping 16px clear on the left. */
+  width: min(480px, calc(100% - 86px));
+  height: var(--bar-log);
+  padding: 0 var(--space-4);
+  border: 1px solid var(--line-2);
+  border-radius: var(--radius-card);
+  background: var(--bg);
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+}
+
+/* Status badge: the .state-chip pill (22px, weight 500, 7px dot); the state colors (live / rec / replay) stay. */
+.log-live {
+  height: 22px;
+  padding: 0 var(--space-4) 0 var(--space-3);
+  border: 1px solid transparent;
+  border-radius: var(--radius-pill);
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-3);
+  font-size: var(--text-caption);
+  font-weight: var(--weight-medium);
+}
+
+/* The dot takes the pill's state ink (--ok-ink, --alert-ink, --info-ink, --ink-2): 3:1 or more on its soft fill. */
+.log-live i {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: currentColor;
+}
+
+.log-divider {
+  width: 1px;
+  height: 18px;
+  background: var(--line);
+}
+
+/* Save/load results float just above the fixed-width bar so they stay visible without a hover. */
+.log-note {
+  position: absolute;
+  right: 0;
+  bottom: calc(100% + 4px);
+  max-width: 100%;
+  padding: var(--space-1) var(--space-4);
+  border: 1px solid var(--line-2);
+  border-radius: var(--radius-control);
+  background: var(--bg);
+  color: var(--ink-2);
+  font: var(--text-caption) var(--font-sans);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* Record bar tools (.icon-button, color C icons). */
+.log-button {
+  width: var(--control-md);
+  height: var(--control-md);
+}
+
+.log-time {
+  padding: 0 var(--space-2);
+  color: var(--ink-2);
+  font: var(--text-caption) var(--font-mono);
+}
+
+.log-timeline {
+  position: relative;
+  flex: 1;
+  height: 14px;
+}
+
+.log-timeline::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 6px;
+  height: 3px;
+  border-radius: 2px;
+  background: var(--line);
+}
+
+.log-timeline i {
+  position: absolute;
+  left: 4px;
+  top: 0;
+  width: 3px;
+  height: 14px;
+  border-radius: 1px;
+  background: var(--grip);
+}
+
+/* 조작창 toggle: a bordered square as tall as the record bar beside it (--bar-log), C 22px icon. */
+.control-window {
+  position: absolute;
+  right: 26px;
+  bottom: 16px;
+  width: var(--bar-log);
+  height: var(--bar-log);
+  border: 1px solid var(--line-2);
+  border-radius: var(--radius-control);
+  background: var(--bg);
+  color: var(--icon-strong);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.control-window:hover:not(:disabled) {
+  background-image: linear-gradient(var(--veil), var(--veil));
+}
+
+/* Open 조작 panel: pressed shows as Edge Gray fill, not an inverted button. */
+.control-window[aria-pressed='true'] {
+  border-color: var(--line-strong);
+  background: var(--fill);
+  color: var(--ink);
+}
+
+/* ---------- shared controls ---------- */
+/* Disabled, one set (4.1, D12). Words and one-color icons (tiers D·E, currentColor) turn --ink-disabled; color icons
+   (A·B·C·F·G) go grayscale with --opacity-disabled. The fade is never stacked on a gray color. Fields: the input rule
+   below (--bg-2 face). The color wins over class colors (selected, primary, danger), so it is the one !important. Say why
+   on screen or in title (D16·D18). */
+button:disabled {
+  color: var(--ink-disabled) !important;
+}
+
+:disabled svg[data-tier]:not([data-tier='D'], [data-tier='E']) {
+  filter: grayscale(1);
+  opacity: var(--opacity-disabled);
+}
+
+.muted {
+  color: var(--ink-3);
+}
+
+.small {
+  font-size: var(--text-caption);
+}
+
+.mono {
+  font-family: var(--font-mono);
+}
+
+.inline {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-4);
+}
+
+/* Secondary button: transparent with a hairline that follows the hover veil's rounded shape, so it reads as a
+   button. */
+.btn {
+  height: var(--control-md);
+  padding: 0 var(--space-6);
+  border: 1px solid var(--line-control);
+  border-radius: var(--radius-control);
+  background: transparent;
+  color: var(--ink);
+  font-size: var(--text-body);
+  font-weight: var(--weight-medium);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-3);
+}
+
+.btn:not(:disabled):hover {
+  background: var(--veil);
+}
+
+/* Primary CTA: the only pill. White with a hairline; hover darkens the hairline, not the fill. */
+.btn.primary {
+  border-radius: var(--radius-pill);
+  background: var(--bg);
+  color: var(--ink);
+  font-weight: var(--weight-bold);
+}
+
+.btn.primary:not(:disabled):hover {
+  background: var(--bg);
+  border-color: var(--ink-2);
+}
+
+/* Destructive actions keep the red text (functional color) on the hairline button. */
+.btn.danger-outline {
+  color: var(--alert);
+}
+
+.btn.small {
+  height: var(--control-sm);
+  padding: 0 var(--space-5);
+  font-size: var(--text-small);
+}
+
+.btn.wide {
+  width: 100%;
+}
+
+.btn.push-right {
+  margin-left: auto;
+}
+
+/* Link button (다시 찾기): words with an optional D icon, no face; 24px press area, hover darkens the words. */
+.link-button {
+  min-height: var(--control-sm);
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  color: var(--ink-2);
+  font-size: var(--text-small);
+}
+
+.link-button:hover:not(:disabled) {
+  color: var(--ink);
+}
+
+.chip,
+.tag {
+  padding: 1px var(--space-4);
+  border-radius: var(--radius-badge);
+  background: var(--bg-2);
+  color: var(--ink);
+  font-size: var(--text-caption);
+}
+
+/* One input rule (P3.5 shape) for every text, number and select field: the classed ones and the bare inputs of the
+   product, profile, operation and settings forms. --control-md pairs with .btn; the compact selects in dense rows and
+   pane strips (.kind-select, .graph-by) are --control-sm, the pane tool height. Disabled is one color change, no opacity (D16);
+   an invalid value shows on the border ([aria-invalid]). */
+.text-input,
+.num-input,
+.search,
+.kind-select,
+.graph-by,
+.settings-field select,
+.product-form input,
+.product-form select,
+.profile-sensors input,
+.profile-sensors select,
+.operation-actions select {
+  height: var(--control-md);
+  padding: 0 var(--space-5);
+  border: 1px solid var(--line-control);
+  border-radius: var(--radius-control);
+  background: var(--bg);
+  color: var(--ink);
+  font: inherit;
+  font-size: var(--text-body);
+}
+
+.kind-select,
+.graph-by {
+  height: var(--control-sm);
+  padding: 0 var(--space-3);
+  font-size: var(--text-small);
+}
+
+/* Pane-strip selects (차트 형태·종류·묶음) sit with the borderless pane tools: a quiet Mist chip like .view-toggle,
+   a hairline ring instead of the control border, and one keyboard focus ring (no black border on click). */
+.pane-header .graph-by {
+  border: 0;
+  border-radius: calc(var(--radius-control) - var(--space-1)); /* the .view-toggle chip's corner */
+  padding: 0 var(--space-2) 0 var(--space-4);
+  background: var(--bg-2);
+  box-shadow: inset 0 0 0 1px var(--line);
+  color: var(--ink-2);
+  font-weight: var(--weight-medium);
+}
+
+.pane-header .graph-by:hover:not(:disabled) {
+  background-image: linear-gradient(var(--veil), var(--veil));
+  color: var(--ink);
+}
+
+.pane-header .graph-by:focus {
+  box-shadow: inset 0 0 0 1px var(--line-control);
+}
+
+.pane-header .graph-by:focus-visible {
+  outline-offset: 1px;
+}
+
+:is(.text-input, .num-input, .search input, .kind-select, .graph-by, .settings-field select, .product-form input,
+  .profile-sensors input)::placeholder {
+  color: var(--ink-3);
+}
+
+.text-input:focus,
+.num-input:focus,
+.search:focus-within,
+.kind-select:focus,
+.graph-by:focus,
+.settings-field select:focus,
+.product-form :is(input, select):focus,
+.profile-sensors :is(input, select):focus,
+.operation-actions select:focus {
+  border-color: var(--ink);
+}
+
+:is(.text-input, .num-input, .kind-select, .graph-by, .settings-field select, .product-form input, .product-form select,
+  .profile-sensors input, .profile-sensors select, .operation-actions select):disabled,
+.search:has(input:disabled) {
+  background: var(--bg-2);
+  color: var(--ink-disabled);
+}
+
+:is(.text-input, .num-input, .kind-select, .graph-by, .settings-field select, .product-form input, .product-form select,
+  .profile-sensors input, .profile-sensors select, .operation-actions select)[aria-invalid='true'],
+.search:has(input[aria-invalid='true']) {
+  border-color: var(--alert-ink);
+}
+
+.num-input {
+  width: 56px;
+  padding: 0 var(--space-4);
+}
+
+.notice {
+  padding: var(--space-5) 14px;
+  border-radius: var(--radius-card);
+  background: var(--chrome);
+  color: var(--ink-2);
+  font-size: var(--text-small);
+  line-height: var(--leading-normal);
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+
+/* The one error line (4.1, D12): ErrorText in shared/ui/status.tsx, role=alert, under the thing it is about (a field's
+   own line, or the dialog body's end). A field's wrong value also marks its border ([aria-invalid], input rule). */
+.error-text {
+  color: var(--alert-ink);
+  font-size: var(--text-small);
+  line-height: var(--leading-normal);
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+
+/* ---------- ribbon menu ---------- */
+.ribbon-tool-wrap {
+  position: relative;
+}
+
+/* Menus, one set (4.2): ribbon popovers (.menu-popover: 기구 추가, 차트 대상) and the 3D face menu (.attach-menu), with
+   the MCP status popover and the chart's 대상 ☰ list on the same surface. Surface: --bg, 1px --line, --radius-card,
+   --space-2 padding, --z-menu. Item: --row-md tall, --ink-2, --text-body, inner corner the card's less that padding;
+   hover/keyboard focus a --veil with --ink (not on disabled items); disabled the shared rule. Section titles
+   .menu-popover-title. Keyboard (shared/ui/menu.ts): ↑/↓/Home/example between items, Esc closes; a menu opened from a
+   button focuses its first item. */
+.menu-popover,
+.mcp-popover,
+.attach-menu,
+.graph-list {
+  position: absolute;
+  z-index: var(--z-menu);
+  padding: var(--space-2);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-card);
+  background: var(--bg);
+}
+
+.menu-popover,
+.mcp-popover {
+  top: 58px;
+  left: 0;
+  width: 230px;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+}
+
+.menu-popover-title {
+  padding: var(--space-3) var(--space-4);
+  font-size: var(--text-small);
+  font-weight: var(--weight-bold);
+}
+
+.menu-popover-title:not(:first-child) {
+  margin-top: var(--space-2);
+}
+
+.menu-popover button,
+.attach-menu button {
+  height: var(--row-md);
+  border-radius: calc(var(--radius-card) - var(--space-2));
+  display: flex;
+  align-items: center;
+  gap: var(--space-4);
+  color: var(--ink-2);
+  font-size: var(--text-body);
+  text-align: left;
+}
+
+/* Item side padding: 10px waits on the 10·14px spacing decision; the face menu's long rows keep --space-4. */
+.menu-popover button {
+  padding: 0 10px;
+}
+
+.menu-popover button:hover:not(:disabled),
+.menu-popover button:focus-visible,
+.attach-menu button:hover:not(:disabled),
+.attach-menu button:focus-visible {
+  background: var(--veil);
+  color: var(--ink);
+}
+
+/* 차트 리본 in a custom tab: the sensor, board or mechanism to add the chart for (S15P31C105-237). */
+.chart-target-menu {
+  width: 260px;
+  max-height: 60vh;
+  overflow-y: auto;
+}
+
+.chart-target-name {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.chart-target-note {
+  margin-left: auto;
+  flex-shrink: 0;
+  color: var(--ink-3);
+  font-size: var(--text-caption);
+}
+
+/* ---------- dialog ---------- */
+.dialog {
+  /* Set here, not only as a fallback: a dialog rendered inside a wide one must not inherit its width. */
+  --dialog-width: var(--dialog-md);
+  width: min(var(--dialog-width), calc(100vw - 2 * var(--space-8)));
+  max-height: 80vh;
+  margin: auto;
+  padding: 0;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-dialog);
+  background: var(--bg);
+  color: var(--ink);
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+
+.dialog [role=alert], .dialog [role=status] { white-space: pre-wrap; overflow-wrap: anywhere; }
+.dialog-head > .dialog-title, .dialog-body > * { min-width: 0; }
+/* Widths, four steps (4.2): a class sets --dialog-width, the one width rule keeps --space-8 clear on each side of a
+   narrow window. sm 확인 · md 기본 · lg `Dialog wide` · xl 제품 프로필 · MY 기구 미리보기. */
+.dialog.confirm-dialog { --dialog-width: var(--dialog-sm); }
+.dialog.wide { --dialog-width: var(--dialog-lg); }
+.dialog.product-dialog,
+.dialog.mcp-mechanism-draft { --dialog-width: var(--dialog-xl); }
+.mcp-connection-dialog .dialog-body p { white-space: normal; overflow-wrap: anywhere; }
+.mcp-mechanism-draft .mechanism-view { flex: none; height: min(64vh, 600px); }
+.mcp-mechanism-draft .control-panel { max-height: min(560px, calc(64vh - 76px)); }
+.profile-sensors .coordinate-inputs input { width: 56px; }
+
+.dialog::backdrop {
+  background: var(--scrim);
+}
+
+.dialog-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  padding: var(--space-7) var(--space-7) var(--space-5);
+}
+
+.dialog-head h2 {
+  font-size: var(--text-heading);
+  font-weight: var(--weight-bold);
+}
+
+.dialog-head p {
+  margin-top: var(--space-1);
+  color: var(--ink-3);
+  font-size: var(--text-small);
+  line-height: var(--leading-normal);
+}
+
+.dialog-close,
+.dialog-back {
+  width: var(--control-md);
+  height: var(--control-md);
+}
+
+.dialog-body {
+  padding: 0 var(--space-7) var(--space-6);
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  overflow-y: auto;
+  max-height: calc(80vh - 140px);
+}
+/* body is nowrap for the dense chrome; paragraphs in a dialog wrap, or a long notice adds a horizontal scrollbar. */
+.dialog-body p { white-space: normal; overflow-wrap: anywhere; }
+
+.dialog-foot {
+  display: flex;
+  /* A narrow window: the buttons go on to a second line rather than squeezing the status text to one letter a line. */
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  align-items: center;
+  gap: var(--space-4);
+  padding: 14px var(--space-7);
+  border-top: 1px solid var(--line);
+}
+
+/* Operations shares the workspace row; its native dialog is nonmodal while docked. */
+.dialog.docked-panel {
+  position: relative;
+  inset: auto;
+  flex: none;
+  display: flex;
+  flex-direction: column;
+  align-self: stretch;
+  min-width: 0;
+  min-height: 0;
+  max-width: none;
+  max-height: none;
+  height: auto;
+  margin: 0;
+  border: 0;
+  border-left: 1px solid var(--line);
+  border-radius: 0;
+  overflow: hidden;
+}
+.dialog.docked-panel:not([open]) { display: none; }
+.docked-panel .dialog-head { flex: none; align-items: center; gap: var(--space-4); padding: calc(var(--space-6) - var(--space-1)) var(--space-6); }
+.docked-panel .dialog-head h2 { font-size: var(--text-title); }
+.docked-panel .dialog-head p { display: none; }
+.docked-panel .dialog-body { flex: 1; min-height: 0; max-height: none; padding: 0 var(--space-6) var(--space-6); overscroll-behavior: contain; }
+.docked-panel .dialog-foot { flex: none; flex-wrap: wrap; padding: var(--space-5) var(--space-6); }
+.operations-placement { flex: none; margin-right: var(--space-4); }
+.operations-panel .product-form { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(150px, 100%), 1fr)); }
+.operations-panel .product-form > *, .operations-panel .operation-actions > * { min-width: 0; max-width: 100%; }
+.operations-panel .product-form input, .operations-panel .product-form select { width: 100%; min-width: 0; }
+.operations-panel .scenario-name-field { grid-column: 1 / -1; }
+.scenario-overview, .scenario-start, .scenario-recent, .scenario-disclosure-content { display: grid; min-width: 0; gap: var(--space-3); }
+.scenario-overview { gap: var(--space-4); }
+.scenario-overview p, .scenario-overview .scenario-run { font-size: var(--text-small); line-height: var(--leading-normal); }
+.scenario-recent > h3 { font-size: var(--text-small); font-weight: var(--weight-bold); }
+.scenario-launch-actions { align-items: center; }
+.scenario-launch-actions > button { flex: none; }
+.scenario-disclosure { min-width: 0; border-top: 1px solid var(--line); }
+.scenario-disclosure > summary { cursor: pointer; padding: var(--space-2) 0; color: var(--ink-2); font-weight: var(--weight-medium); }
+.scenario-disclosure > summary:hover { color: var(--ink); }
+.scenario-disclosure-content { padding-top: var(--space-2); }
+.operations-panel .scenario-run-fields { grid-template-columns: repeat(auto-fit, minmax(min(130px, 100%), 1fr)); }
+.operations-panel .dialog-foot .btn { flex: none; }
+.dialog.operations-panel:not(.docked-panel)[open] { display: flex; flex-direction: column; overflow: hidden; }
+.operations-panel .dialog-head, .operations-panel .dialog-foot { flex: none; }
+.operations-panel .dialog-body { min-height: 0; max-height: none; overscroll-behavior: contain; scrollbar-gutter: stable; }
+.operations-tabbar { position: sticky; z-index: var(--z-raised); top: 0; flex: none; background: var(--bg); }
+.operations-tabs { flex-wrap: wrap; max-width: 100%; }
+.operations-inhibition { display: grid; margin: 0; }
+.operations-inhibition > span { grid-area: 1 / 1; min-width: 0; }
+.operations-inhibition > [aria-hidden=true] { visibility: hidden; }
+.operations-run-controls {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  gap: var(--space-4);
+  flex: 1 0 100%;
+  min-width: 0;
+}
+.operations-run-summary { display: grid; min-width: 0; gap: var(--space-1); }
+.operations-run-summary select, .operations-run-name {
+  width: 100%;
+  min-width: 0;
+  height: var(--control-sm);
+  line-height: var(--control-sm);
+}
+.operations-run-name { overflow: hidden; white-space: nowrap; text-overflow: ellipsis; font-weight: var(--weight-medium); }
+.operations-run-meta { display: grid; align-content: start; min-width: 0; min-height: calc(2em * var(--leading-normal)); color: var(--ink-2); font-size: var(--text-small); line-height: var(--leading-normal); }
+.operations-run-meta > span { overflow-wrap: anywhere; }
+.operations-run-meta > [role=timer] { font-variant-numeric: tabular-nums; }
+.operations-stop { white-space: nowrap; }
+.operations-resizer {
+  position: relative;
+  flex: 0 0 8px;
+  cursor: col-resize;
+  touch-action: none;
+  outline-offset: -2px;
+  background: var(--bg-2);
+}
+.operations-resizer::after { content: ''; position: absolute; inset: 0 2px; border-radius: var(--radius-pill); }
+.operations-resizer:hover::after, .operations-resizer.dragging::after, .operations-resizer:focus-visible::after { background: var(--grip); }
+.body:has(.operations-resizer.dragging), .body:has(.operations-resizer.dragging) * { cursor: col-resize !important; user-select: none; }
+
+/* Segments, one set (4.2): .segmented (tabs inside a dialog: role=tablist, aria-selected), .view-switch (대시보드 / 기구
+   on the tab strip: aria-pressed) and .view-toggle (따로 / 한번에 in the pane strip: aria-pressed).
+   Track --control-md tall: --space-1 padding around --control-sm buttons, inner corners the track's less that padding.
+   States: hover a veil over the face, chosen a white chip with a hairline (inset ring) at weight 700, focus the
+   shared ring, disabled the shared rule. Keyboard: Tab to each button, Enter/Space to choose. */
+.segmented,
+.view-switch {
+  display: inline-flex;
+  gap: var(--space-1);
+  padding: var(--space-1);
+  border-radius: var(--radius-control);
+  background: var(--bg-2);
+}
+
+.segmented {
+  align-self: flex-start;
+}
+
+.segmented button,
+.view-switch button {
+  height: var(--control-sm);
+  padding: 0 var(--space-6);
+  border-radius: calc(var(--radius-control) - var(--space-1));
+  color: var(--ink-2);
+  font-size: var(--text-small);
+  font-weight: var(--weight-medium);
+}
+
+:is(.segmented, .view-switch, .view-toggle) button:hover:not(:disabled, [aria-selected='true'], [aria-pressed='true']) {
+  background-image: linear-gradient(var(--veil), var(--veil));
+  color: var(--ink);
+}
+
+:is(.segmented, .view-switch, .view-toggle) button:is([aria-selected='true'], [aria-pressed='true']) {
+  background: var(--bg);
+  color: var(--ink);
+  font-weight: var(--weight-bold);
+  box-shadow: inset 0 0 0 1px var(--line);
+}
+
+/* Fills its row (배치 방식, 부위, 방향); smaller words, same heights. */
+.segmented.small {
+  align-self: stretch;
+}
+
+.segmented.small button {
+  flex: 1;
+  font-size: var(--text-caption);
+}
+
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+}
+
+.field-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.field-label {
+  align-self: flex-start;
+  font-size: var(--text-small);
+  font-weight: var(--weight-medium);
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-3);
+}
+
+.port-list {
+  border: 1px solid var(--line-2);
+  border-radius: var(--radius-card);
+  overflow: hidden;
+}
+
+.port-list > p {
+  padding: 10px var(--space-5);
+}
+
+.port-row {
+  height: 34px;
+  padding: 0 var(--space-5);
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: var(--text-small);
+}
+
+.port-row + .port-row {
+  border-top: 1px solid var(--line);
+}
+
+.port-row.selected {
+  background: var(--fill);
+}
+
+.port-row strong {
+  font: var(--weight-medium) var(--text-small) var(--font-mono);
+}
+
+.port-row span {
+  color: var(--ink-2);
+}
+
+.steps {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-5);
+}
+
+.steps.compact {
+  gap: 10px;
+}
+
+.step {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+}
+
+.step > span:last-child {
+  display: flex;
+  flex-direction: column;
+  white-space: normal;
+}
+
+.step strong {
+  font-size: var(--text-small);
+}
+
+.step small {
+  color: var(--ink-3);
+  font-size: var(--text-caption);
+}
+
+.step.skip strong {
+  color: var(--ink-3);
+}
+
+.step-skip {
+  width: var(--icon-md);
+  text-align: center;
+  color: var(--ink-3);
+}
+
+.spinner {
+  width: var(--icon-md);
+  height: var(--icon-md);
+  flex: none;
+  border: 2px solid var(--line-2);
+  border-top-color: var(--ink);
+  border-radius: 50%;
+  animation: spin 0.8s linear infinite;
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.detail-list {
+  display: grid;
+  grid-template-columns: 96px 1fr;
+  gap: var(--space-4) var(--space-5);
+  font-size: var(--text-small);
+}
+
+.detail-list dt {
+  color: var(--ink-3);
+}
+
+/* ⓘ: a secondary explanation shown on hover or focus (title), so the screen keeps only what is used. */
+.hint {
+  width: var(--icon-sm);
+  height: var(--icon-sm);
+  flex: none;
+  border-radius: 50%;
+  background: var(--fill);
+  color: var(--ink-2);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: help;
+}
+
+.hint:hover,
+.hint:focus-visible {
+  background: var(--ink-2);
+  color: var(--bg);
+}
+
+/* App tooltip (shared/ui/tooltip.ts): every title shows here, on hover after a short delay or at once on keyboard focus.
+   A manual popover, so it is in the top layer above modal dialogs; the inverted ink chip reads on both themes. */
+.app-tooltip {
+  position: fixed;
+  inset: auto;
+  margin: 0;
+  max-width: min(320px, calc(100vw - 2 * var(--space-4)));
+  padding: var(--space-2) var(--space-4);
+  border: 0;
+  border-radius: var(--radius-control);
+  background: var(--ink);
+  color: var(--bg);
+  font: var(--weight-regular) var(--text-small) / var(--leading-normal) var(--font-sans);
+  white-space: pre-line;
+  overflow-wrap: anywhere;
+  pointer-events: none;
+}
+
+/* Connection state: dot + word, the dot colored by tone. */
+.state-chip {
+  height: 22px;
+  padding: 0 var(--space-4) 0 var(--space-3);
+  border-radius: var(--radius-pill);
+  background: var(--bg-2);
+  color: var(--ink-2);
+  font-size: var(--text-caption);
+  font-weight: var(--weight-medium);
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-3);
+  white-space: nowrap;
+}
+
+.state-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--ink-3);
+}
+
+.state-chip.ok .state-dot {
+  background: var(--ok);
+}
+
+.state-chip.warn .state-dot {
+  background: var(--warn);
+}
+
+.state-chip.alert .state-dot {
+  background: var(--alert);
+}
+
+/* 고급 · 진단: link timing, sequence and the sketch build, folded under one line until asked for. */
+.more-info {
+  border-top: 1px solid var(--line);
+  padding-top: 10px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  font-size: var(--text-small);
+}
+
+.more-info > summary {
+  align-self: flex-start;
+  color: var(--ink-2);
+  cursor: pointer;
+}
+
+.more-info > summary:hover {
+  color: var(--ink);
+}
+
+.more-info .detail-list {
+  grid-template-columns: max-content 1fr;
+}
+
+.more-info > .btn {
+  align-self: flex-start;
+}
+
+.search {
+  display: flex;
+  align-items: center;
+  gap: var(--space-4);
+  color: var(--ink-3);
+}
+
+.search input {
+  flex: 1;
+  border: none;
+  background: none;
+  color: var(--ink);
+  font: inherit;
+  outline: none;
+}
+
+.preset-list {
+  max-height: 340px;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+}
+
+.preset-card {
+  padding: 10px 14px 10px 10px;
+  border: 1px solid var(--line-2);
+  border-radius: var(--radius-card);
+  display: flex;
+  align-items: center;
+  gap: var(--space-5);
+  text-align: left;
+}
+
+.preset-card:hover:not([aria-selected='true']) {
+  background: var(--veil);
+}
+
+.preset-card[aria-selected='true'] {
+  border-color: var(--ink);
+  background: var(--fill);
+}
+
+/* Model thumbnail: the renders are transparent and sit on a fixed light plate in both themes (D13; the white nova2 arm
+   needs it on dark). In a preset card it is 56px: at 42px the white arm of nova2 read as an empty box. */
+.preset-thumb {
+  flex: none;
+  width: 44px;
+  height: 44px;
+  overflow: hidden;
+  border: 1px solid var(--icon-plate-line);
+  border-radius: 8px;
+  background: var(--icon-plate);
+  color: var(--ink-2);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.preset-card .preset-thumb {
+  width: 56px;
+  height: 56px;
+}
+
+.preset-thumb img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+.preset-main {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+}
+
+.preset-main strong {
+  font: var(--weight-medium) var(--text-body) var(--font-sans);
+}
+
+.preset-tags {
+  display: flex;
+  gap: var(--space-2);
+}
+
+.preset-maker {
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-3);
+  color: var(--ink-2);
+  font-size: var(--text-caption);
+}
+
+.preset-maker i {
+  width: var(--icon-md);
+  height: var(--icon-md);
+  border: 1px solid var(--ink-2);
+  border-radius: 50%;
+  font-style: normal;
+  font-size: var(--text-caption);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* ---------- sensor wizard ---------- */
+.main {
+  position: relative;
+}
+
+/* Never taller than the view below its top (54px) with a 12px margin: the body scrolls, the head and the 추가 row stay. */
+.wizard {
+  position: absolute;
+  z-index: var(--z-wizard);
+  top: 54px;
+  left: 18px;
+  width: 340px;
+  max-width: calc(100% - 36px); /* a narrow window: inside the view, not cut off */
+  max-height: calc(100% - 66px);
+  border: 1px solid var(--line-2);
+  border-radius: var(--radius-card);
+  background: var(--bg);
+  display: flex;
+  flex-direction: column;
+}
+
+.wizard-head,
+.wizard-foot {
+  flex: none;
+}
+
+.wizard-head {
+  height: var(--bar-pane);
+  padding: 0 var(--space-4) 0 10px;
+  border-bottom: 1px solid var(--line);
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  font-size: var(--text-body);
+}
+
+.wizard-head strong {
+  font: var(--weight-bold) var(--text-title) var(--font-sans);
+}
+
+.wizard-head .muted {
+  font-size: var(--text-caption);
+}
+
+.wizard-head .icon-button {
+  margin-left: auto;
+}
+
+.stepper {
+  list-style: none;
+  padding: 10px var(--space-5) var(--space-3);
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  color: var(--ink-3);
+  font-size: var(--text-small);
+}
+
+.stepper li {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+}
+
+.stepper li > svg {
+  margin-right: var(--space-1);
+  color: var(--grip);
+}
+
+.stepper .current {
+  color: var(--ink);
+  font-weight: var(--weight-bold);
+}
+
+/* Steps passed: a shade darker than the ones ahead; no numbers, the labels and › carry the order. */
+.stepper .done {
+  color: var(--ink-2);
+}
+
+/* A step that can be opened from the row: a hover veil like the other quiet buttons. */
+.stepper-link {
+  margin: -2px -6px;
+  padding: var(--space-1) var(--space-3);
+  border-radius: calc(var(--radius-control) - var(--space-1));
+}
+
+.stepper-link:hover,
+.stepper-link:focus-visible {
+  background: var(--veil);
+  color: var(--ink);
+}
+
+/* 센서 추가: channel, layout and mechanism blocks, each under a short label with its ⓘ. */
+.wizard-section {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+}
+
+.wizard-label-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-4);
+}
+
+.wizard-label-row .kind-select {
+  flex: none;
+  width: auto;
+}
+
+/* 배열 | 각각 단일 and 행×열 on one line; below it the small cell map and 순서대로 채우기. */
+.wizard-shape {
+  flex-wrap: nowrap;
+}
+
+.wizard-board .mechanism-select {
+  flex: 1 1 0;
+  min-width: 0;
+}
+
+.wizard-preview {
+  align-items: flex-start;
+  flex-wrap: nowrap;
+}
+
+.wizard-preview .layout-preview {
+  padding: 0;
+  background: none;
+  justify-content: start;
+}
+
+.wizard-label {
+  align-self: flex-start;
+  color: var(--ink-2);
+  font-weight: var(--weight-medium);
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-3);
+}
+
+.wizard-body {
+  min-height: 0;
+  overflow-y: auto;
+  padding: 10px var(--space-5) var(--space-5);
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  font-size: var(--text-small);
+}
+
+.wizard-foot {
+  padding: 10px var(--space-5);
+  border-top: 1px solid var(--line);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-4);
+  font-size: var(--text-small);
+}
+
+.wizard-empty {
+  padding: 18px 0 var(--space-4);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-3);
+  text-align: center;
+}
+
+.wizard-empty strong {
+  color: var(--ink);
+}
+
+.wizard-board {
+  font-size: var(--text-small);
+  flex-wrap: nowrap;
+}
+
+/* Board and 종류 dropdowns share the row and shrink to fit the wizard. */
+.wizard-board .text-input {
+  flex: 1 1 0;
+  min-width: 0;
+}
+
+.wizard-board .wizard-label {
+  flex: none;
+  align-self: center;
+}
+
+.layout-preview {
+  padding: 14px;
+  border-radius: var(--radius-card);
+  background: var(--bg-2);
+  display: grid;
+  grid-template-columns: repeat(auto-fill, 32px);
+  justify-content: center;
+  gap: var(--space-2);
+}
+
+/* Square cells: 32px tracks set by .layout-preview; a merged cell spans several tracks. */
+.layout-cell {
+  min-height: 32px;
+  border: 1px solid var(--ink-2);
+  border-radius: 4px;
+  background: var(--bg);
+  font-size: var(--text-caption);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.summary {
+  display: grid;
+  grid-template-columns: 64px 1fr;
+  gap: var(--space-3) 10px;
+  font-size: var(--text-caption);
+}
+
+.summary dt {
+  color: var(--ink-3);
+}
+
+.summary dd {
+  white-space: normal;
+}
+
+/* ---------- sidebar & dashboard additions ---------- */
+.tree-group {
+  list-style: none;
+}
+
+.tree-row.array.muted {
+  color: var(--ink-2);
+  font-size: var(--text-small);
+}
+
+/* Fold ▸/▾: --icon-sm wide like its spacer on rows without children, so names line up; the row (42/32px) is the
+   press height. Hover --ink, focus the shared ring. */
+.tree-chevron {
+  height: var(--icon-sm);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--ink-2);
+}
+
+.tree-chevron:hover {
+  color: var(--ink);
+}
+
+.home-view {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-4);
+  background: var(--bg-2);
+}
+
+.home-view strong {
+  color: var(--ink);
+}
+
+.tab-empty {
+  flex: 1;
+}
+
+/* Right side of the tab row: mechanism view switch and 기본 배치. */
+.view-tools {
+  margin-left: auto;
+  align-self: center;
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-4);
+}
+
+/* The segment set (.segmented) on the Sidebar Mist tab strip, so its track is the veil rather than mist. */
+.view-switch {
+  background: var(--veil);
+}
+
+.view-switch button {
+  padding: 0 var(--space-5);
+}
+
+/* Custom dashboards have no robot header; panels start right below the tabs. */
+.dashboard-content.custom .sensor-dock {
+  padding-top: 0;
+}
+
+/* 실시간 with nothing arriving: the live green as an outline with a filled dot, not gray; the green fill of the
+   whole pill stays reserved for receiving. */
+.log-live.off {
+  border-color: var(--ok-edge);
+  background: transparent;
+  color: var(--ok-ink);
+}
+
+/* Connection progress as one changing status line: each new message fades in. */
+.status-line .step {
+  animation: status-in var(--motion-base) ease;
+}
+
+@keyframes status-in {
+  from {
+    opacity: 0;
+    transform: translateY(4px);
+  }
+}
+
+/* 다시 찾기: the icon spins while the core looks up ports; the old list stays dimmed. */
+.link-button.refresh.searching svg {
+  animation: spin 0.8s linear infinite;
+}
+
+.port-list.stale {
+  opacity: 0.5;
+  pointer-events: none;
+  transition: opacity var(--motion-fast) ease;
+}
+
+/* Empty cells when an array has more cells than channels. */
+.layout-cell.empty {
+  border-style: dashed;
+  background: transparent;
+}
+
+/* 센서 설정: channel checkboxes of the sensor's board. */
+.channel-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-3);
+}
+
+.chip-check {
+  height: var(--control-md);
+  padding: 0 10px;
+  border: 1px solid var(--line-control);
+  border-radius: var(--radius-control);
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-3);
+  font-size: var(--text-small);
+}
+
+/* 센서 설정 channel chips are toggle buttons (press or sweep). */
+.chip-check[aria-pressed='true'] {
+  border-color: var(--ink);
+  background: var(--chrome);
+  font-weight: var(--weight-medium);
+}
+
+.chip-check:hover:not(:disabled):not([aria-pressed='true']) {
+  background: var(--veil);
+}
+
+.chip-check:disabled {
+  background: var(--bg-2);
+}
+
+/* 채널 설정 빌드: generated sketch constants. */
+.code-preview {
+  max-height: 260px;
+  overflow: auto;
+  padding: var(--space-5) 14px;
+  border: 1px solid var(--line-2);
+  border-radius: var(--radius-card);
+  background: var(--bg-2);
+  font: var(--text-small)/var(--leading-loose) var(--font-mono);
+  white-space: pre;
+  user-select: text;
+}
+
+.num-input.wide {
+  width: 88px;
+}
+
+.kind-select {
+  width: 100%;
+  min-width: 0;
+}
+
+/* 기구 뷰 (-36 model): canvas over the grey view, view cube bottom-left, 조작 panel bottom-right. */
+.mechanism-view {
+  position: relative;
+  flex: 1;
+  min-height: 0;
+  /* Same white as the dashboard so the selected tab runs straight into the view. */
+  background: var(--bg);
+}
+
+.mechanism-canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  touch-action: none;
+  cursor: grab;
+}
+
+.mechanism-canvas:active {
+  cursor: grabbing;
+}
+
+.mechanism-loading {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: var(--icon-xl);
+  height: var(--icon-xl);
+  margin: -14px 0 0 -14px;
+}
+
+.mechanism-error {
+  position: absolute;
+  inset: 0;
+}
+
+.view-cube {
+  position: absolute;
+  left: 20px;
+  bottom: 20px;
+  width: 80px;
+  height: 80px;
+  overflow: visible;
+  /* A frosted glass rounded cube like the sensor pins: no drawn lines, light faces set apart by darker rounded bevels,
+     a translucent body and a feathered outline (a light halo that fades to transparent over a soft shade); the accent
+     marks the picked view. robotModel.ts builds the curved edges and corners from small .cube-skin pieces. */
+  filter: drop-shadow(0 0 3px color-mix(in srgb, var(--bg) 80%, transparent)) drop-shadow(0 1px 6px var(--edge-shade));
+}
+
+/* Opacity on the whole body, not per piece, so the curved pieces join without seams. */
+.view-cube .cube-body {
+  opacity: 0.6;
+}
+
+/* The curved pieces form a groove a shade darker than the panels. Each strokes in its own fill color to close the
+   hairline gaps between pieces. */
+.view-cube .cube-skin {
+  --skin: color-mix(
+    in srgb,
+    var(--ink) 12%,
+    color-mix(in srgb, var(--cube-face-lit) calc(var(--cube-lit, 1) * 100%), var(--cube-face-dim))
+  );
+  fill: var(--skin);
+  stroke: var(--skin);
+  stroke-width: 0.6;
+  stroke-linejoin: round;
+  transition: fill var(--motion-fast) ease, stroke var(--motion-fast) ease;
+}
+
+/* Light rounded panels on the faces (squares) and corners (triangles). */
+.view-cube .cube-panel {
+  fill: color-mix(in srgb, var(--cube-face-lit) calc(var(--cube-lit, 1) * 100%), var(--cube-face-dim));
+  transition: fill var(--motion-fast) ease;
+}
+
+.view-cube [role='button']:hover .cube-panel,
+.view-cube [role='button']:focus-visible .cube-panel,
+.view-cube [aria-pressed='true'] .cube-panel {
+  fill: color-mix(in srgb, var(--accent) 22%, var(--bg));
+}
+
+.view-cube [role='button'] {
+  cursor: pointer;
+  outline: none;
+}
+
+.view-cube [role='button']:hover .cube-skin,
+.view-cube [role='button']:focus-visible .cube-skin,
+.view-cube [aria-pressed='true'] .cube-skin {
+  --skin: color-mix(in srgb, var(--accent) 30%, var(--bg));
+}
+
+/* Printed on its face (robotModel.ts maps it onto the face plane): the app sans, small and bold in a muted ink. */
+.view-cube text {
+  fill: var(--ink);
+  fill-opacity: 0.5;
+  font-family: var(--font-sans);
+  /* viewBox units: about 6.5px on the 80px cube, sized to the smaller flat face */
+  font-size: 10.5px;
+  font-weight: var(--weight-bold);
+  letter-spacing: -0.02em;
+  text-anchor: middle;
+  dominant-baseline: central;
+  pointer-events: none;
+}
+
+.view-cube text.active {
+  fill: var(--accent);
+  fill-opacity: 0.85;
+}
+
+.control-panel {
+  position: absolute;
+  right: 26px;
+  bottom: 64px;
+  width: 300px;
+  padding: var(--space-6);
+  border: 1px solid var(--line-2);
+  border-radius: var(--radius-card);
+  background: var(--bg);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-5);
+  /* Many joints (a MY 기구 arm with a gripper) would run past the view: cap the height (the view below the top bar,
+     ribbon, tabs and header, less the 64px bottom gap) and scroll inside. */
+  max-height: min(560px, calc(100vh - 330px));
+  overflow-y: auto;
+  /* overflow-y alone makes the other axis scrollable too; long rows wrap instead (S15P31C105-385). */
+  overflow-x: hidden;
+  scrollbar-width: thin;
+}
+
+/* Rows keep their height and scroll rather than squeeze. */
+.control-panel > * {
+  flex-shrink: 0;
+  min-width: 0;
+}
+
+/* Every row fits the panel's width (no sideways scroll): selects and the feedback chip take the width and cut long
+   text with …, the full text in the tooltip; notes wrap. */
+.control-panel .field-label {
+  align-self: stretch;
+  min-width: 0;
+  display: block;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.control-panel select {
+  width: 100%;
+  min-width: 0;
+  text-overflow: ellipsis;
+}
+
+.control-panel p {
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+
+.control-panel [role='status'] {
+  min-width: 0;
+}
+
+.control-panel .state-chip {
+  display: block;
+  width: fit-content;
+  max-width: 100%;
+  line-height: 22px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.control-panel .state-chip .state-dot {
+  display: inline-block;
+  margin-right: var(--space-3);
+  vertical-align: 1px;
+}
+
+/* Feedback state: the short chip, then the ⓘ holding the source, raw values and the full wording (D18). */
+.feedback-status {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+}
+
+.feedback-status .state-chip {
+  min-width: 0;
+}
+
+.control-panel-head {
+  display: flex;
+  align-items: baseline;
+  gap: var(--space-4);
+}
+
+.control-panel-head strong {
+  font: var(--weight-bold) var(--text-title) var(--font-sans);
+}
+
+.control-panel-head .muted {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.joint-row {
+  display: grid;
+  grid-template-columns: 30px minmax(0, 1fr) auto;
+  align-items: center;
+  gap: var(--space-4);
+  font-size: var(--text-small);
+}
+
+/* q1 · 개폐: the same weight as the field labels above and below it. */
+.joint-row > span:first-child {
+  font-weight: var(--weight-medium);
+}
+
+.joint-row input {
+  width: 100%;
+}
+
+/* Joint angle typed in degrees next to its slider. */
+.joint-value {
+  display: flex;
+  align-items: center;
+  gap: var(--space-1);
+  font-size: var(--text-small);
+  color: var(--ink-2);
+}
+
+.joint-row .joint-value input {
+  width: 68px;
+  height: var(--control-sm);
+  padding: 0 var(--space-4);
+  font-size: var(--text-small);
+  text-align: right;
+}
+
+.control-panel .btn.small {
+  align-self: flex-start;
+}
+
+/* Six ORCA parts fit on one row of the 조작 panel. */
+.control-panel .segmented.small button {
+  min-width: 0;
+  padding: 0 var(--space-2);
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* Preset cards: maker logo. */
+.maker-logo {
+  display: block;
+  height: 16px;
+  width: auto;
+}
+
+.maker-logo.tall {
+  height: 28px;
+}
+
+/* The logos are dark marks for a light page and no official light files are bundled: in dark mode each sits on the
+   fixed light plate instead of being filtered (D13). */
+:root[data-theme='dark'] .maker-logo {
+  box-sizing: content-box;
+  padding: 3px var(--space-3);
+  border: 1px solid var(--icon-plate-line);
+  border-radius: var(--radius-control);
+  background: var(--icon-plate);
+}
+
+/* Drag handles in the grip gray, not the 3차 글자 token (the icon paints currentColor). */
+[data-icon='DragIcon'] {
+  flex: none;
+  color: var(--grip);
+}
+
+/* 센서 부착: a sensor dropped on a mechanism (sidebar row or 기구 뷰) and the attach dialog. */
+.tree-row.drop-over,
+.mechanism-view.drop-over,
+.home-view.drop-over {
+  box-shadow: inset 0 0 0 2px var(--ink);
+}
+
+.attach-steps {
+  padding: 0;
+}
+
+.attach-stage {
+  position: relative;
+  flex: none;
+  /* Leaves room for the number rows inside the dialog body (80vh - 140px). */
+  height: clamp(240px, calc(80vh - 320px), 440px);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-card);
+  overflow: hidden;
+}
+
+.attach-notice {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* 센서 부착 기구 step: 기본 위치 / 직접 수정 on one line, the spot 기본 위치 takes after them. */
+.attach-mode {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-3) var(--space-6);
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+.attach-mode > legend {
+  float: left;
+  margin-right: var(--space-2);
+  padding: 0;
+}
+
+.attach-numbers {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-4) var(--space-7);
+}
+
+.attach-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.attach-row .num-input {
+  width: 78px;
+}
+
+/* A port row: the label (radio, path, info) fills it; a busy port's gear and 연결 끊기 sit at the end, outside it. */
+.port-pick {
+  flex: 1;
+  min-width: 0;
+  align-self: stretch;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  cursor: pointer;
+}
+
+/* The danger button stands apart from the gear, at the row's very end. */
+.port-row .port-off {
+  margin-left: var(--space-2);
+}
+
+/* Confirm messages keep their line breaks and wrap Korean between words, not inside one (자동으/로). */
+.confirm-message {
+  white-space: pre-line;
+  word-break: keep-all;
+  overflow-wrap: anywhere;
+}
+
+/* 장치 설정: device picker with its rename button; the port in use. */
+.device-pick {
+  display: flex;
+  align-items: center;
+  gap: var(--space-4);
+}
+
+.device-pick .text-input {
+  flex: 1;
+}
+
+/* 이름 바꾸기: a 28px press area like the other icon buttons, not just the 14px icon. */
+.device-pick .icon-button {
+  width: var(--control-md);
+  height: var(--control-md);
+}
+
+.port-current {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-4);
+}
+
+.port-current .state-chip {
+  margin-left: auto;
+}
+
+.port-row .port-gear {
+  width: var(--control-md);
+  height: var(--control-md);
+}
+
+/* 장치 설정 › 센서: the board's sensors and 센서 추가. */
+.sensor-line {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+/* 기구 설정 › 배정 센서: a chip per sensor, its × (떼기) inside at the right. */
+.assigned-sensors {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-2);
+}
+
+.assigned-sensors .chip {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-1);
+  padding-right: var(--space-1);
+}
+
+/* 기구 배정: dropdown and the chosen mechanism's mini preview. */
+.mechanism-select {
+  display: flex;
+  align-items: center;
+  gap: var(--space-4);
+}
+
+.mechanism-select .text-input {
+  flex: 1;
+  min-width: 0;
+}
+
+/* 센서 부착: small view cube and 원위치 on the left of the 3D area. */
+.attach-view {
+  position: absolute;
+  left: 10px;
+  bottom: 10px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-3);
+}
+
+.attach-view .view-cube {
+  position: static;
+  width: 52px;
+  height: 52px;
+}
+
+.attach-home {
+  width: var(--control-md);
+  height: var(--control-md);
+  background: var(--bg);
+  border: 1px solid var(--line-2);
+}
+
+/* Keep the white face on hover; the icon-button veil would replace it with a translucent one. */
+.attach-home:hover:not(:disabled) {
+  background: var(--bg);
+  background-image: linear-gradient(var(--veil), var(--veil));
+}
+
+/* Dialog back button (‹) before the title, e.g. 장치 설정 opened from 장치 연결. */
+.dialog-back {
+  margin: 0 var(--space-3) 0 -6px;
+}
+
+.dialog-head .dialog-title {
+  flex: 1;
+}
+
+/* 기록 바: 실시간 is a button (back from replay), the timeline a range input, the time red while recording. */
+button.log-live {
+  background: var(--fill);
+  color: var(--ink-2);
+}
+
+button.log-live.off:hover {
+  border-color: var(--ok-ink);
+  background: var(--ok-soft);
+  color: var(--ok-ink);
+}
+
+input.log-timeline {
+  /* A range keeps a ~129px track otherwise: in a narrow window the timeline gives way so 저장·열기 stay in the bar. */
+  min-width: 0;
+  margin: 0 var(--space-2);
+  height: 14px;
+  accent-color: var(--accent);
+  cursor: pointer;
+}
+
+input.log-timeline::before {
+  content: none;
+}
+
+input.log-timeline:disabled {
+  opacity: var(--opacity-disabled);
+  cursor: default;
+}
+
+.log-time.recording {
+  color: var(--alert-ink);
+}
+
+/* 기구 뷰 sensor pins and windows: a pin on each attached sensor (grows on hover) and its panel in a window,
+   joined by a bowed leader: a fine round-dotted accent line over its own soft blurred glow (glass, not a rule). */
+.sensor-overlay {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.sensor-leaders {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.sensor-leaders path {
+  fill: none;
+  stroke: var(--accent);
+  stroke-linecap: round;
+}
+
+.sensor-leaders .leader-glow {
+  stroke-opacity: 0.28;
+  stroke-width: 6;
+}
+
+.sensor-leaders .leader-line {
+  stroke-opacity: 0.8;
+  stroke-width: 2;
+  stroke-dasharray: 0.5 6;
+}
+
+/* A light paper disc that sits on the model (hairline + soft shade), not a black badge; open = an accent ring,
+   the same blue as the sensor tile, so the pin and its window read as one. No drawn rim: the disc's own color
+   blurs outward (a feathered halo that fades to transparent) over a soft shade, so its edge melts into the model.
+   The disc and halo are see-through so the model (a gripper tip, the sensor on it) shows behind; hover, focus and
+   open fill it in. */
+.sensor-pin {
+  position: absolute;
+  width: var(--control-md);
+  height: var(--control-md);
+  border: none;
+  border-radius: 50%;
+  background: color-mix(in srgb, var(--bg) 45%, transparent);
+  color: var(--ink);
+  box-shadow: 0 0 4px 2px color-mix(in srgb, var(--bg) 30%, transparent), 0 1px 8px 1px color-mix(in srgb, var(--edge-shade) 50%, transparent);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  transform: translate(-50%, -50%);
+  transition: transform var(--motion-fast) ease, box-shadow var(--motion-fast) ease, background var(--motion-fast) ease;
+  pointer-events: auto;
+  cursor: pointer;
+}
+
+/* The sensor tile inside, a little see-through too. */
+.sensor-pin > * {
+  opacity: 0.8;
+  transition: opacity var(--motion-fast) ease;
+}
+
+.sensor-pin:hover,
+.sensor-pin:focus-visible {
+  transform: translate(-50%, -50%) scale(1.15);
+}
+
+.sensor-pin:is(:hover, :focus-visible, .open) {
+  background: color-mix(in srgb, var(--bg) 85%, transparent);
+}
+
+.sensor-pin:is(:hover, :focus-visible, .open) > * {
+  opacity: 1;
+}
+
+.sensor-pin.open {
+  box-shadow: 0 0 0 2px var(--accent), 0 0 8px 3px color-mix(in srgb, var(--accent) 30%, transparent);
+}
+
+/* The pane inside draws the hairline; the window adds none of its own. */
+.sensor-window {
+  position: absolute;
+  min-width: 220px;
+  min-height: 150px;
+  display: flex;
+  border-radius: var(--radius-card);
+  background: var(--bg);
+  overflow: hidden;
+  resize: both;
+  pointer-events: auto;
+}
+
+.sensor-window > .pane {
+  flex: 1;
+  min-width: 0;
+}
+
+.sensor-window .pane-header {
+  cursor: move;
+}
+
+/* A sensor window has only a couple of tools: the title gives way (ellipsis) before an icon is cut (S15P31C105-385). */
+.sensor-window .pane-title {
+  flex: 1 1 auto;
+}
+
+.sensor-window .pane-tools {
+  flex-shrink: 0;
+}
+
+/* The plot (.graph-plot) takes what the legend leaves, so the legend is never cut off. */
+.graph-box {
+  position: relative;
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+.graph-legend {
+  flex: none;
+  list-style: none;
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2) var(--space-5);
+  padding: var(--space-3) var(--space-4);
+  font-size: var(--text-caption);
+  color: var(--ink-2);
+}
+
+.graph-legend li {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+}
+
+.graph-legend i {
+  width: 12px;
+  height: 2px;
+  border-radius: 1px;
+}
+
+.graph-legend b {
+  color: var(--ink);
+  font-weight: var(--weight-medium);
+  font-variant-numeric: tabular-nums;
+}
+
+/* The menu surface (--z-menu: over the chart cells drawn after it, positioned vector / value tiles). */
+.graph-list {
+  top: 6px;
+  right: 6px;
+  max-width: 70%;
+  max-height: calc(100% - 12px);
+  overflow: auto;
+  padding: 10px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-3);
+}
+
+.graph-list legend {
+  float: left;
+  width: 100%;
+  margin-bottom: var(--space-2);
+  color: var(--ink-3);
+  font-size: var(--text-caption);
+}
+
+/* Header tools (기본 배치, E-STOP, 기구에 배정) at the right of each tab's header line. */
+.head-tools {
+  margin-left: auto;
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-4);
+}
+
+/* 「기구」 view: the same header as the dashboard, the 3D view below it to the edges. */
+.dashboard-content.mechanism-content {
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  padding-bottom: 0;
+}
+
+.mechanism-content > .mechanism-view {
+  margin: 0 -36px 0 -24px;
+}
+
+/* 대시보드 › 조작창: the 조작 panel at the view's usual spot. The mechanism view that poses it stays mounted out of
+   sight (visibility keeps it out of the tab order and the accessibility tree). */
+.control-host {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  visibility: hidden;
+  pointer-events: none;
+}
+
+.control-slot {
+  position: absolute;
+  z-index: var(--z-floating);
+  right: 26px;
+  bottom: 64px;
+}
+
+.control-slot .control-panel {
+  position: static;
+}
+
+/* 기록 바 state pill, one shape for every state: state edge + soft fill + state ink with a filled dot.
+   receiving (green), 기록 중 (red, blinking dot), 재생 중 (blue); 실시간 without data drops only the fill. */
+.log-live.live {
+  border-color: var(--ok-edge);
+  background: var(--ok-soft);
+  color: var(--ok-ink);
+}
+
+.log-live.rec {
+  border-color: var(--alert-edge);
+  background: var(--rec-soft);
+  color: var(--alert-ink);
+}
+
+.log-live.rec i {
+  animation: rec-blink 1s steps(2, start) infinite;
+}
+
+.log-live.replay {
+  border-color: var(--info-edge);
+  background: var(--info-soft);
+  color: var(--info-ink);
+}
+
+@keyframes rec-blink {
+  to {
+    visibility: hidden;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .log-live.rec i {
+    animation: none;
+  }
+}
+
+/* 히트맵 · 막대 · 수치 panels (|v| counts; the heatmap is the accent sequential ramp --heat-0..6). */
+.heat-grid {
+  display: grid;
+  gap: var(--space-2);
+  max-width: 100%;
+  max-height: 100%;
+  margin: auto;
+  flex: 1;
+}
+
+.heat-cell {
+  min-width: 0;
+  min-height: 0;
+  padding: var(--space-3) var(--space-4);
+  border-radius: 6px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  color: var(--heat-ink);
+  font-size: var(--text-caption);
+}
+
+.heat-cell.empty {
+  background: var(--bg-2);
+  color: var(--ink-2);
+}
+
+.heat-cell b {
+  font-size: var(--text-title);
+  font-weight: var(--weight-medium);
+}
+
+.bar-chart {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  align-items: stretch;
+  gap: var(--space-4);
+  padding: var(--space-2) var(--space-2) 0;
+}
+
+.bar-chart.empty .bar-track i {
+  display: none;
+}
+
+.bar-col {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-2);
+  font-size: var(--text-caption);
+  color: var(--ink-2);
+}
+
+.bar-col b {
+  color: var(--ink);
+  font-weight: var(--weight-medium);
+}
+
+.bar-track {
+  flex: 1;
+  width: 100%;
+  max-width: 24px;
+  display: flex;
+  align-items: flex-end;
+  border-bottom: 1px solid var(--line-strong);
+}
+
+.bar-track i {
+  width: 100%;
+  border-radius: 4px 4px 0 0;
+  background: var(--series-1);
+}
+
+/* 수치 tiles sit in the sensor array (rows × cols set inline, cells from sensorCellStyles) and fill the pane, like the
+   heatmap without its square aspect. */
+.value-tiles {
+  flex: 1;
+  min-width: 0;
+  display: grid;
+  gap: var(--space-2);
+}
+
+.value-tile {
+  min-width: 0;
+  min-height: 0;
+  overflow: hidden;
+  justify-content: center;
+  container-type: size;
+}
+
+/* A small tile keeps the channel and the number; the unit line goes, and the number steps down. */
+@container (max-height: 72px) {
+  .value-tile small {
+    display: none;
+  }
+}
+
+@container (max-width: 88px) {
+  .value-tile b {
+    font-size: var(--text-title);
+  }
+}
+
+/* 한번에 보기 (D22): one tile, heat cell or bar for the shown channels. */
+:is(.value-tiles, .heat-grid).single {
+  grid-template: minmax(0, 1fr) / minmax(0, 1fr);
+  width: 100%;
+}
+
+.bar-col small {
+  color: var(--ink-3);
+  font-size: var(--text-caption);
+}
+
+/* The 대상 ☰ list (.graph-list) floats over any chart body, not just the graph. */
+.pane-body {
+  position: relative;
+}
+
+/* Several sensor groups in one chart (D23): a named block per group, wrapping at a minimum width; the body scrolls
+   when they do not fit. */
+.source-blocks {
+  flex: 1;
+  min-width: 0;
+  min-height: 0;
+  overflow: auto;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+  grid-auto-rows: minmax(140px, 1fr);
+  gap: var(--space-4);
+}
+
+.source-block {
+  min-width: 0;
+  min-height: 0;
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr);
+  gap: var(--space-2);
+}
+
+.source-block > .vector-grid {
+  justify-self: center;
+}
+
+/* A grid item with margin:auto shrinks to its content; fill the block, an array keeping its proportions like
+   .vector-grid. */
+.source-block > .heat-grid {
+  margin: 0;
+}
+
+.source-block > .heat-grid:not(.single) {
+  height: 100%;
+  justify-self: center;
+}
+
+.source-name {
+  overflow: hidden;
+  color: var(--ink-2);
+  font-size: var(--text-caption);
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+/* 막대 of several groups: one chart, a named run of bars per group (runs grow with their bar count). */
+.bar-groups {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  gap: var(--space-5);
+}
+
+.bar-group {
+  flex: 1 1 0;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-2);
+}
+
+.bar-group > .bar-chart {
+  align-self: stretch;
+}
+
+/* 대상 ☰ of several groups: a folding section per group, its channels inside. */
+.graph-list .source-item {
+  width: 100%;
+}
+
+.source-item summary {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  cursor: pointer;
+  font-size: var(--text-small);
+}
+
+.source-chips {
+  margin-top: var(--space-3);
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-3);
+}
+
+.graph-list .source-add {
+  width: 100%;
+}
+
+
+.value-tile {
+  padding: 10px var(--space-5);
+  border: 1px solid var(--line-2);
+  border-radius: var(--radius-card);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+  font-size: var(--text-caption);
+  color: var(--ink-2);
+}
+
+.value-tile b {
+  color: var(--ink);
+  font-size: var(--text-display);
+  font-weight: var(--weight-medium);
+}
+
+.value-tile small {
+  color: var(--ink-3);
+  font-size: var(--text-caption);
+}
+
+/* Graph axes: y ticks (|v| counts) left of the plot, x ticks (samples back from the newest) below it. */
+/* Text with Hangul is sans, numbers only are mono (one family per string). */
+.graph-unit {
+  flex: none;
+  display: flex;
+  gap: var(--space-4);
+  padding: var(--space-3) var(--space-4) 0 34px;
+  color: var(--ink-3);
+  font: var(--weight-regular) var(--text-caption) var(--font-sans);
+}
+
+.graph-rate {
+  margin-left: auto;
+  font-variant-numeric: tabular-nums;
+}
+
+.graph-plot {
+  position: relative;
+  flex: 1;
+  min-height: 0;
+  display: grid;
+  grid-template-columns: 34px minmax(0, 1fr);
+}
+
+.graph-plot svg {
+  width: 100%;
+  height: 100%;
+}
+
+.graph-empty-message {
+  position: absolute;
+  inset: 0 0 0 34px;
+  display: grid;
+  place-items: center;
+  padding: var(--space-4);
+  text-align: center;
+  pointer-events: none;
+}
+
+.graph-y,
+.graph-x {
+  position: relative;
+  color: var(--ink-3);
+  font: var(--text-caption) var(--font-mono);
+}
+
+.graph-box.empty .graph-unit,
+.graph-box.empty .graph-y,
+.graph-box.empty .graph-x {
+  color: var(--ink-2);
+}
+
+.graph-y span {
+  position: absolute;
+  right: 4px;
+  transform: translateY(-50%);
+}
+
+.graph-x {
+  flex: none;
+  height: 26px;
+  margin-left: 34px;
+}
+
+.graph-x span {
+  position: absolute;
+  top: 2px;
+  transform: translateX(-50%);
+}
+
+.graph-x span:last-of-type {
+  transform: translateX(-100%);
+}
+
+.graph-x span:first-child {
+  transform: none;
+}
+
+.graph-x em {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  font-style: normal;
+  font-family: var(--font-sans);
+}
+
+/* A sensor dropped on the dashboard: its name over the chart forms. */
+.empty-for {
+  width: 100%;
+  margin-bottom: var(--space-2);
+  text-align: center;
+  font-size: var(--text-small);
+}
+
+/* 센서 추가 ① 배치: one card per channel (kind, live bar); clicking cards fills the array cells in order. */
+.channel-cards {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: var(--space-3);
+}
+
+.channel-card {
+  padding: var(--space-3);
+  border: 1px solid var(--line-2);
+  border-radius: var(--radius-card);
+  background: var(--bg);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  font-size: var(--text-small);
+  cursor: pointer;
+}
+
+.channel-card.reacting {
+  background: var(--fill);
+}
+
+.channel-card.placed {
+  border-color: var(--ink);
+}
+
+.channel-card-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.channel-order {
+  min-width: 16px;
+  height: 16px;
+  border-radius: var(--radius-pill);
+  font-size: var(--text-caption);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.channel-card.placed .channel-order {
+  background: var(--ink);
+  color: var(--bg);
+}
+
+.channel-card .kind-select {
+  height: 20px;
+  padding: 0 var(--space-2);
+  font-size: var(--text-caption);
+}
+
+.channel-bar {
+  height: 3px;
+  border-radius: 2px;
+  background: var(--line);
+  overflow: hidden;
+}
+
+.channel-bar > span {
+  display: block;
+  height: 100%;
+  background: var(--ink-2);
+}
+
+/* Filled cells of the array preview are buttons: clicking one takes its channel out. */
+button.layout-cell {
+  color: inherit;
+  font-family: var(--font-mono);
+  cursor: pointer;
+}
+
+/* The page is nowrap; the hint and notice lines of the 센서 추가 panel wrap within its 340px width. */
+.wizard-body p {
+  white-space: normal;
+}
+
+/* Layers of the 기구 view, bottom to top: 3D canvas, sensor pins and leaders, the 조작 panel, sensor windows (the
+   last clicked on top), then the small fixed controls. A window opened over the panel shows whole; the view cube,
+   the 조작창 button and the record bar stay usable over any window. */
+.control-panel {
+  z-index: var(--z-raised);
+}
+
+.sensor-window,
+.feedback-badges {
+  z-index: var(--z-overlay);
+}
+
+.view-cube,
+.control-window,
+.log-bar {
+  z-index: var(--z-floating);
+}
+
+/* 행×열 inputs hold one digit; narrow them so 「순서대로 채우기」 (with its hairline) fits inside the same line of the
+   340px panel instead of running into the panel's padding. */
+.wizard .num-input {
+  width: 46px;
+}
+
+/* Sidebar row icons keep their size; a long link name is what gets cut (…), not the icon. */
+.tree-row > svg {
+  flex: none;
+}
+
+.tree-mech-icon {
+  color: var(--ink-2);
+}
+
+/* 모든 탭 닫기 at the right end of the strip tools: the same button as +, centered in the strip, no separator. */
+.view-tab.close-all {
+  margin: 0;
+}
+
+.view-tab.close-all::before {
+  display: none;
+}
+
+/* 기구 view: menu at a clicked link face — attach a sensor there or turn to face it. */
+.attach-menu {
+  min-width: 200px;
+  max-width: 280px;
+  display: flex;
+  flex-direction: column;
+  font-size: var(--text-body);
+}
+
+.attach-menu-head {
+  padding: var(--space-2) var(--space-4) var(--space-3);
+  color: var(--ink-3);
+  font-size: var(--text-caption);
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.attach-menu button {
+  padding: 0 var(--space-4);
+}
+
+/* One line per item: the meta (model, channels) gives way first, the name only after it; the action word stays. */
+.attach-menu button > * {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.attach-menu button > strong {
+  flex: 0 1 auto;
+}
+
+.attach-menu button > span {
+  flex: 0 10000 auto;
+}
+
+.attach-menu button > .attach-menu-action {
+  flex: none;
+  margin-left: auto;
+}
+
+.attach-menu .attach-menu-turn {
+  margin-top: var(--space-2);
+  border-top: 1px solid var(--line);
+  border-radius: 0 0 calc(var(--radius-card) - var(--space-2)) calc(var(--radius-card) - var(--space-2));
+}
+
+.attach-menu p {
+  padding: var(--space-2) var(--space-4);
+  white-space: normal;
+}
+
+/* 전시 모드: covers the whole window. A header, then one framed board: left sensor | mechanism | right sensor on top,
+   the graph below, divided by lines only (no gaps, no rounded corners). */
+.exhibit {
+  position: fixed;
+  inset: 0;
+  z-index: var(--z-menu);
+  padding: 0 var(--space-6) var(--space-6);
+  background: var(--bg);
+  display: flex;
+  flex-direction: column;
+}
+
+.exhibit-head {
+  height: var(--bar-exhibit);
+  flex: none;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.exhibit-board {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+}
+.exhibit-head-scenario > strong,
+.exhibit-head-scenario > .muted {
+  min-width: 0;
+  max-width: 20%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.exhibit-head-scenario > .exhibit-fault {
+  min-width: 0;
+  max-width: 18%;
+  margin-left: 0;
+}
+.exhibit-head-scenario > .exhibit-exit { flex: none; }
+.exhibit-scenario-controls {
+  flex: 1 1 0;
+  min-width: 0;
+}
+.exhibit-scenario-controls .operations-run-summary {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-4);
+}
+.exhibit-scenario-controls .operations-run-name { width: auto; }
+.exhibit-scenario-controls .operations-run-meta {
+  display: flex;
+  align-items: center;
+  flex: none;
+  min-height: 0;
+  gap: var(--space-3);
+  white-space: nowrap;
+}
+@media (max-width: 560px) {
+  .exhibit-head-scenario,
+  .exhibit-scenario-controls .operations-run-controls,
+  .exhibit-scenario-controls .operations-run-summary {
+    gap: var(--space-2);
+  }
+  .exhibit-head-scenario > .muted { display: none; }
+  .exhibit-scenario-controls .operations-stop { padding-inline: var(--space-4); }
+}
+
+/* 전체 화면: rows share the height in their dashboard proportions, 8px apart like the row splitters. */
+.layout-board.fit {
+  flex: 1;
+  min-height: 0;
+  gap: var(--space-4);
+}
+
+.layout-board.fit > .layout-row {
+  min-height: 0;
+}
+
+/* The exhibit board is fixed: splitters keep their 8px track but show no grip and take no drag. */
+.exhibit .splitter {
+  visibility: hidden;
+  pointer-events: none;
+}
+
+/* Panes are fixed on the exhibit screen: no split, close, form, 값 종류 or 대상 tools; every chart keeps its 따로 / 한번에 toggle. */
+.exhibit .pane-tools-scroll > :not(.view-toggle),
+.exhibit .pane-close,
+.exhibit .view-toggle-divider {
+  display: none;
+}
+
+/* A side without a sensor: just the words, no frame. */
+.exhibit-empty {
+  flex: 1;
+  color: var(--ink-3);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: var(--text-body);
+}
+
+/* 조작 panel › 장착: adapter offset of a mounted mechanism, URDF로 저장. */
+.mount-panel .mount-row {
+  flex-wrap: wrap;
+  gap: var(--space-2) var(--space-3);
+}
+
+.mount-panel .num-input {
+  width: 58px;
+}
+
+.mount-panel .text-input {
+  flex: 1;
+  min-width: 0;
+}
+
+.mount-note {
+  white-space: normal;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-3);
+}
+
+/* MY 기구 list. */
+.my-list {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+}
+
+/* One line per saved mechanism: name | joined models | saved time | buttons. Long text ends in … (full text on hover). */
+.my-row {
+  display: grid;
+  grid-template-columns: minmax(0, max-content) minmax(0, 1fr) max-content max-content max-content max-content;
+  align-items: center;
+  gap: 10px;
+  padding: var(--space-4) 10px;
+  border: 1px solid var(--line-2);
+  border-radius: var(--radius-card);
+  font-size: var(--text-body);
+}
+
+.my-row > strong,
+.my-row > span {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.my-row > strong {
+  max-width: 16em;
+}
+
+/* 3D 화면의 실물 연결 배지: 연결한 부품만, 뷰 큐브와 떨어진 왼쪽 위 */
+.feedback-badges {
+  position: absolute;
+  top: var(--space-5);
+  left: var(--space-5);
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--space-2);
+  max-width: calc(100% - 2 * var(--space-5));
+  pointer-events: none;
+}
+.feedback-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-3);
+  max-width: 100%;
+  padding: var(--space-1) var(--space-4);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-badge);
+  background: var(--bg);
+  color: var(--ink);
+  font-size: var(--text-caption);
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+.feedback-badge::before {
+  content: '';
+  flex: none;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--warn);
+}
+.feedback-badge.ok::before { background: var(--ok); }
+.feedback-badge.idle { color: var(--ink-2); }
+.feedback-badge.idle::before { background: var(--ink-3); }
+.feedback-badge.alert { border-color: var(--alert-edge); color: var(--alert-ink); }
+.feedback-badge.alert::before { background: var(--alert); }
+
+/* ── Glass surfaces (Astryx Neutral, tokens --page … --shadow-high at the top) ─────────────────────────────────────
+   One layer over the rules above (same specificity, later in the file): the page shows its gray and lilac wash, every
+   bar, panel, card and window is frosted glass (see-through surface + backdrop blur 12px, as Astryx's glass dock)
+   with a light edge and a soft shadow, and floating layers (dialogs, menus, popovers) are a denser glass with a
+   deeper shadow. Fields, chips and buttons turn see-through glass too (--glass-control/--glass-well, "Controls on glass"
+   below), so guiQa's token contrast (--bg/--bg-2/--chrome/--fill only) does not cover them: muted text on them is --ink-2. */
+body,
+.exhibit {
+  background:
+    radial-gradient(50% 55% at 96% 92%, var(--page-wash-2), transparent 70%),
+    var(--page);
+}
+
+/* Page areas: the page shows through (the 3D canvas is transparent too). */
+.view-tabs,
+.home-view,
+.mechanism-view {
+  background: transparent;
+}
+
+/* Bars along the window edges: glass, their own edge lines, no shadow. */
+.topbar,
+.ribbon,
+.sidebar {
+  background: var(--surface);
+  backdrop-filter: blur(12px) saturate(1.15);
+}
+
+/* A backdrop filter makes each surface its own stacking context, so a menu inside one (the ribbon's 기구 추가, the
+   top bar's MCP popover, a chart's graph list) could only rise inside it and would slip under the next surface.
+   The bars sit above the body below them, the top bar above the ribbon, and a pane with an open list above its
+   neighbors. */
+.topbar,
+.ribbon {
+  position: relative;
+}
+
+.topbar {
+  z-index: var(--z-bar);
+}
+
+.ribbon {
+  z-index: var(--z-menu);
+}
+
+/* 전시 모드 covers the whole window, bars included. */
+.exhibit {
+  z-index: var(--z-cover);
+}
+
+.pane:has(.graph-list, .menu-popover) {
+  position: relative;
+  z-index: var(--z-raised);
+}
+
+/* Panels, cards and windows */
+.pane,
+.log-bar,
+.control-panel,
+.control-window,
+.sensor-window,
+.channel-card,
+.wizard,
+.empty-add,
+.empty-groups,
+.feedback-badge,
+.tab-pill.selected {
+  background: var(--surface);
+  backdrop-filter: blur(12px) saturate(1.15);
+  border-color: var(--surface-edge);
+  box-shadow: var(--shadow-low);
+}
+
+.pane,
+.control-panel,
+.control-window,
+.sensor-window,
+.wizard {
+  box-shadow: var(--shadow-med);
+}
+
+/* The selected tab runs into the view below it: no shadow there. */
+.tab-pill.selected {
+  box-shadow: none;
+}
+
+/* Floating layers: denser glass, deeper shadow; the page behind a dialog dims and blurs a little. */
+.menu-popover,
+.mcp-popover,
+.attach-menu,
+.graph-list,
+.ribbon-flyout {
+  background: var(--surface-strong);
+  backdrop-filter: blur(24px) saturate(1.2);
+  border-color: var(--surface-edge);
+  box-shadow: var(--shadow-med);
+}
+
+.dialog {
+  background: var(--surface-strong);
+  backdrop-filter: blur(24px) saturate(1.2);
+  border-color: var(--surface-edge);
+  box-shadow: var(--shadow-high);
+}
+
+.dialog::backdrop {
+  background: color-mix(in srgb, var(--scrim) 40%, transparent);
+  backdrop-filter: blur(2px);
+}
+
+/* Primary action: Astryx Neutral's accent, a filled ink pill with page-colored text (it inverts in dark mode). */
+.btn.primary,
+.btn.primary:not(:disabled):hover {
+  border-color: var(--ink);
+  background: var(--ink);
+  color: var(--bg);
+}
+
+.btn.primary:not(:disabled):hover {
+  background: color-mix(in srgb, var(--ink) 85%, var(--bg));
+}
+
+.btn.primary:disabled {
+  border-color: var(--glass-edge);
+  background: var(--glass-well);
+  color: var(--ink-disabled);
+}
+
+/* ── Charts and marks: raised like the glass surfaces (a light top gradient and a soft shadow) ── */
+/* The vector arrow (gradient set in SensorPane) casts a soft accent shadow below. */
+.vector-arrow g,
+.vector-arrow circle {
+  filter: drop-shadow(0 2px 2px color-mix(in srgb, var(--accent) 30%, transparent));
+}
+
+/* Vector and number tiles: a light sheen from the top over their fill, a faint edge and a low shadow. */
+.vector-view.tint,
+.value-tile {
+  background-image: linear-gradient(180deg, color-mix(in srgb, var(--bg) 55%, transparent), transparent 60%);
+  box-shadow: inset 0 1px 0 color-mix(in srgb, var(--bg) 70%, transparent), var(--shadow-low);
+}
+
+.value-tile {
+  border-color: var(--surface-edge);
+  background-color: var(--surface);
+}
+
+/* Graph lines lift off the plot with a faint shadow of their own color. */
+.graph-plot polyline {
+  filter: drop-shadow(0 1px 1px var(--lift));
+}
+
+/* Bars: lighter at the top, a soft shadow in the series color and a highlight on the top edge. */
+.bar-track i {
+  background: linear-gradient(180deg, color-mix(in srgb, var(--series-1) 65%, var(--bg)), var(--series-1));
+  box-shadow: 0 2px 6px color-mix(in srgb, var(--series-1) 35%, transparent), inset 0 1px 0 color-mix(in srgb, var(--bg) 50%, transparent);
+}
+
+/* Heatmap cells: their value color (inline background-color) under a light top sheen, a raised edge and shadow. */
+.heat-cell:not(.empty) {
+  background-image: linear-gradient(180deg, var(--sheen), transparent 65%);
+  box-shadow: inset 0 1px 0 var(--sheen-edge), var(--shadow-low);
+}
+
+/* Sensor pins: frosted (the scene blurs behind them); open, a frosted disc with a soft accent glow, not a ring. */
+.sensor-pin {
+  backdrop-filter: blur(6px) saturate(1.2);
+}
+
+.sensor-pin.open {
+  background: var(--surface-strong);
+  box-shadow:
+    0 0 0 1px color-mix(in srgb, var(--accent) 45%, transparent),
+    0 4px 14px color-mix(in srgb, var(--accent) 35%, transparent),
+    var(--shadow-low);
+}
+
+/* ── Controls on glass (tokens --glass-control … --focus-glow at the top) ──────────────────────────────────────────
+   Secondary buttons, fields, pick buttons and chip toggles: the gray hairline becomes a frosted face with a faint
+   edge, a top highlight and a small shadow; hover brightens the face and lifts it. Red words stay on destructive
+   buttons, the accent ring marks focus, an invalid field keeps its red edge. */
+.btn:not(.primary),
+.empty-pick,
+.chip-check,
+:is(.text-input, .num-input, .search, .kind-select, .graph-by, .settings-field select, .product-form input,
+  .product-form select, .profile-sensors input, .profile-sensors select, .operation-actions select) {
+  border-color: var(--glass-edge);
+  background-color: var(--glass-control);
+  box-shadow: var(--glass-highlight), var(--shadow-xs);
+}
+
+.btn:not(.primary):not(:disabled):hover,
+.empty-pick:not(:disabled):hover,
+.chip-check:not(:disabled):hover {
+  background-color: var(--glass-control-hover);
+  box-shadow: var(--glass-highlight), var(--shadow-low);
+}
+
+.btn:not(.primary):disabled,
+.chip-check:disabled,
+:is(.text-input, .num-input, .kind-select, .graph-by, .settings-field select, .product-form input, .product-form select,
+  .profile-sensors input, .profile-sensors select, .operation-actions select):disabled,
+.search:has(input:disabled) {
+  background-color: var(--glass-well);
+  box-shadow: none;
+}
+
+:is(.text-input, .num-input, .kind-select, .graph-by, .settings-field select, .product-form input, .product-form select,
+  .profile-sensors input, .profile-sensors select, .operation-actions select):focus:where(:not([aria-invalid='true'])),
+.search:focus-within {
+  border-color: var(--accent);
+  box-shadow: var(--glass-highlight), var(--focus-glow);
+}
+
+/* Pane-strip selects stay quiet: a well with a faint ring. */
+.pane-header .graph-by {
+  background-color: var(--glass-well);
+  box-shadow: inset 0 0 0 1px var(--glass-edge);
+}
+
+/* E-STOP: its soft red face as glass, a faint red glow under it; disabled, a plain well. */
+.estop:not(:disabled) {
+  background-color: color-mix(in srgb, var(--alert-soft) 92%, transparent);
+  box-shadow: var(--glass-highlight), 0 2px 8px color-mix(in srgb, var(--alert) 16%, transparent);
+}
+
+.estop:disabled {
+  border-color: var(--glass-edge);
+  background: var(--glass-well);
+}
+
+/* Chips, tags and badges: frosted faces with a faint ring, rounded (--radius-badge). */
+.state-chip,
+.backend-status,
+.recording-badge,
+.slip-badge,
+.chip,
+.tag {
+  background-color: var(--glass-control);
+  box-shadow: inset 0 0 0 1px var(--glass-edge);
+}
+
+/* Segmented controls: a well; the chosen one a bright raised chip. The top bar's chosen menu pill matches. */
+.segmented,
+.view-switch {
+  background: var(--glass-well);
+  box-shadow: inset 0 0 0 1px var(--glass-edge);
+}
+
+.view-toggle button {
+  background: var(--glass-well);
+}
+
+:is(.segmented, .view-switch, .view-toggle) button:is([aria-selected='true'], [aria-pressed='true']),
+.menu-pill[aria-pressed='true'] {
+  border-color: var(--glass-edge);
+  background: var(--glass-control-hover);
+  box-shadow: var(--glass-highlight), var(--shadow-xs);
+}
+
+/* Pressed and chosen items: a raised glass card (as the current tree row), not a gray fill. */
+.icon-button.on,
+.ribbon-tool[aria-pressed='true'],
+.ribbon-tool.active,
+.control-window[aria-pressed='true'],
+.port-row.selected,
+.preset-card[aria-selected='true'],
+.chip-check[aria-pressed='true'] {
+  background: var(--surface-strong);
+  box-shadow: var(--glass-highlight), var(--shadow-low);
+}
+
+/* The sensor wizard's reacting channel: an accent-tinted card with an accent ring, plain to see on the glass. */
+.channel-card.reacting {
+  background: color-mix(in srgb, var(--accent) 12%, var(--surface-strong));
+  box-shadow: inset 0 0 0 1px var(--accent), var(--shadow-low);
+}
+
+/* Wells: empty cells, previews, notes and the help dot sit as a faint tint in the glass. */
+.empty-cell,
+.heat-cell.empty,
+.vector-view.empty,
+.layout-preview,
+.code-preview,
+.notice,
+.hint {
+  background: var(--glass-well);
+}
+
+.notice {
+  box-shadow: inset 0 0 0 1px var(--glass-edge);
+}
+
+.layout-cell {
+  border-color: var(--glass-edge);
+  border-radius: calc(var(--radius-control) - var(--space-1));
+  background: var(--glass-control);
+  box-shadow: var(--glass-highlight), var(--shadow-xs);
+}
+
+/* Tree connector lines: faint, the sensor elbow rounded. */
+.tree-row.array::before,
+.tree-row.sensor::before {
+  border-left-color: var(--tree-line);
+}
+
+.tree-row.array::after {
+  border-top-color: var(--tree-line);
+}
+
+.tree-row.sensor::after {
+  border-left-color: var(--tree-line);
+  border-bottom-color: var(--tree-line);
+  border-bottom-left-radius: calc(var(--radius-control) - var(--space-2));
+}
+
+/* Focus: the accent ring follows each control's own rounding; the tree chevron gets a rounded box for it. */
+.tree-chevron {
+  border-radius: calc(var(--radius-control) - var(--space-1));
+}
+
+/* Document tabs: floating glass chips in the strip, not folder tabs running into the view (no outward curves). */
+.view-tabs {
+  align-items: center;
+}
+
+.tab-pill {
+  height: calc(var(--bar-tabs) - 2 * var(--space-2));
+  border-radius: var(--radius-control);
+}
+
+.tab-pill.selected {
+  background: var(--surface-strong);
+  box-shadow: var(--glass-highlight), var(--shadow-low);
+}
+
+.tab-pill.selected::before,
+.tab-pill.selected::after {
+  content: none;
+}
+
+.tab-pill:not(.selected)::after {
+  inset: 0;
+  border-radius: var(--radius-control);
+}
+
+/* Port list: a well with faint row lines; the chosen port is the raised card above. */
+.port-list {
+  border-color: var(--glass-edge);
+  background: var(--glass-well);
+}
+
+.port-row + .port-row {
+  border-top-color: var(--glass-edge);
+}
+
+/* Requested gripper targets: a shared row between the mechanism and sensor graphs. */
+.layout-supplement { min-height: calc(var(--space-8) * 6); display: flex; flex: none; }
+.layout-board:not(.fit) > .layout-supplement { margin-top: var(--space-4); }
+.gripper-correction-graph { flex: 1; min-width: 0; height: 100%; display: flex; flex-direction: column; overflow: hidden; }
+.gripper-graph-header { display: flex; align-items: center; gap: var(--space-5); padding: var(--space-4) var(--space-6); border-bottom: 1px solid var(--line); font-size: var(--text-small); flex: none; flex-wrap: wrap; }
+.gripper-graph-header strong { font-size: var(--text-body); }
+.gripper-graph-target { margin-left: auto; display: flex; align-items: center; gap: var(--space-3); }
+.gripper-graph-target select { max-width: 180px; padding: var(--space-1) var(--space-4); }
+.gripper-graph-mock { color: var(--ink); background: var(--bg-2); border: 1px solid var(--line); border-radius: var(--radius-control); padding: var(--space-1) var(--space-4); }
+.gripper-graph-content { flex: 1; min-height: 0; display: flex; gap: var(--space-7); padding: var(--space-2) var(--space-6) 0; }
+.gripper-graph-number { width: 240px; max-width: 30%; flex: none; display: flex; flex-direction: column; justify-content: center; gap: var(--space-1); font-size: var(--text-small); font-variant-numeric: tabular-nums; }
+.gripper-graph-number > strong { font-size: calc(var(--text-display) * 2); line-height: var(--leading-tight); color: var(--series-1); }
+.gripper-graph-delta { color: var(--series-1); font-weight: var(--weight-bold); }
+.gripper-graph-plot { flex: 1; min-width: 0; min-height: 0; position: relative; }
+.gripper-graph-plot svg { width: 100%; height: 100%; overflow: visible; }
+.gripper-graph-plot text { fill: var(--ink-2); font-size: var(--text-caption); font-family: inherit; }
+.gripper-graph-grid { stroke: var(--line); stroke-width: 1; vector-effect: non-scaling-stroke; }
+.gripper-graph-anchor { stroke: var(--ink-2); stroke-width: 1; stroke-dasharray: 5 5; vector-effect: non-scaling-stroke; }
+.gripper-graph-line { stroke: var(--series-1); stroke-width: 2.5; fill: none; vector-effect: non-scaling-stroke; }
+.gripper-graph-dot { fill: var(--series-1); }
+.gripper-graph-empty { position: absolute; inset: 0; display: grid; place-items: center; color: var(--ink-2); font-size: var(--text-small); text-align: center; pointer-events: none; }
+.gripper-graph-note { margin: 0; padding: var(--space-1) var(--space-6) var(--space-2); color: var(--ink-2); font-size: var(--text-caption); flex: none; }
+.gripper-graph-fault { color: var(--alert-ink); }
+.gripper-correction-graph.inactive .gripper-graph-line, .gripper-correction-graph.inactive .gripper-graph-dot { opacity: .45; }
+@media (max-width: 640px) {
+  .gripper-graph-content { gap: var(--space-4); padding: var(--space-2) var(--space-4) 0; }
+  .gripper-graph-number { width: 150px; max-width: 36%; font-size: var(--text-caption); }
+  .gripper-graph-header { gap: var(--space-3); padding: var(--space-2) var(--space-4); font-size: var(--text-caption); }
+  .gripper-graph-target select { max-width: 110px; }
+}

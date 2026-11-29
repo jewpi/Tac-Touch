@@ -33,7 +33,7 @@ class InvalidReasonTest(unittest.TestCase):
 
 
 class SensorOutputExampleTest(unittest.TestCase):
-    """합성 채널 입력을 감지 유효성 기준으로 대조한다."""
+    """센서 출력 예제(S15P31C105-94)의 채널 입력을 감지 유효성 기준으로 대조한다."""
 
     def test_legacy_csv_rows(self):
         cases = {  # ID: (ChannelSample 인자, 기대 이유)

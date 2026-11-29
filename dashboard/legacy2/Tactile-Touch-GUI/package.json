@@ -1,0 +1,57 @@
+{
+  "name": "tactile-touch-gui",
+  "version": "2.4.1",
+  "description": "Tactile-Touch-GUI — Shear-Force Tactile Visualization Suite",
+  "homepage": "https://example.com/tactile-touch-gui",
+  "main": "main.js",
+  "scripts": {
+    "build:model": "esbuild src/gripper-model.mjs --bundle --format=iife --global-name=AG95Model --outfile=src/gripper-model.bundle.js",
+    "start": "npm run build:model && electron .",
+    "check": "node --check main.js && node --check preload.js && node --check src/signal-filter.js && node --check src/serial-port-picker.js && node --check src/app.js && node --check src/gripper-model.mjs && npm test",
+    "test:model": "npm run build:model && electron tools/test-gripper-model.cjs",
+    "test": "node --test main.test.cjs src/app.test.cjs src/signal-filter.test.cjs src/serial-port-picker.test.cjs",
+    "pack": "npm run build:model && electron-builder --dir",
+    "dist": "npm run build:model && electron-builder --win nsis portable",
+    "dist:linux": "npm run build:model && electron-builder --linux --x64 --publish never"
+  },
+  "author": "Tactile Robotics Lab",
+  "license": "MIT",
+  "build": {
+    "appId": "io.tactile.touchgui",
+    "productName": "Tactile-Touch-GUI",
+    "directories": {
+      "output": "dist"
+    },
+    "files": [
+      "main.js",
+      "preload.js",
+      "src/**/*"
+    ],
+    "win": {
+      "target": [
+        "portable",
+        "nsis"
+      ]
+    },
+    "linux": {
+      "target": [
+        "AppImage",
+        "deb"
+      ],
+      "category": "Utility",
+      "maintainer": "Tactile Robotics Lab <maintainer@example.com>",
+      "artifactName": "${name}-${version}-${arch}.${ext}"
+    },
+    "nsis": {
+      "oneClick": false,
+      "allowToChangeInstallationDirectory": true
+    }
+  },
+  "devDependencies": {
+    "electron": "^35.0.0",
+    "electron-builder": "^26.0.12",
+    "esbuild": "0.28.2",
+    "three": "0.186.1",
+    "urdf-loader": "0.13.1"
+  }
+}

@@ -1,0 +1,619 @@
+{
+  "schemaVersion": 2,
+  "source": "synthetic",
+  "normalConfig": {
+    "channelCount": 1,
+    "frames": 8,
+    "startTimeMs": 1000,
+    "intervalMs": 10
+  },
+  "expectationBasis": {
+    "kind": "raw-csv-with-legacy-reference",
+    "frameShape": "fixture-raw-fields-not-core-message",
+    "legacyOkMeaning": "not-five-field-suspect-tuple",
+    "path": "dashboard/legacy/app/src/shared/protocol.ts",
+    "gitBlob": "e8912cc1692c47aebc0bd45b88ebb771d4cff060",
+    "csvStateBasis": {
+      "path": "docs/architecture/데이터-형식.md",
+      "gitBlob": "548feba56973d45c8af768e727870bf106422871",
+      "status": "documented-draft"
+    },
+    "policyProposal": {
+      "url": "https://example.invalid/internal",
+      "status": "proposed-not-accepted"
+    },
+    "pcReviewStatus": "pending",
+    "scope": "Complete lines only; current GUI and physical sensor behavior are unverified"
+  },
+  "numbering": {
+    "lineNumber": "1-based including headers and blank lines",
+    "column": "1-based including time_ms",
+    "channel": "0-based"
+  },
+  "summary": {
+    "lineCount": 25,
+    "referenceFrameCount": 15,
+    "referenceIgnoredLineCount": 6,
+    "referenceInfoCount": 1,
+    "suspectFailFrameCount": 1,
+    "pendingLineCount": 3
+  },
+  "rows": [
+    {
+      "id": "header",
+      "lineNumber": 1,
+      "category": "header",
+      "expected": {
+        "type": "ignored"
+      }
+    },
+    {
+      "id": "description",
+      "lineNumber": 2,
+      "category": "info",
+      "expected": {
+        "type": "info",
+        "text": "synthetic error suite; channel_count=1"
+      }
+    },
+    {
+      "id": "valid-zero",
+      "lineNumber": 3,
+      "category": "frame",
+      "expected": {
+        "type": "frame",
+        "frame": {
+          "timeMs": 1000,
+          "channels": [
+            {
+              "dx": 0,
+              "dy": 0,
+              "frameAvg": 140,
+              "shutter": 36,
+              "iqa": 120,
+              "legacyOk": true,
+              "read_ok": null,
+              "suspect_fail": false,
+              "quality_state": "not_evaluated"
+            }
+          ]
+        }
+      },
+      "sourceFrameIndex": 0,
+      "suspectFailChannels": []
+    },
+    {
+      "id": "blank",
+      "lineNumber": 4,
+      "category": "blank",
+      "expected": {
+        "type": "ignored"
+      }
+    },
+    {
+      "id": "suspect-fail-ch0",
+      "lineNumber": 5,
+      "category": "frame",
+      "expected": {
+        "type": "frame",
+        "frame": {
+          "timeMs": 1010,
+          "channels": [
+            {
+              "dx": 0,
+              "dy": 0,
+              "frameAvg": 0,
+              "shutter": 0,
+              "iqa": 255,
+              "legacyOk": false,
+              "read_ok": null,
+              "suspect_fail": true,
+              "quality_state": "not_evaluated"
+            }
+          ]
+        }
+      },
+      "sourceFrameIndex": 1,
+      "fault": {
+        "kind": "suspect-fail",
+        "channel": 0,
+        "columns": [
+          2,
+          3,
+          4,
+          5,
+          6
+        ],
+        "fields": [
+          "dx",
+          "dy",
+          "frame_avg",
+          "shutter",
+          "iqa"
+        ]
+      },
+      "suspectFailChannels": [
+        0
+      ]
+    },
+    {
+      "id": "recover-suspect-fail-ch0",
+      "lineNumber": 6,
+      "category": "frame",
+      "expected": {
+        "type": "frame",
+        "frame": {
+          "timeMs": 1020,
+          "channels": [
+            {
+              "dx": -7,
+              "dy": -11,
+              "frameAvg": 140,
+              "shutter": 36,
+              "iqa": 120,
+              "legacyOk": true,
+              "read_ok": null,
+              "suspect_fail": false,
+              "quality_state": "not_evaluated"
+            }
+          ]
+        }
+      },
+      "sourceFrameIndex": 2,
+      "recoversFrom": "suspect-fail-ch0",
+      "suspectFailChannels": []
+    },
+    {
+      "id": "near-suspect-fail",
+      "lineNumber": 7,
+      "category": "frame",
+      "expected": {
+        "type": "frame",
+        "frame": {
+          "timeMs": 1030,
+          "channels": [
+            {
+              "dx": 0,
+              "dy": 0,
+              "frameAvg": 0,
+              "shutter": 1,
+              "iqa": 255,
+              "legacyOk": true,
+              "read_ok": null,
+              "suspect_fail": false,
+              "quality_state": "not_evaluated"
+            }
+          ]
+        }
+      },
+      "sourceFrameIndex": 3,
+      "suspectFailChannels": []
+    },
+    {
+      "id": "boundary-low",
+      "lineNumber": 8,
+      "category": "frame",
+      "expected": {
+        "type": "frame",
+        "frame": {
+          "timeMs": 1040,
+          "channels": [
+            {
+              "dx": -2048,
+              "dy": 2047,
+              "frameAvg": 0,
+              "shutter": 0,
+              "iqa": 0,
+              "legacyOk": true,
+              "read_ok": null,
+              "suspect_fail": false,
+              "quality_state": "not_evaluated"
+            }
+          ]
+        }
+      },
+      "sourceFrameIndex": 4,
+      "suspectFailChannels": []
+    },
+    {
+      "id": "recover-boundary-low",
+      "lineNumber": 9,
+      "category": "frame",
+      "expected": {
+        "type": "frame",
+        "frame": {
+          "timeMs": 1050,
+          "channels": [
+            {
+              "dx": 3,
+              "dy": 5,
+              "frameAvg": 140,
+              "shutter": 36,
+              "iqa": 120,
+              "legacyOk": true,
+              "read_ok": null,
+              "suspect_fail": false,
+              "quality_state": "not_evaluated"
+            }
+          ]
+        }
+      },
+      "sourceFrameIndex": 5,
+      "recoversFrom": "boundary-low",
+      "suspectFailChannels": []
+    },
+    {
+      "id": "boundary-high",
+      "lineNumber": 10,
+      "category": "frame",
+      "expected": {
+        "type": "frame",
+        "frame": {
+          "timeMs": 1060,
+          "channels": [
+            {
+              "dx": 2047,
+              "dy": -2048,
+              "frameAvg": 255,
+              "shutter": 255,
+              "iqa": 255,
+              "legacyOk": true,
+              "read_ok": null,
+              "suspect_fail": false,
+              "quality_state": "not_evaluated"
+            }
+          ]
+        }
+      },
+      "sourceFrameIndex": 6,
+      "suspectFailChannels": []
+    },
+    {
+      "id": "recover-boundary-high",
+      "lineNumber": 11,
+      "category": "frame",
+      "expected": {
+        "type": "frame",
+        "frame": {
+          "timeMs": 1070,
+          "channels": [
+            {
+              "dx": 13,
+              "dy": -17,
+              "frameAvg": 140,
+              "shutter": 36,
+              "iqa": 120,
+              "legacyOk": true,
+              "read_ok": null,
+              "suspect_fail": false,
+              "quality_state": "not_evaluated"
+            }
+          ]
+        }
+      },
+      "sourceFrameIndex": 7,
+      "recoversFrom": "boundary-high",
+      "suspectFailChannels": []
+    },
+    {
+      "id": "missing-column",
+      "lineNumber": 12,
+      "category": "invalid",
+      "expected": {
+        "type": "ignored"
+      },
+      "sourceFrameIndex": 0,
+      "fault": {
+        "kind": "missing-column",
+        "column": 6,
+        "channel": 0,
+        "field": "iqa"
+      }
+    },
+    {
+      "id": "recover-missing-column",
+      "lineNumber": 13,
+      "category": "frame",
+      "expected": {
+        "type": "frame",
+        "frame": {
+          "timeMs": 1090,
+          "channels": [
+            {
+              "dx": 3,
+              "dy": 5,
+              "frameAvg": 140,
+              "shutter": 36,
+              "iqa": 120,
+              "legacyOk": true,
+              "read_ok": null,
+              "suspect_fail": false,
+              "quality_state": "not_evaluated"
+            }
+          ]
+        }
+      },
+      "sourceFrameIndex": 1,
+      "recoversFrom": "missing-column",
+      "suspectFailChannels": []
+    },
+    {
+      "id": "extra-column",
+      "lineNumber": 14,
+      "category": "invalid",
+      "expected": {
+        "type": "ignored"
+      },
+      "sourceFrameIndex": 2,
+      "fault": {
+        "kind": "extra-column",
+        "column": 7,
+        "channel": null,
+        "field": null
+      }
+    },
+    {
+      "id": "recover-extra-column",
+      "lineNumber": 15,
+      "category": "frame",
+      "expected": {
+        "type": "frame",
+        "frame": {
+          "timeMs": 1110,
+          "channels": [
+            {
+              "dx": 13,
+              "dy": -17,
+              "frameAvg": 140,
+              "shutter": 36,
+              "iqa": 120,
+              "legacyOk": true,
+              "read_ok": null,
+              "suspect_fail": false,
+              "quality_state": "not_evaluated"
+            }
+          ]
+        }
+      },
+      "sourceFrameIndex": 3,
+      "recoversFrom": "extra-column",
+      "suspectFailChannels": []
+    },
+    {
+      "id": "nonnumeric-channel",
+      "lineNumber": 16,
+      "category": "invalid",
+      "expected": {
+        "type": "ignored"
+      },
+      "sourceFrameIndex": 4,
+      "fault": {
+        "kind": "nonnumeric",
+        "column": 2,
+        "channel": 0,
+        "field": "dx"
+      }
+    },
+    {
+      "id": "recover-nonnumeric-channel",
+      "lineNumber": 17,
+      "category": "frame",
+      "expected": {
+        "type": "frame",
+        "frame": {
+          "timeMs": 1130,
+          "channels": [
+            {
+              "dx": 3,
+              "dy": 5,
+              "frameAvg": 140,
+              "shutter": 36,
+              "iqa": 120,
+              "legacyOk": true,
+              "read_ok": null,
+              "suspect_fail": false,
+              "quality_state": "not_evaluated"
+            }
+          ]
+        }
+      },
+      "sourceFrameIndex": 5,
+      "recoversFrom": "nonnumeric-channel",
+      "suspectFailChannels": []
+    },
+    {
+      "id": "nonnumeric-time",
+      "lineNumber": 18,
+      "category": "invalid",
+      "expected": {
+        "type": "ignored"
+      },
+      "sourceFrameIndex": 6,
+      "fault": {
+        "kind": "nonnumeric",
+        "column": 1,
+        "channel": null,
+        "field": "time_ms"
+      }
+    },
+    {
+      "id": "recover-nonnumeric-time",
+      "lineNumber": 19,
+      "category": "frame",
+      "expected": {
+        "type": "frame",
+        "frame": {
+          "timeMs": 1150,
+          "channels": [
+            {
+              "dx": 13,
+              "dy": -17,
+              "frameAvg": 140,
+              "shutter": 36,
+              "iqa": 120,
+              "legacyOk": true,
+              "read_ok": null,
+              "suspect_fail": false,
+              "quality_state": "not_evaluated"
+            }
+          ]
+        }
+      },
+      "sourceFrameIndex": 7,
+      "recoversFrom": "nonnumeric-time",
+      "suspectFailChannels": []
+    },
+    {
+      "id": "empty-field",
+      "lineNumber": 20,
+      "category": "pending",
+      "expected": null,
+      "sourceFrameIndex": 0,
+      "fault": {
+        "kind": "empty-field",
+        "column": 2,
+        "channel": 0,
+        "field": "dx"
+      },
+      "policyStatus": "proposed-pc-review",
+      "proposedExpected": {
+        "type": "ignored",
+        "diagnostics": [
+          "invalid-line-count",
+          "raw-line"
+        ],
+        "doNotZeroFill": true,
+        "doNotReinterpretChannelCount": true
+      }
+    },
+    {
+      "id": "recover-empty-field",
+      "lineNumber": 21,
+      "category": "frame",
+      "expected": {
+        "type": "frame",
+        "frame": {
+          "timeMs": 1170,
+          "channels": [
+            {
+              "dx": 3,
+              "dy": 5,
+              "frameAvg": 140,
+              "shutter": 36,
+              "iqa": 120,
+              "legacyOk": true,
+              "read_ok": null,
+              "suspect_fail": false,
+              "quality_state": "not_evaluated"
+            }
+          ]
+        }
+      },
+      "sourceFrameIndex": 1,
+      "recoversFrom": "empty-field",
+      "suspectFailChannels": []
+    },
+    {
+      "id": "header-width-2ch",
+      "lineNumber": 22,
+      "category": "pending",
+      "expected": null,
+      "sourceFrameIndex": 2,
+      "fault": {
+        "kind": "header-width-mismatch",
+        "expectedColumns": 6,
+        "declaredChannels": 1,
+        "actualColumns": 11,
+        "actualChannels": 2
+      },
+      "policyStatus": "proposed-pc-review",
+      "proposedExpected": {
+        "type": "ignored",
+        "diagnostics": [
+          "invalid-line-count",
+          "raw-line"
+        ],
+        "doNotZeroFill": true,
+        "doNotReinterpretChannelCount": true
+      }
+    },
+    {
+      "id": "recover-header-width-2ch",
+      "lineNumber": 23,
+      "category": "frame",
+      "expected": {
+        "type": "frame",
+        "frame": {
+          "timeMs": 1190,
+          "channels": [
+            {
+              "dx": 13,
+              "dy": -17,
+              "frameAvg": 140,
+              "shutter": 36,
+              "iqa": 120,
+              "legacyOk": true,
+              "read_ok": null,
+              "suspect_fail": false,
+              "quality_state": "not_evaluated"
+            }
+          ]
+        }
+      },
+      "sourceFrameIndex": 3,
+      "recoversFrom": "header-width-2ch",
+      "suspectFailChannels": []
+    },
+    {
+      "id": "header-width-3ch",
+      "lineNumber": 24,
+      "category": "pending",
+      "expected": null,
+      "sourceFrameIndex": 4,
+      "fault": {
+        "kind": "header-width-mismatch",
+        "expectedColumns": 6,
+        "declaredChannels": 1,
+        "actualColumns": 16,
+        "actualChannels": 3
+      },
+      "policyStatus": "proposed-pc-review",
+      "proposedExpected": {
+        "type": "ignored",
+        "diagnostics": [
+          "invalid-line-count",
+          "raw-line"
+        ],
+        "doNotZeroFill": true,
+        "doNotReinterpretChannelCount": true
+      }
+    },
+    {
+      "id": "recover-header-width-3ch",
+      "lineNumber": 25,
+      "category": "frame",
+      "expected": {
+        "type": "frame",
+        "frame": {
+          "timeMs": 1210,
+          "channels": [
+            {
+              "dx": 3,
+              "dy": 5,
+              "frameAvg": 140,
+              "shutter": 36,
+              "iqa": 120,
+              "legacyOk": true,
+              "read_ok": null,
+              "suspect_fail": false,
+              "quality_state": "not_evaluated"
+            }
+          ]
+        }
+      },
+      "sourceFrameIndex": 5,
+      "recoversFrom": "header-width-3ch",
+      "suspectFailChannels": []
+    }
+  ]
+}

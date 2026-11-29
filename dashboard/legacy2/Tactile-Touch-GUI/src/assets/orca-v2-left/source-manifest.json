@@ -1,0 +1,116 @@
+{
+  "repository": "https://github.com/orcahand/orcahand_description",
+  "commit": "b9b349a21ee0238c62b6cf92ae7597027867adf8",
+  "model": "v2 left",
+  "license": "MIT",
+  "files": [
+    {
+      "path": "LICENSE",
+      "file": "LICENSE",
+      "bytes": 1061,
+      "sha256": "fbe1992f5485169984e944a26e5a7f5ef62bc1335b8c3946c715e645bc0c2624"
+    },
+    {
+      "path": "v2/models/urdf/orcahand_left.urdf",
+      "file": "orcahand_left.urdf",
+      "bytes": 21836,
+      "sha256": "f17e2fe917a3a5266c6d102d9579c3876acc8582cec5a5dd136012860cc14d03"
+    },
+    {
+      "path": "v2/models/assets/left/ForeArmStructure-Model.stl",
+      "file": "ForeArmStructure-Model.stl",
+      "bytes": 90684,
+      "sha256": "ceb0a3521bbc581dc53d6061682bfeb3896e21bd70561c4a3fad4cb96e1ce96e"
+    },
+    {
+      "path": "v2/models/assets/left/I-AP-L.stl",
+      "file": "I-AP-L.stl",
+      "bytes": 1214884,
+      "sha256": "0d73fd2b20b1bb7ee324fdfa93f8f91e404df23fb8aba46a64201477f6bdcc5b"
+    },
+    {
+      "path": "v2/models/assets/left/I-FingerTipAssembly.stl",
+      "file": "I-FingerTipAssembly.stl",
+      "bytes": 1696784,
+      "sha256": "770d5741c78ddf6f350231ae6802ef47ebd933734fc4555504d2569f4ab716d2"
+    },
+    {
+      "path": "v2/models/assets/left/I-PP.stl",
+      "file": "I-PP.stl",
+      "bytes": 1240784,
+      "sha256": "611cee3a04e28c63cde781745f4877d3f1c0e5887284f8ca4142d2685d1c8ad5"
+    },
+    {
+      "path": "v2/models/assets/left/L-Carpals.stl",
+      "file": "L-Carpals.stl",
+      "bytes": 4999984,
+      "sha256": "8f84a95706f43d351b0c32f5a87645fa9e42651096c233a4cb8faadd0c903b0d"
+    },
+    {
+      "path": "v2/models/assets/left/L-T-AP.stl",
+      "file": "L-T-AP.stl",
+      "bytes": 1160584,
+      "sha256": "aefef44dfb3b7c6fedaf7fb6c6b69c6dce4940ad8e3bed8079635e244e2be2a0"
+    },
+    {
+      "path": "v2/models/assets/left/M-AP.stl",
+      "file": "M-AP.stl",
+      "bytes": 1186984,
+      "sha256": "3b21c2d7f9ddc6ce13544b5ded7422644aafc3f8b194ad1e44495b1cf6aa817e"
+    },
+    {
+      "path": "v2/models/assets/left/M-FingerTipAssembly.stl",
+      "file": "M-FingerTipAssembly.stl",
+      "bytes": 1704584,
+      "sha256": "3b4c61f97b8afdfb08ad49f1338b4f45b5aa6bb21de286ad471eb5bd2eeefc2d"
+    },
+    {
+      "path": "v2/models/assets/left/M-PP.stl",
+      "file": "M-PP.stl",
+      "bytes": 1162784,
+      "sha256": "4a61e7a694fba8da41fee560c5da1f167c12e5163aa1b8a103c0b15af4072b38"
+    },
+    {
+      "path": "v2/models/assets/left/P-AP.stl",
+      "file": "P-AP.stl",
+      "bytes": 1244184,
+      "sha256": "c167f3a96e2a9f4b8d2ea3e881baa080e62fdebf385e66182060c220a75abed3"
+    },
+    {
+      "path": "v2/models/assets/left/P-FingerTipAssembly.stl",
+      "file": "P-FingerTipAssembly.stl",
+      "bytes": 1972984,
+      "sha256": "9beb2ce524fe81d42d2961e10af59a230cf83470a8306c4a1e99c44d45d62211"
+    },
+    {
+      "path": "v2/models/assets/left/P-PP.stl",
+      "file": "P-PP.stl",
+      "bytes": 1352884,
+      "sha256": "eb9d6b843d2d0cd23ed8923357da800fac19b4105d95bf0d1b53c9a97926826c"
+    },
+    {
+      "path": "v2/models/assets/left/T-DP.stl",
+      "file": "T-DP.stl",
+      "bytes": 1585984,
+      "sha256": "bc8acfb82a8847a947afd42bfee763774dbd096eafa29d7e615c395be543cf90"
+    },
+    {
+      "path": "v2/models/assets/left/T-PP.stl",
+      "file": "T-PP.stl",
+      "bytes": 1295984,
+      "sha256": "95ca95d1eb55f54f80e4943111e2bd8e243a9be01cef7a6ac2b2706a196ce5c3"
+    },
+    {
+      "path": "v2/models/assets/left/T-TP-L.stl",
+      "file": "T-TP-L.stl",
+      "bytes": 710584,
+      "sha256": "0b8e2e0280655d83b6549b464fbce966cc360424485e091e338506fe7c58c84c"
+    },
+    {
+      "path": "v2/models/assets/left/TopTower-Model.stl",
+      "file": "TopTower-Model.stl",
+      "bytes": 827384,
+      "sha256": "36d29e3508625af0712e11385bc67800152dda70609c5e39775670d8b0409568"
+    }
+  ]
+}

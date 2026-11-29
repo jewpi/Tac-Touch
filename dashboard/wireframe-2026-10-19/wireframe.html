@@ -1,0 +1,354 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<title>GUI 와이어프레임 초안 2026-10-19</title>
+<!-- 저해상도 와이어프레임 원본. 값은 모두 예시. ?f=monitor|states|command|settings 로 한 장만 표시 -->
+<style>
+  :root { --ink:#1f2933; --sub:#5b6670; --line:#9aa3ab; --soft:#d5dadf; --bg:#f4f5f6; --tag:#1d5fd0; --todo:#a14f00;
+          --ok:#e3efe3; --okb:#5c8a5c; --warn:#fbecc8; --warnb:#b07800; --slip:#f4d4d0; --slipb:#b3261e; }
+  * { box-sizing:border-box; }
+  body { margin:0; padding:24px 0; background:#e4e7ea; font:13px/1.45 "Malgun Gothic", sans-serif; color:var(--ink); }
+  body.single { padding:0; }
+  .frame { width:1440px; margin:0 auto 32px; background:var(--bg); padding:20px 24px 16px; position:relative; }
+  body.single .frame { margin:0; }
+  .ftitle { display:flex; justify-content:space-between; align-items:baseline; margin-bottom:12px; }
+  .ftitle h1 { font-size:20px; margin:0; }
+  .ftitle .meta { color:var(--sub); font-size:12px; }
+  .box { background:#fff; border:1px solid var(--line); border-radius:4px; }
+  .row { display:flex; gap:10px; align-items:center; }
+  .col { display:flex; flex-direction:column; gap:8px; }
+  .sub { color:var(--sub); font-size:12px; }
+  .h { font-weight:700; font-size:14px; }
+  .tag { display:inline-block; font:600 11px/1 "Malgun Gothic", sans-serif; color:#fff; background:var(--tag); border-radius:3px; padding:3px 5px; margin-left:6px; vertical-align:middle; white-space:nowrap; }
+  .todo { display:inline-block; font:600 11px/1 "Malgun Gothic", sans-serif; color:var(--todo); border:1px dashed var(--todo); border-radius:3px; padding:2px 5px; margin-left:6px; vertical-align:middle; white-space:nowrap; background:#fff8ef; }
+  .btn { display:inline-block; border:1px solid var(--line); background:#fff; padding:5px 11px; border-radius:4px; font-size:12px; white-space:nowrap; }
+  .btn.pri { background:#36414b; border-color:#36414b; color:#fff; }
+  .btn.off { color:#9aa1a7; border-style:dashed; background:#f4f5f6; }
+  .sel { display:inline-block; border:1px solid var(--line); background:#fff; padding:5px 26px 5px 9px; border-radius:4px; font-size:12px; position:relative; white-space:nowrap; }
+  .sel::after { content:"▾"; position:absolute; right:8px; color:var(--sub); }
+  .inp { display:inline-block; border:1px solid var(--line); background:#fff; padding:5px 9px; border-radius:4px; font-size:12px; min-width:84px; white-space:nowrap; }
+  .dot { display:inline-block; width:8px; height:8px; border-radius:50%; background:#5c8a5c; margin-right:5px; }
+  .dot.warn { background:var(--warnb); } .dot.off { background:#a0a7ad; } .dot.bad { background:var(--slipb); }
+  .note { font-size:11px; color:var(--sub); }
+
+  /* 상단 바 */
+  .top { display:flex; align-items:center; gap:14px; padding:8px 12px; }
+  .tabs .btn { border-radius:0; } .tabs .btn:first-child { border-radius:4px 0 0 4px; } .tabs .btn:last-child { border-radius:0 4px 4px 0; margin-left:-1px; }
+  .tabs .on { background:#36414b; color:#fff; border-color:#36414b; }
+  .grow { flex:1; }
+
+  /* 상태 줄 */
+  .strip { display:flex; align-items:stretch; }
+  .strip > div { padding:9px 14px; border-left:1px solid var(--soft); }
+  .strip > div:first-child { border-left:0; }
+  .verdict { display:flex; align-items:center; gap:10px; min-width:420px; }
+  .verdict .w { font-size:22px; font-weight:700; padding:2px 10px; border-radius:4px; }
+  .w.ok { color:#2f6a2f; } .w.warn { background:var(--warn); color:#7a5300; } .w.slip { background:var(--slipb); color:#fff; } .w.fault { background:#e6e8ea; color:#4a535b; } .w.idle { color:#7c858c; }
+  .kv .k { font-size:11px; color:var(--sub); } .kv .v { font-size:15px; font-weight:700; }
+
+  /* 그리퍼·칸 */
+  .finger { border:1px dashed var(--line); border-radius:6px; padding:10px; background:#fafbfb; }
+  .grid2 { display:grid; grid-template-columns:repeat(2, 124px); gap:8px; }
+  .cell { height:108px; border:1.5px solid var(--okb); border-radius:5px; background:var(--ok); position:relative; padding:6px 7px; font-size:11px; }
+  .cell .id { position:absolute; top:5px; left:7px; color:var(--sub); }
+  .cell .st { position:absolute; top:4px; right:7px; font-weight:700; font-size:13px; }
+  .cell .ar { position:absolute; left:0; right:0; top:26px; text-align:center; font-size:30px; line-height:1; }
+  .cell .mag { position:absolute; left:7px; bottom:20px; font-size:17px; font-weight:700; }
+  .cell .dxy { position:absolute; left:7px; bottom:5px; color:var(--sub); }
+  .cell .q { position:absolute; right:7px; bottom:24px; color:var(--sub); }
+  .cell.warn { background:var(--warn); border:2.5px solid var(--warnb); }
+  .cell.slip { background:var(--slip); border:2.5px solid var(--slipb); }
+  .cell.fault { background:repeating-linear-gradient(45deg,#eef0f1 0 6px,#dfe3e6 6px 12px); border:1.5px dashed #7c858c; }
+  .cell.none { background:#f1f2f3; border:1.5px dashed #b4bbc1; }
+  .cell.stale { opacity:.55; }
+  .cell .msg { position:absolute; left:0; right:0; top:42px; text-align:center; font-weight:700; color:#4a535b; }
+  .legend span { margin-right:12px; white-space:nowrap; }
+
+  /* 그래프 */
+  svg text { font:11px "Malgun Gothic", sans-serif; fill:#5b6670; }
+
+  /* 이벤트 */
+  .ev { border-top:1px solid var(--soft); padding:5px 0; font-size:12px; display:flex; gap:8px; }
+  .ev .t { color:var(--sub); width:64px; flex:none; }
+
+  /* 단계 표시 */
+  .steps { display:flex; align-items:center; gap:6px; flex-wrap:nowrap; }
+  .step { border:1px solid var(--line); border-radius:4px; padding:6px 9px; background:#fff; font-size:12px; white-space:nowrap; }
+  .step.done { border-color:#5c8a5c; background:var(--ok); }
+  .step.now { border:2px solid #36414b; }
+  .step.bad { border-color:var(--slipb); background:var(--slip); }
+  .step.na { border-style:dashed; color:#7c858c; background:#f4f5f6; }
+  .arrow { color:var(--sub); }
+
+  table { border-collapse:collapse; width:100%; }
+  th, td { border-bottom:1px solid var(--soft); padding:8px 10px; text-align:left; vertical-align:top; font-size:12.5px; }
+  th { background:#eef0f2; font-size:12px; color:#3d4852; }
+  .mini { font-size:12px; }
+  .panel { padding:12px; }
+  .foot { margin-top:10px; display:flex; justify-content:space-between; color:var(--sub); font-size:11px; }
+</style>
+</head>
+<body>
+
+<!-- ───────────── 01 모니터링 ───────────── -->
+<section class="frame" id="monitor" style="height:930px">
+  <div class="ftitle"><h1>01 모니터링 · 정상 수신 · 파지 중 (전조 예시)</h1><span class="meta">S15P31C105-34 · 와이어프레임 초안 2026-10-19 · 값은 예시</span></div>
+
+  <div class="box top">
+    <b style="font-size:15px">촉각 모니터</b>
+    <span class="tabs"><span class="btn on">모니터링</span><span class="btn">설정</span></span>
+    <span class="btn" style="border-color:#5c8a5c">출처: 실장비</span><span class="tag">GUI-01</span>
+    <span class="sel">그리퍼 1 · 왼쪽 A / 오른쪽 B</span><span class="tag">GUI-06</span>
+    <span class="grow"></span>
+    <span><span class="dot"></span><b>수신 중</b> <span class="sub">· COM4 · COM5 · 921600</span></span>
+    <span class="kv"><span class="k">스캔률 </span><b>98 Hz</b> <span class="sub">· 최근 수신 0.01초 전</span></span>
+    <span><b>센서 8/8칸</b></span>
+    <span class="btn">화면 멈춤</span><span class="btn">연결 해제</span>
+  </div>
+
+  <div class="box strip" style="margin-top:8px">
+    <div class="verdict"><span class="w warn">△ 전조</span><span><b>왼쪽 손가락 ch1</b> 이동 증가 · 아래로 밀림<br><span class="sub">자동 보정 대기 · 미끄러짐 기준 미도달</span></span><span class="tag">GUI-01</span></div>
+    <div class="kv"><div class="k">그리퍼 간격 · 명령 / 장비 회신</div><div class="v">9.0 mm / 9.0 mm</div></div>
+    <div class="kv"><div class="k">이번 파지 보정</div><div class="v">1 / 3회</div></div>
+    <div class="kv"><div class="k">감지 → 명령</div><div class="v">— ms <span class="todo">측정 구간 미정 OPEN-06</span></div></div>
+    <div class="kv"><div class="k">실제 힘</div><div class="v" style="color:#7c858c">미측정</div></div>
+  </div>
+
+  <div style="display:grid; grid-template-columns:1fr 352px; gap:8px; margin-top:8px; height:700px">
+    <div class="col" style="gap:8px">
+      <div class="box panel" style="height:372px">
+        <div class="row" style="justify-content:space-between"><span class="h">그리퍼 · 센서 칸<span class="tag">GUI-02</span></span><span class="sub">임시 배치 · 센서 좌표 +X→ +Y↑ <span class="todo">실제 배치 S15P31C105-36</span></span></div>
+        <div class="row" style="align-items:flex-start; gap:18px; margin-top:10px">
+          <div class="finger"><div class="row" style="justify-content:space-between; margin-bottom:6px"><b>왼쪽 손가락 · A</b><span class="mini" style="color:#7a5300">△ 전조</span></div>
+            <div class="grid2">
+              <div class="cell"><span class="id">ch0</span><span class="st">✓</span><div class="ar">↓</div><div class="mag">4</div><div class="dxy">dx 1 · dy -4</div><div class="q">IQA 88</div></div>
+              <div class="cell warn"><span class="id">ch1</span><span class="st">△</span><div class="ar">↓</div><div class="mag">14</div><div class="dxy">dx 3 · dy -14</div><div class="q">IQA 91</div></div>
+              <div class="cell"><span class="id">ch2</span><span class="st">✓</span><div class="ar">↓</div><div class="mag">5</div><div class="dxy">dx 0 · dy -5</div><div class="q">IQA 86</div></div>
+              <div class="cell"><span class="id">ch3</span><span class="st">✓</span><div class="ar">↘</div><div class="mag">6</div><div class="dxy">dx 3 · dy -5</div><div class="q">IQA 90</div></div>
+            </div></div>
+          <div class="col" style="align-items:center; justify-content:center; height:250px; width:120px; border:1px solid var(--soft); border-radius:6px; background:#fff"><span class="sub">물체</span><span class="sub">간격 9.0 mm</span></div>
+          <div class="finger"><div class="row" style="justify-content:space-between; margin-bottom:6px"><b>오른쪽 손가락 · B</b><span class="mini" style="color:#2f6a2f">✓ 안정</span></div>
+            <div class="grid2">
+              <div class="cell"><span class="id">ch0</span><span class="st">✓</span><div class="ar">·</div><div class="mag">1</div><div class="dxy">dx 1 · dy 0</div><div class="q">IQA 84</div></div>
+              <div class="cell"><span class="id">ch1</span><span class="st">✓</span><div class="ar">·</div><div class="mag">0</div><div class="dxy">dx 0 · dy 0</div><div class="q">IQA 87</div></div>
+              <div class="cell"><span class="id">ch2</span><span class="st">✓</span><div class="ar">↓</div><div class="mag">2</div><div class="dxy">dx 0 · dy -2</div><div class="q">IQA 85</div></div>
+              <div class="cell"><span class="id">ch3</span><span class="st">✓</span><div class="ar">·</div><div class="mag">1</div><div class="dxy">dx -1 · dy 0</div><div class="q">IQA 89</div></div>
+            </div></div>
+          <div class="col" style="flex:1; min-width:200px">
+            <div class="box panel" style="background:#fbfbfc">
+              <div class="h">전체 움직임 요약<span class="tag">GUI-03</span></div>
+              <div class="mini" style="margin-top:6px">왼쪽: 이동 · 아래로 밀림<br>오른쪽: 안정<br><b>그리퍼 전체: 아래 방향 경향</b></div>
+              <div style="margin-top:6px"><span class="todo">표현·계산 방식 미정 OPEN-08</span></div>
+            </div>
+            <div class="note">칸 숫자 = 이동량 크기(counts), 아래 작은 글씨 = dx·dy 원값.<br>IQA는 raw 값으로만 표기<span class="todo">의미 OPEN-03</span></div>
+          </div>
+        </div>
+        <div class="legend sub" style="margin-top:10px"><span>✓ 안정</span><span>△ 전조</span><span>✕ 미끄러짐</span><span>⊘ 읽기 실패</span><span>— 미연결·데이터 없음</span><span>색과 기호를 함께 사용</span></div>
+      </div>
+
+      <div class="box panel" style="flex:1">
+        <div class="row" style="justify-content:space-between"><span class="h">이동량 그래프<span class="tag">GUI-01</span></span>
+          <span class="tabs"><span class="btn on">손가락별 크기</span><span class="btn">선택 칸 dx·dy</span></span></div>
+        <svg width="100%" height="200" viewBox="0 0 980 200" preserveAspectRatio="none" style="margin-top:6px">
+          <line x1="40" y1="10" x2="40" y2="175" stroke="#9aa3ab"/><line x1="40" y1="175" x2="975" y2="175" stroke="#9aa3ab"/>
+          <line x1="40" y1="45" x2="975" y2="45" stroke="#b3261e" stroke-dasharray="6 4"/><text x="48" y="40">미끄러짐 기준 25 (예시)</text>
+          <line x1="40" y1="95" x2="975" y2="95" stroke="#b07800" stroke-dasharray="6 4"/><text x="48" y="90">전조 기준 12 (예시)</text>
+          <polyline fill="none" stroke="#36414b" stroke-width="2" points="40,160 120,158 200,162 280,155 360,150 440,152 520,140 600,128 680,118 760,100 840,92 900,88 975,84"/>
+          <polyline fill="none" stroke="#8a949c" stroke-width="2" stroke-dasharray="2 3" points="40,168 120,166 200,169 280,165 360,167 440,164 520,166 600,165 680,163 760,166 840,164 900,165 975,164"/>
+          <line x1="560" y1="10" x2="560" y2="175" stroke="#36414b" stroke-dasharray="2 3"/><text x="566" y="22">보정 1회</text>
+          <text x="40" y="192">-10초</text><text x="490" y="192">-5초</text><text x="945" y="192">지금</text><text x="4" y="14">counts</text>
+        </svg>
+        <div class="sub">― 왼쪽 손가락 (실선) · ┄ 오른쪽 손가락 (점선) · 선택 칸 탭에서 dx·dy와 IQA·frame_avg·shutter raw 추세 표시</div>
+      </div>
+    </div>
+
+    <div class="col" style="gap:8px">
+      <div class="box panel">
+        <div class="h">파지<span class="tag">GUI-05</span></div>
+        <div class="row" style="margin-top:8px"><span class="btn off">파지 중</span><span class="btn pri">놓기</span><span class="btn off">장치 정지</span></div>
+        <div class="steps" style="margin-top:8px"><span class="step done">① 요청 09:12:01</span><span class="arrow">→</span><span class="step done">② 수신</span><span class="arrow">→</span><span class="step done now">③ 파지 중</span></div>
+        <div class="note" style="margin-top:6px">③은 장비가 보낸 상태로 확인했을 때만 표시 · 단계별 결과는 03 참고</div>
+        <div class="note" style="margin-top:2px">장치 정지: 정지 명령·응답 미확인으로 비활성 <span class="todo">OPEN-01 · CTL-05</span></div>
+      </div>
+      <div class="box panel">
+        <div class="row" style="justify-content:space-between"><span class="h">감지 · 보정<span class="tag">GUI-04</span></span><span class="sub">입력 / 장비 적용값</span></div>
+        <table style="margin-top:4px">
+          <tr><td>모드</td><td><span class="tabs"><span class="btn on">자동</span><span class="btn">수동</span></span></td><td class="sub">자동</td></tr>
+          <tr><td>보정 비율</td><td><b>0.90</b></td><td class="sub">0.90</td></tr>
+          <tr><td>전조 기준</td><td><b>12</b> counts</td><td class="sub">12</td></tr>
+          <tr style="background:#fff8ef"><td>미끄러짐 기준</td><td><b>30</b> counts</td><td style="color:var(--todo)">25 · 미적용</td></tr>
+        </table>
+        <div class="row" style="justify-content:space-between; margin-top:8px"><span class="mini" style="color:var(--todo)">● 바뀐 값 1개 · 아직 장비에 적용 안 됨</span><span class="btn pri">장비에 적용</span></div>
+        <div class="note" style="margin-top:4px">세부 항목은 설정 탭 · 파지 중 적용 허용 여부 <span class="todo">CTL-04 미정</span></div>
+      </div>
+      <div class="box panel" style="flex:1">
+        <div class="row" style="justify-content:space-between"><span class="h">이벤트</span><span class="sub">12건</span></div>
+        <div class="ev" style="margin-top:6px"><span class="t">09:12:07</span><span>△ 전조 · 왼쪽 ch1</span></div>
+        <div class="ev"><span class="t">09:12:05</span><span>설정 변경 · 미끄러짐 기준 25→30 (미적용)</span></div>
+        <div class="ev"><span class="t">09:12:04</span><span>✕ 미끄러짐 · 왼쪽 → 보정 요청 10.0→9.0 mm</span></div>
+        <div class="ev"><span class="t">09:12:04</span><span>보정 완료 · 장비 회신 9.0 mm</span></div>
+        <div class="ev"><span class="t">09:12:01</span><span>파지 시작 · 장비 확인</span></div>
+        <div class="ev"><span class="t">09:11:58</span><span>센서 수신 시작 · 8/8칸</span></div>
+      </div>
+    </div>
+  </div>
+  <div class="foot"><span>파란 태그 = 요구사항 ID · 주황 점선 = 미정·결정 필요 · 저해상도 와이어프레임(색·크기는 S15P31C105-37에서 정리)</span><span>기준: 대조표 gui-requirements-gap-2026-10-19.md</span></div>
+</section>
+
+<!-- ───────────── 02 상태 변형 ───────────── -->
+<section class="frame" id="states" style="height:1010px">
+  <div class="ftitle"><h1>02 상태별 화면 변화</h1><span class="meta">상단 바 · 상태 줄 · 칸 · 조작 영역만 표시 · 나머지는 01과 동일</span></div>
+  <div style="display:grid; grid-template-columns:repeat(3, 1fr); gap:12px">
+
+    <div class="box panel col" style="height:460px">
+      <div class="h">① 미연결 (앱 첫 화면)<span class="tag">GUI-01</span></div>
+      <div class="sub">진입: 앱 실행, 연결 해제, 모든 포트 끊김</div>
+      <div class="box" style="padding:7px; background:#fafbfb"><span class="dot off"></span><b>연결 안 됨</b> <span class="sub">· 센서 —/8칸</span></div>
+      <div class="col" style="align-items:center; justify-content:center; flex:1; border:1px dashed var(--line); border-radius:6px; background:#fff">
+        <b>장비가 연결되지 않았습니다</b>
+        <div class="row"><span class="sel">왼쪽: COM4</span><span class="sel">오른쪽: 없음</span><span class="btn">↻</span></div>
+        <div class="row"><span class="btn pri">연결</span><span class="btn">더미 장비로 시연</span></div>
+        <span class="note">측정값 —, 파지·적용 버튼 비활성</span>
+      </div>
+      <div class="note">데모는 시작 시 더미 장비 자동 연결 → 첫 화면을 미연결로 바꾸고 시연은 버튼으로 <span class="todo">결정 필요</span></div>
+    </div>
+
+    <div class="box panel col" style="height:460px">
+      <div class="h">② 연결됨 · 데이터 없음<span class="tag">GUI-01</span></div>
+      <div class="sub">진입: 포트 열림 후 센서 행 미수신</div>
+      <div class="box" style="padding:7px; background:#fafbfb"><span class="dot warn"></span><b>포트 열림 · 센서 데이터 대기</b> <span class="sub">3초째</span></div>
+      <div class="box strip"><div class="verdict" style="min-width:0"><span class="w idle">— 대기</span><span class="mini">센서 데이터를 기다리는 중</span></div></div>
+      <div class="grid2" style="grid-template-columns:repeat(4, 1fr)">
+        <div class="cell none"><span class="id">ch0</span><div class="msg">—</div></div><div class="cell none"><span class="id">ch1</span><div class="msg">—</div></div><div class="cell none"><span class="id">ch2</span><div class="msg">—</div></div><div class="cell none"><span class="id">ch3</span><div class="msg">—</div></div>
+      </div>
+      <div class="row"><span class="btn off">파지 시작</span><span class="note">센서 데이터 수신 후 가능</span></div>
+      <div class="note">데모는 이 상태를 ‘연결 안 됨’으로 표시 → 포트 연결과 센서 정상을 구분</div>
+    </div>
+
+    <div class="box panel col" style="height:460px">
+      <div class="h">③ 데이터 지연 · 끊김 의심</div>
+      <div class="sub">진입: 최근 수신 경과가 지연 기준 초과 <span class="todo">기준값 미정</span></div>
+      <div class="box" style="padding:7px; background:#fff8ef"><span class="dot warn"></span><b>최근 수신 1.2초 전 · 데이터 지연</b></div>
+      <div class="grid2" style="grid-template-columns:repeat(4, 1fr)">
+        <div class="cell stale"><span class="id">ch0</span><div class="ar">↓</div><div class="mag">4</div></div><div class="cell warn stale"><span class="id">ch1</span><div class="ar">↓</div><div class="mag">14</div></div><div class="cell stale"><span class="id">ch2</span><div class="ar">↓</div><div class="mag">5</div></div><div class="cell stale"><span class="id">ch3</span><div class="ar">↘</div><div class="mag">6</div></div>
+      </div>
+      <div class="mini">칸을 흐리게 하고 “마지막 값 09:12:03” 표시. 최신 값처럼 보이지 않게 함</div>
+      <div class="mini">끊김으로 바뀌면 그래프에 빈 구간, 재연결은 새 세션으로 시작. 이전 명령 자동 재전송 없음</div>
+      <div class="note">자동 보정 보류 여부 <span class="todo">CTL-05 미정</span> · 초안 기준 100 ms 지연 / 1 s 끊김(10/12안)</div>
+    </div>
+
+    <div class="box panel col" style="height:470px">
+      <div class="h">④ 채널 읽기 실패<span class="tag">GUI-02</span></div>
+      <div class="sub">진입: 해당 칸에 0,0,0,0,255 수신</div>
+      <div class="box strip"><div class="verdict" style="min-width:0"><span class="w fault">⊘ 읽기 실패</span><span class="mini">왼쪽 ch2 읽기 실패 · 나머지 칸으로 감지 중</span></div></div>
+      <div class="grid2" style="grid-template-columns:repeat(4, 1fr)">
+        <div class="cell"><span class="id">ch0</span><span class="st">✓</span><div class="ar">↓</div><div class="mag">4</div></div><div class="cell"><span class="id">ch1</span><span class="st">✓</span><div class="ar">↓</div><div class="mag">6</div></div><div class="cell fault"><span class="id">ch2</span><span class="st">⊘</span><div class="msg">읽기 실패</div></div><div class="cell"><span class="id">ch3</span><span class="st">✓</span><div class="ar">↘</div><div class="mag">6</div></div>
+      </div>
+      <div class="mini">값은 0이 아니라 “—”, 그래프는 빈 구간. 원문은 이벤트에 보존</div>
+      <div class="ev"><span class="t">09:12:09</span><span>⊘ 읽기 실패 · 왼쪽 ch2 (0,0,0,0,255)</span></div>
+      <div class="note">이름을 ‘읽기 실패’ 하나로 통일. 데모의 ‘센서 확인/신호 확인’ 혼용 정리 <span class="todo">S15P31C105-35와 명칭 합의</span></div>
+    </div>
+
+    <div class="box panel col" style="height:470px">
+      <div class="h">⑤ 한쪽 손가락 미연결<span class="tag">GUI-06</span></div>
+      <div class="sub">진입: 오른쪽 포트 없음 또는 끊김</div>
+      <div class="box" style="padding:7px; background:#fafbfb"><span class="dot warn"></span><b>왼쪽 수신 중 · 오른쪽 미연결</b> <span class="sub">· 센서 4/8칸</span></div>
+      <div class="row" style="gap:8px">
+        <div class="finger" style="padding:6px"><b class="mini">왼쪽 · A</b><div class="grid2" style="grid-template-columns:repeat(2, 60px); gap:4px; margin-top:4px"><div class="cell" style="height:60px"><span class="id">ch0</span></div><div class="cell" style="height:60px"><span class="id">ch1</span></div><div class="cell" style="height:60px"><span class="id">ch2</span></div><div class="cell" style="height:60px"><span class="id">ch3</span></div></div></div>
+        <div class="finger" style="padding:6px"><b class="mini">오른쪽 · B — 미연결</b><div class="grid2" style="grid-template-columns:repeat(2, 60px); gap:4px; margin-top:4px"><div class="cell none" style="height:60px"><div class="msg" style="top:20px">—</div></div><div class="cell none" style="height:60px"><div class="msg" style="top:20px">—</div></div><div class="cell none" style="height:60px"><div class="msg" style="top:20px">—</div></div><div class="cell none" style="height:60px"><div class="msg" style="top:20px">—</div></div></div></div>
+      </div>
+      <div class="mini">상태 줄 판정은 연결된 손가락 기준이며 “오른쪽 미연결”을 함께 표시</div>
+      <div class="note">데모는 미연결 손가락을 이동량 0의 정상 칸, ‘8/8칸’으로 표시 → S15P31C105-39 수정 대상</div>
+    </div>
+
+    <div class="box panel col" style="height:470px">
+      <div class="h">⑥ 그리퍼 상태 미지원<span class="tag">GUI-05</span></div>
+      <div class="sub">진입: 장비가 그리퍼 상태 정보를 보내지 않음</div>
+      <div class="box strip">
+        <div class="kv"><div class="k">그리퍼 간격 · 명령 / 장비 회신</div><div class="v">9.0 mm / <span style="color:#7c858c">미지원</span></div></div>
+        <div class="kv"><div class="k">파지 단계</div><div class="v" style="color:#7c858c">미지원</div></div>
+      </div>
+      <div class="steps"><span class="step done">요청 09:12:01</span><span class="arrow">→</span><span class="step na">수신 확인 미지원</span><span class="arrow">→</span><span class="step na">완료 확인 불가</span></div>
+      <div class="mini">명령은 보낼 수 있으나 완료로 표시하지 않음. 버튼 옆에 “전송됨 · 완료 확인 불가”</div>
+      <div class="mini">현재 제공 펌웨어가 이 경우. 데모는 ‘대기 · 비접촉’으로 보여 미지원과 구분 안 됨</div>
+      <div class="note">조회 가능한 상태 항목 <span class="todo">OPEN-01 · 10/20 방문 확인</span></div>
+    </div>
+  </div>
+  <div class="foot"><span>상태 판정 순서(제안): 미연결 → 데이터 없음 → 지연 → 읽기 실패 → 미끄러짐/전조/안정. 미지원은 항목별로 따로 표시</span><span>S15P31C105-34 · 초안</span></div>
+</section>
+
+<!-- ───────────── 03 명령 · 설정 적용 단계 ───────────── -->
+<section class="frame" id="command" style="height:580px">
+  <div class="ftitle"><h1>03 명령과 설정 적용의 단계 표시</h1><span class="meta">요청 · 장비 수신 · 실제 완료를 나눠 표시 · 응답 형식은 S15P31C105-35 명세를 따름</span></div>
+
+  <div class="box panel">
+    <div class="h">파지 시작 · 놓기 · 보정 명령<span class="tag">GUI-05</span></div>
+    <table style="margin-top:8px">
+      <tr><th style="width:150px">결과</th><th>단계 표시</th><th style="width:360px">화면 문구 · 조작</th></tr>
+      <tr><td><b>완료</b></td><td><div class="steps"><span class="step done">① 요청 보냄 09:12:01.120</span><span class="arrow">→</span><span class="step done">② 장비 수신 +40 ms</span><span class="arrow">→</span><span class="step done now">③ 완료 · 파지 중 (장비 상태)</span></div></td><td>완료는 장비 상태로 확인했을 때만. 이벤트 “파지 시작 · 장비 확인”</td></tr>
+      <tr><td><b>처리 중</b></td><td><div class="steps"><span class="step done">① 요청 보냄</span><span class="arrow">→</span><span class="step done">② 장비 수신</span><span class="arrow">→</span><span class="step now">③ 동작 중… 0.8초</span></div></td><td>같은 버튼 재전송 막음. 경과 시간 표시</td></tr>
+      <tr><td><b>응답 없음</b></td><td><div class="steps"><span class="step done">① 요청 보냄</span><span class="arrow">→</span><span class="step bad">② 응답 없음 (2초)</span><span class="arrow">→</span><span class="step na">③ —</span></div></td><td>“장비가 응답하지 않았습니다 · 실제 동작 여부 미확인”. 다시 보내기 버튼 <span class="todo">시간 초과값 미정</span></td></tr>
+      <tr><td><b>거절 · 오류</b></td><td><div class="steps"><span class="step done">① 요청 보냄</span><span class="arrow">→</span><span class="step bad">② 장비 오류: 범위 초과</span><span class="arrow">→</span><span class="step na">③ —</span></div></td><td>장비가 보낸 오류 원문 표시. 데모는 오류 응답을 해석하지 않음</td></tr>
+      <tr><td><b>미지원</b></td><td><div class="steps"><span class="step done">① 요청 보냄</span><span class="arrow">→</span><span class="step na">② 수신 확인 미지원</span><span class="arrow">→</span><span class="step na">③ 완료 확인 불가</span></div></td><td>“전송됨 · 완료 확인 불가”. 성공으로 표시하지 않음</td></tr>
+    </table>
+  </div>
+
+  <div class="box panel" style="margin-top:10px">
+    <div class="h">설정 적용<span class="tag">GUI-04</span></div>
+    <div class="steps" style="margin-top:10px">
+      <span class="step">값 입력</span><span class="arrow">→</span>
+      <span class="step" style="border-color:var(--todo); background:#fff8ef">● 미적용 (바뀐 값 n개)</span><span class="arrow">→</span>
+      <span class="step now">보내는 중…</span><span class="arrow">→</span>
+      <span class="step done">적용됨 09:12:20 · 장비 회신값 표시</span>
+      <span style="width:24px"></span>
+      <span class="step bad">응답 없음 → 미적용으로 되돌림</span>
+      <span class="step bad">거절 → 거절 사유</span>
+      <span class="step na">미지원 → 버튼 비활성 + 사유</span>
+    </div>
+    <div class="mini" style="margin-top:10px">적용됨은 장비가 회신한 값이 입력값과 같을 때만. 다르면 두 값을 나란히 보여줌. 현재 펌웨어는 설정 응답이 없어 ‘미지원’ 상태가 기본</div>
+  </div>
+  <div class="foot"><span>데모 대비 변경: 파지·놓기에도 단계 표시 추가, 오류 응답·미지원 구분 추가</span><span>S15P31C105-34 · 초안</span></div>
+</section>
+
+<!-- ───────────── 04 설정 ───────────── -->
+<section class="frame" id="settings" style="height:800px">
+  <div class="ftitle"><h1>04 설정 화면 · 입력값과 장비 적용값</h1><span class="meta">감지 · 보정 · 샘플링 · 센서 배치 · 장비</span></div>
+  <div class="box top"><b style="font-size:15px">촉각 모니터</b><span class="tabs"><span class="btn">모니터링</span><span class="btn on">설정</span></span><span class="grow"></span><span><span class="dot"></span><b>수신 중</b></span><span class="sel">그리퍼 1</span></div>
+  <div style="display:grid; grid-template-columns:200px 1fr; gap:8px; margin-top:8px">
+    <div class="box panel col">
+      <span class="btn on" style="background:#36414b; color:#fff">감지 · 보정</span><span class="btn">샘플링</span><span class="btn">센서 배치</span><span class="btn">장비<span class="tag">GUI-06</span></span>
+    </div>
+    <div class="box panel">
+      <div class="row" style="justify-content:space-between"><span class="h">감지 · 보정<span class="tag">GUI-04</span></span><span class="sub">입력값과 장비 적용값을 나란히 표시</span></div>
+      <table style="margin-top:8px">
+        <tr><th>항목</th><th>입력값</th><th>장비 적용값</th><th>상태</th><th>근거 · 미정</th></tr>
+        <tr><td>전조 기준</td><td><span class="inp">12 counts</span></td><td>12 counts</td><td>적용됨 09:10:22</td><td class="sub">DET-04 · 값 예시 <span class="todo">OPEN-04</span></td></tr>
+        <tr style="background:#fff8ef"><td>미끄러짐 기준</td><td><span class="inp">30 counts</span></td><td>25 counts</td><td style="color:var(--todo)">● 미적용</td><td class="sub">DET-04</td></tr>
+        <tr><td>판정 지속 시간</td><td><span class="inp">20 ms</span></td><td>—</td><td class="sub">PC 판정 값</td><td class="sub">감지 실행 위치(PC/장비) <span class="todo">미정</span></td></tr>
+        <tr><td>자동 / 수동 보정</td><td><span class="tabs"><span class="btn on">자동</span><span class="btn">수동</span></span></td><td>자동</td><td>적용됨</td><td class="sub">CTL-04 전환 규칙 <span class="todo">미정</span></td></tr>
+        <tr><td>보정 비율</td><td><span class="inp">0.90</span></td><td>0.90</td><td>적용됨</td><td class="sub">CTL-03 · 10% 고정 아님</td></tr>
+        <tr><td>최소 간격</td><td><span class="inp">—</span></td><td>—</td><td class="sub">장비 확인 후 설정</td><td class="sub">CTL-05 <span class="todo">OPEN-05</span></td></tr>
+        <tr><td>최대 보정 횟수</td><td><span class="inp">3 회</span></td><td>3 회</td><td>적용됨</td><td class="sub">CTL-05</td></tr>
+        <tr><td>보정 사이 대기</td><td><span class="inp">50 ms</span></td><td>—</td><td style="color:#7c858c">미지원</td><td class="sub">장비 설정 프로토콜 <span class="todo">OPEN-07</span></td></tr>
+      </table>
+      <div class="row" style="justify-content:space-between; margin-top:12px">
+        <span class="mini" style="color:var(--todo)">● 바뀐 값 1개 · 아직 장비에 적용 안 됨</span>
+        <span class="row"><span class="btn">변경 취소</span><span class="btn pri">장비에 적용 (1개)</span></span>
+      </div>
+      <div class="note" style="margin-top:6px">파지 중에도 적용할지, 정지 상태에서만 적용할지 <span class="todo">CTL-04 결정 필요</span> · 데모의 설정 화면은 값이 저장되지 않고 적용 버튼이 항상 비활성 → 사이드바와 같은 흐름으로 연결</div>
+      <div class="row" style="margin-top:14px; gap:12px; align-items:flex-start">
+        <div class="box panel" style="flex:1"><div class="h">센서 배치</div><div class="mini" style="margin-top:4px">칸 위치 · 채널 번호 · 축 방향. 실물 확인 결과와 확인자 기록 <span class="todo">S15P31C105-36</span></div></div>
+        <div class="box panel" style="flex:1"><div class="h">장비<span class="tag">GUI-06</span></div><div class="mini" style="margin-top:4px">그리퍼 1: 왼쪽 A · COM4, 오른쪽 B · COM5<br><span class="sub">그리퍼 2: 미연결 · 동시 연동 범위 <span class="todo">OPEN-08</span></span></div></div>
+      </div>
+    </div>
+  </div>
+  <div class="foot"><span>값은 예시이며 기준값·제한값은 요구사항 OPEN 항목 확정 후 반영</span><span>S15P31C105-34 · 초안</span></div>
+</section>
+
+<script>
+  const f = new URLSearchParams(location.search).get('f')
+  if (f) { document.body.classList.add('single'); document.querySelectorAll('.frame').forEach(s => { if (s.id !== f) s.remove() }) }
+</script>
+</body>
+</html>

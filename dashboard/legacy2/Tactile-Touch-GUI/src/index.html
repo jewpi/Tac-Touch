@@ -1,0 +1,516 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Tactile-Touch-GUI</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="chassis-outer">
+    <div class="instrument-sheet">
+      <!-- Top Bar -->
+      <header class="row-header">
+        <div class="header-left">
+          <div class="brand-group"
+            data-tip-title="TACTILE-TOUCH-GUI — 광학식 전단 센서 & 파지 제어 콘솔"
+            data-tip-desc="[설명] 광학식 촉각센서(MOT6010, 0x74) 및 TCA9548A MUX(0x70) 데이터를 100Hz(10ms) 주기로 수신하여 미끄러짐(Slip) 감지 및 파지력 피드백 제어를 수행합니다.&#10;[활용법] 패드의 각 타일을 드래그하거나 시리얼(921600 baud) 하드웨어 연동을 통해 실시간 슬립 감지 및 파지력 보정을 확인하세요.">
+            <h1 class="doc-title">TACTILE-TOUCH-GUI</h1>
+            <span class="doc-badge" id="headerArrayBadge">2×2</span>
+          </div>
+
+          <button type="button" class="serial-pill" id="btnQuickSerial"
+            data-tip-title="SERIAL LINK — MCU UART 연결 상태"
+            data-tip-desc="[설명] 아두이노(GIGA R1 WiFi) 또는 STM32 보드와의 시리얼(UART) 연결 상태를 표시합니다.&#10;[활용법] 클릭하면 SETUP 창이 열리며, 하드웨어 연결 시 PORT CONNECT를 눌러 실시간 데이터를 수신합니다.">
+            <span id="serialStatusText">OFFLINE · 921600</span>
+          </button>
+        </div>
+
+        <div class="header-center" role="tablist">
+          <button class="capsule-tab active" id="tabGripper" data-hw="gripper"
+            data-tip-title="GRIPPER 모드 (2지 평행 그리퍼)"
+            data-tip-desc="[설명] 그리퍼 양쪽 핑거팁의 전단 센서 어레이, 중앙 3D 파지 뷰, 미끄러짐 감지 기반 파지력 피드백 제어를 표시합니다.&#10;[활용법] 패드를 드래그해 슬립을 발생시키면 파지력(GRIP %)이 자동 상승하는 과정을 파형으로 확인할 수 있습니다.">GRIPPER</button>
+          <button class="capsule-tab" id="tabHand" data-hw="hand"
+            data-tip-title="HAND 모드 (5지 로봇 핸드)"
+            data-tip-desc="[설명] 좌측 로봇 손 실루엣 맵과 우측 상단 5개 손가락(D1~D5) + 하단 손바닥(PALM) 배치로 부위별 전단 이동량(dx, dy)을 모니터링합니다.&#10;[활용법] 손 모양 다이어그램이나 각 손가락·손바닥 패드를 드래그하여 슬립 방향과 수치를 확인하세요.">HAND</button>
+        </div>
+
+        <div class="header-right">
+          <label class="swiss-toggle"
+            data-tip-title="Coupled — 양쪽 핑거 연동"
+            data-tip-desc="[설명] 한쪽 패드를 드래그하면 반대쪽 핑거 패드에도 동일한 상대 이동량(dx, dy)이 대칭 동기화됩니다.&#10;[활용법] 두 손가락이 물체를 함께 쥐고 있을 때의 양면 슬립을 시뮬레이션할 때 켭니다.">
+            <input type="checkbox" id="chkCoupledJaws" checked>
+            <span class="toggle-box"></span>
+            <span>Coupled</span>
+          </label>
+
+          <label class="swiss-toggle"
+            data-tip-title="Hold — 이동량(counts) 유지"
+            data-tip-desc="[설명] 마지막 이동량 벡터와 히트맵 상태를 0으로 감쇠시키지 않고 화면에 유지합니다.&#10;[활용법] 순간적으로 발생한 전단 이동량과 방향을 고정해 두고 확인할 때 체크합니다.">
+            <input type="checkbox" id="chkHoldForce">
+            <span class="toggle-box"></span>
+            <span>Hold</span>
+          </label>
+
+          <label class="swiss-toggle"
+            data-tip-title="Alert — 슬립 및 오류 경고음"
+            data-tip-desc="[설명] 미끄러짐 임계치 초과 또는 Z축 읽기 오류(0,0,0,0,255) 발생 시 경고음을 출력합니다.&#10;[활용법] 테스트 중 청각 알람이 필요할 때 체크합니다.">
+            <input type="checkbox" id="chkSoundAlert">
+            <span class="toggle-box"></span>
+            <span>Alert</span>
+          </label>
+
+          <button class="mech-btn" id="btnTare"
+            data-tip-title="TARE — 영점 및 파지력 초기화 (Spacebar)"
+            data-tip-desc="[설명] 모든 채널의 dx, dy 이동량(counts)을 0으로 리셋하고 파지력을 기본 상태(25%)로 복귀시킵니다.&#10;[활용법] 새로운 측정을 시작하거나 E-STOP 해제 후 초기화할 때 클릭(또는 스페이스바)합니다.">TARE</button>
+
+          <button class="mech-btn" id="btnOpenConfig"
+            data-tip-title="SETUP — 시리얼 연결 · 배열 크기 · 임계값 설정"
+            data-tip-desc="[설명] 시리얼 포트 연결(WebSerial), 센서 배열 크기(1×1~8×8), 미끄러짐 감지 임계값(Slip Threshold) 등을 설정합니다.&#10;[활용법] 하드웨어 연결 테스트나 센서 배열 구성을 변경할 때 클릭합니다.">SETUP</button>
+
+          <button class="mech-btn danger" id="btnEStop"
+            data-tip-title="E-STOP — 액추에이터 긴급 정지"
+            data-tip-desc="[설명] 그리퍼 액추에이터 출력을 즉시 0%로 차단하고 MCU로 긴급 정지(ESTOP) 명령을 송신합니다.&#10;[활용법] 클릭 시 즉시 차단되며, 다시 클릭하거나 TARE를 누르면 해제됩니다.">E-STOP</button>
+        </div>
+      </header>
+
+      <!-- Main Stage -->
+      <main class="row-stage">
+        <!-- WORKSPACE A: Gripper -->
+        <div class="stage-grid-gripper" id="workspaceGripper">
+          <!-- LEFT PAD -->
+          <article class="inst-module" id="gpadL">
+            <div class="module-header">
+              <span class="mh-title fixed-title" id="leftPadTitle"
+                data-tip-title="LEFT — 좌측 전단 센서 어레이"
+                data-tip-desc="[설명] 좌측 핑거팁 내측에 장착된 광학식 전단 센서 어레이의 타일별 상대 이동량(dx, dy)과 벡터 화살표를 표시합니다.&#10;[활용법] 각 센서 타일 위를 마우스로 드래그하여 개별 센서의 전단 응답을 확인하세요.">LEFT (2×2)</span>
+              <div class="mh-metrics"
+                data-tip-title="좌측 피크 이동량 (counts)"
+                data-tip-desc="[설명] 좌측 어레이에서 검출된 최대 전단 상대 이동량(counts, -2048~2047)입니다.&#10;[활용법] 좌측 핑거 접촉면에서 발생한 순간 미끄러짐 크기를 수치로 확인합니다.">
+                <strong class="fixed-cnt" id="leftMagVal">0 cnt</strong>
+              </div>
+            </div>
+
+            <div class="module-canvas-well">
+              <canvas id="canvasLeft" width="600" height="600"></canvas>
+            </div>
+          </article>
+
+          <!-- CENTER 3D VIEW + SLIP FEEDBACK CONTROLLER -->
+          <article class="inst-module center-module">
+            <div class="module-header">
+              <span class="mh-title"
+                data-tip-title="공식 AG95 모델 · 화면 관절 테스트"
+                data-tip-desc="공식 URDF·STL의 관절 연동을 확인합니다. 슬라이더는 화면 자세만 바꾸며 실제 장비 명령·위치 회신·센서 배치와 연결되지 않습니다.">AG95 MODEL</span>
+              <div class="mh-metrics">
+                <span class="mh-pair"
+                  data-tip-title="FRONT — TOP (3D 시점 회전: 0°~90°)"
+                  data-tip-desc="[설명] 중앙 3D 뷰의 관찰 각도를 정면(FRONT, 0°)에서 상단 평면(TOP, 90°)까지 회전합니다.&#10;[활용법] 상하 방향(dy) 이동을 보려면 FRONT로, 전후 깊이 방향(dx) 이동을 보려면 TOP으로 조절하세요.">FRONT <input type="range" id="sliderCamPitch" min="0" max="90" step="1" value="35" style="width:68px; vertical-align:middle; margin:0 4px;"> TOP</span>
+                <span class="mh-sep">|</span>
+                <strong class="fixed-cnt" id="strokeLabel"
+                  data-tip-title="평균 전단 이동량 (counts)"
+                  data-tip-desc="[설명] 현재 스캔 주기(10ms, 100Hz)에서 검출된 좌·우 센서 어레이의 평균 전단 이동량(counts)입니다.&#10;[활용법] 파지된 물체에 슬립이 발생하는 순간 수치가 상승하며, 정지 시 0 cnt로 복귀합니다.">0 cnt</strong>
+              </div>
+            </div>
+
+            <div class="center-3d-well">
+              <canvas id="canvasGripperModel" aria-label="공식 AG95 그리퍼 3D 모델. 드래그하여 회전하고 관절 슬라이더로 개폐합니다. 선택한 링크의 면을 클릭하면 6방향 정면 보기로 맞춥니다."></canvas>
+              <canvas id="canvasCenter3D" width="460" height="460" hidden></canvas>
+              <p id="gripperModelStatus" class="model-status" role="status">공식 모델 불러오는 중…</p>
+            </div>
+            <div class="model-controls">
+              <label for="gripperViewMode">보기</label>
+              <select id="gripperViewMode">
+                <option value="model">공식 모델</option>
+                <option value="cutaway">센서 단면</option>
+              </select>
+              <span class="model-test-badge">화면 테스트 · 실물 제어 없음</span>
+              <label class="joint-label" for="sliderGripperJoint">주관절 q</label>
+              <input id="sliderGripperJoint" type="range" min="0" max="0.6524" step="0.0001" value="0" disabled aria-describedby="gripperModelHint">
+              <output id="gripperJointValue" for="sliderGripperJoint">0.0000 rad</output>
+              <label for="gripperLinkSelect">링크 강조</label>
+              <select id="gripperLinkSelect" class="model-link-select" disabled aria-describedby="gripperLinkHint">
+                <option value="">전체 보기</option>
+              </select>
+              <p id="gripperLinkHint">선택 링크만 불투명 · 면 클릭: 로컬 ±X / ±Y / ±Z 정면 보기</p>
+              <p id="gripperModelHint">개방 쪽 ← → 닫힘 쪽 · 드래그 회전 / 휠 확대 · 센서 표면 미포함</p>
+            </div>
+
+            <!-- Slip Detection & Auto-Grip Feedback Bar -->
+            <div class="slip-control-strip">
+              <div class="slip-status-group"
+                data-tip-title="SLIP STATUS — 실시간 미끄러짐 감지 상태"
+                data-tip-desc="[설명] 전단 변위(counts)가 설정된 슬립 임계값(기본 12 cnt)을 초과하면 즉시 SLIP을 감지하고 파지력 보정을 트리거합니다.&#10;[활용법] STABLE(안정), SLIP(미끄러짐 감지 및 보정), Z-ERR(통신/유격 오류), E-STOP(긴급 정지) 상태를 표시합니다.">
+                <span class="slip-badge" id="slipStateBadge">STABLE</span>
+              </div>
+
+              <div class="grip-control-group">
+                <label class="swiss-toggle"
+                  data-tip-title="Auto-Grip — 파지력 자동 증강 및 완만 감쇠 (Hold & Slow Relaxation)"
+                  data-tip-desc="[설명] 미끄러짐(SLIP)이 감지되면 즉시 파지력을 단계별로 상승시키고, dx/dy가 650ms 이상 안정(STABLE) 상태를 유지하면 기준 파지력(25%)으로 서서히 복귀합니다.&#10;[활용법] 자동 피드백 제어를 검증할 때 켜고(ON), 수동으로만 파지력을 고정할 때는 끕니다(OFF).">
+                  <input type="checkbox" id="chkAutoGrip" checked>
+                  <span class="toggle-box"></span>
+                  <span>Auto-Grip</span>
+                </label>
+
+                <div class="grip-stepper"
+                  data-tip-title="GRIP FORCE — 목표 파지력 출력 (%)"
+                  data-tip-desc="[설명] 그리퍼 액추에이터로 명령되는 목표 파지력(0~100%)입니다.&#10;[활용법] 슬립 발생 시 자동 상승 후 안정되면 기준값으로 서서히 내려오며, - / + 버튼으로 기준 파지력을 직접 설정할 수 있습니다.">
+                  <button type="button" class="mini-step-btn" id="btnGripDec">−</button>
+                  <strong class="fixed-grip" id="gripForceVal">25%</strong>
+                  <button type="button" class="mini-step-btn" id="btnGripInc">+</button>
+                </div>
+              </div>
+            </div>
+
+            <!-- Dual Waveform Trace: Shear (cnt) + Grip Force (%) -->
+            <div class="recorder-box"
+              data-tip-title="TRACE — 전단 이동량 파형 (counts/scan)"
+              data-tip-desc="[설명] 주황색 실선(SHEAR)은 순간 미끄러짐 이동량을, 회백색 실선(GRIP)은 슬립 감지 즉시 상승하는 그리퍼 파지력 출력을 나타냅니다.&#10;[활용법] 슬립 발생 시점과 파지력 보정 응답의 상관관계를 실시간으로 분석합니다.">
+              <div class="rec-header">
+                <span>TRACE · COUNTS</span>
+                <div class="rec-key">
+                  <span class="key-item"><i class="swatch-orange"></i>SHEAR (cnt)</span>
+                  <span class="key-item"><i class="swatch-white"></i>GRIP (%)</span>
+                </div>
+              </div>
+              <canvas id="canvasTrend" width="380" height="72"></canvas>
+            </div>
+          </article>
+
+          <!-- RIGHT PAD -->
+          <article class="inst-module" id="gpadR">
+            <div class="module-header">
+              <span class="mh-title fixed-title" id="rightPadTitle"
+                data-tip-title="RIGHT — 우측 전단 센서 어레이"
+                data-tip-desc="[설명] 우측 핑거팁 내측에 장착된 광학식 전단 센서 어레이의 타일별 상대 이동량(dx, dy)과 벡터 화살표를 표시합니다.&#10;[활용법] 각 센서 타일 위를 마우스로 드래그하여 개별 센서의 전단 응답을 확인하세요.">RIGHT (2×2)</span>
+              <div class="mh-metrics"
+                data-tip-title="우측 피크 이동량 (counts)"
+                data-tip-desc="[설명] 우측 어레이에서 검출된 최대 전단 상대 이동량(counts, -2048~2047)입니다.&#10;[활용법] 좌측 수치와 비교하여 양쪽 접촉면의 슬립 균형을 확인합니다.">
+                <strong class="fixed-cnt" id="rightMagVal">0 cnt</strong>
+              </div>
+            </div>
+
+            <div class="module-canvas-well">
+              <canvas id="canvasRight" width="600" height="600"></canvas>
+            </div>
+          </article>
+        </div>
+
+        <!-- WORKSPACE B: Intuitive Hand Layout -->
+        <div class="stage-grid-hand hidden" id="workspaceHand">
+          <article class="inst-module hand-silhouette-module">
+            <div class="module-header">
+              <span class="mh-title"
+                data-tip-title="HAND — 로봇 손 센서 맵"
+                data-tip-desc="[설명] 5개 손가락 끝단(D1~D5)과 손바닥(PALM) 센서 위치를 손 모양 그대로 표시합니다.&#10;[활용법] 손 모양 위의 각 센서 패드를 직접 드래그하거나 우측의 D1~D5 및 PALM 패드를 드래그하면 실시간 연동됩니다.">HAND</span>
+              <strong class="fixed-cnt" id="handPeakTotal">0 cnt</strong>
+            </div>
+            <div class="orca-drawing-well">
+              <canvas id="canvasHandModel" aria-label="공식 ORCA v2 왼손 3D 모델. 관절을 선택하고 슬라이더로 움직입니다. 링크 선택 후 면을 클릭하면 부드럽게 정면으로 이동합니다."></canvas>
+              <p id="handModelStatus" class="model-status" role="status">HAND 선택 시 공식 왼손 모델을 불러옵니다.</p>
+              <svg id="svgOrcaHand" viewBox="0 0 300 360" class="ink-svg" hidden>
+                <g fill="#12141A" stroke="#2C313D" stroke-width="1.4" stroke-linejoin="round">
+                  <path d="M 92 180 L 218 180 L 224 288 L 188 326 L 116 326 L 84 270 Z"/>
+                  <path d="M 84 248 L 40 205 L 26 152 L 52 142 L 72 188 L 96 212 Z"/>
+                  <rect x="94" y="52" width="24" height="120" rx="11"/>
+                  <rect x="128" y="34" width="24" height="138" rx="11"/>
+                  <rect x="162" y="48" width="24" height="124" rx="11"/>
+                  <rect x="196" y="76" width="22" height="96" rx="10"/>
+                </g>
+
+                <g stroke="#1F232C" stroke-width="1">
+                  <line x1="94" y1="92" x2="118" y2="92"/><line x1="94" y1="128" x2="118" y2="128"/>
+                  <line x1="128" y1="78" x2="152" y2="78"/><line x1="128" y1="120" x2="152" y2="120"/>
+                  <line x1="162" y1="88" x2="186" y2="88"/><line x1="162" y1="126" x2="186" y2="126"/>
+                  <line x1="196" y1="108" x2="218" y2="108"/><line x1="196" y1="138" x2="218" y2="138"/>
+                  <line x1="36" y1="180" x2="60" y2="168"/>
+                </g>
+
+                <g id="orcaPadsSvg">
+                  <rect x="31" y="146" width="18" height="26" rx="2" class="orca-zone" data-pad="thumb_tip" fill="#181B22" stroke="#3E4554" stroke-width="1.2"/>
+                  <rect x="98" y="56" width="16" height="28" rx="2" class="orca-zone" data-pad="index_tip" fill="#181B22" stroke="#3E4554" stroke-width="1.2"/>
+                  <rect x="132" y="38" width="16" height="28" rx="2" class="orca-zone" data-pad="middle_tip" fill="#181B22" stroke="#3E4554" stroke-width="1.2"/>
+                  <rect x="166" y="52" width="16" height="28" rx="2" class="orca-zone" data-pad="ring_tip" fill="#181B22" stroke="#3E4554" stroke-width="1.2"/>
+                  <rect x="199" y="80" width="16" height="26" rx="2" class="orca-zone" data-pad="pinky_tip" fill="#181B22" stroke="#3E4554" stroke-width="1.2"/>
+                  <rect x="108" y="198" width="94" height="72" rx="2" class="orca-zone" data-pad="palm_center" fill="#181B22" stroke="#3E4554" stroke-width="1.2"/>
+                </g>
+
+                <g font-family="SFMono-Regular, Consolas, monospace" font-size="10" font-weight="700" fill="#7C8596" text-anchor="middle" pointer-events="none">
+                  <text x="40" y="136">D1</text>
+                  <text x="106" y="44">D2</text>
+                  <text x="140" y="26">D3</text>
+                  <text x="174" y="40">D4</text>
+                  <text x="207" y="68">D5</text>
+                  <text x="155" y="238" fill="#5E6675">PALM</text>
+                </g>
+              </svg>
+            </div>
+            <div class="model-controls">
+              <label for="handViewMode">보기</label>
+              <select id="handViewMode"><option value="model">ORCA v2 왼손</option><option value="cutaway">센서 도식</option></select>
+              <span class="model-test-badge">화면 테스트 · 실물 제어 없음</span>
+              <label for="handJointSelect">관절 선택</label>
+              <select id="handJointSelect" class="model-link-select" disabled></select>
+              <fieldset id="handJointControls" class="model-joint-controls" disabled><legend>관절 q</legend></fieldset>
+              <label for="handLinkSelect">링크 강조</label>
+              <select id="handLinkSelect" class="model-link-select" disabled><option value="">전체 보기</option></select>
+              <label for="sliderHandCamPitch">FRONT–TOP</label>
+              <input id="sliderHandCamPitch" type="range" min="0" max="90" value="35">
+              <span>0°–90°</span>
+              <p id="handModelHint">부위별 모든 관절 조절 · q 번호는 손목/손가락 뿌리에서 손끝 순서 · 드래그 회전 / 휠 확대</p>
+            </div>
+          </article>
+
+          <div class="orca-right-stack">
+            <div class="orca-five-row">
+              <article class="inst-module hand-pad-card" data-pad-card="thumb_tip">
+                <div class="module-header">
+                  <span class="mh-title">D1</span>
+                  <strong class="fixed-cnt mh-mini" id="val_thumb_tip">0 cnt</strong>
+                </div>
+                <div class="module-canvas-well finger-well">
+                  <canvas id="canvas_thumb_tip" width="360" height="360"></canvas>
+                </div>
+              </article>
+
+              <article class="inst-module hand-pad-card" data-pad-card="index_tip">
+                <div class="module-header">
+                  <span class="mh-title">D2</span>
+                  <strong class="fixed-cnt mh-mini" id="val_index_tip">0 cnt</strong>
+                </div>
+                <div class="module-canvas-well finger-well">
+                  <canvas id="canvas_index_tip" width="360" height="360"></canvas>
+                </div>
+              </article>
+
+              <article class="inst-module hand-pad-card" data-pad-card="middle_tip">
+                <div class="module-header">
+                  <span class="mh-title">D3</span>
+                  <strong class="fixed-cnt mh-mini" id="val_middle_tip">0 cnt</strong>
+                </div>
+                <div class="module-canvas-well finger-well">
+                  <canvas id="canvas_middle_tip" width="360" height="360"></canvas>
+                </div>
+              </article>
+
+              <article class="inst-module hand-pad-card" data-pad-card="ring_tip">
+                <div class="module-header">
+                  <span class="mh-title">D4</span>
+                  <strong class="fixed-cnt mh-mini" id="val_ring_tip">0 cnt</strong>
+                </div>
+                <div class="module-canvas-well finger-well">
+                  <canvas id="canvas_ring_tip" width="360" height="360"></canvas>
+                </div>
+              </article>
+
+              <article class="inst-module hand-pad-card" data-pad-card="pinky_tip">
+                <div class="module-header">
+                  <span class="mh-title">D5</span>
+                  <strong class="fixed-cnt mh-mini" id="val_pinky_tip">0 cnt</strong>
+                </div>
+                <div class="module-canvas-well finger-well">
+                  <canvas id="canvas_pinky_tip" width="360" height="360"></canvas>
+                </div>
+              </article>
+            </div>
+
+            <article class="inst-module palm-module hand-pad-card" data-pad-card="palm_center">
+              <div class="module-header">
+                <span class="mh-title" id="palmPadTitle">PALM (4×2)</span>
+                <div class="mh-metrics">
+                  <strong class="fixed-cnt" id="val_palm_center">0 cnt</strong>
+                </div>
+              </div>
+              <div class="module-canvas-well palm-well">
+                <canvas id="canvas_palm_center" width="840" height="420"></canvas>
+              </div>
+            </article>
+          </div>
+        </div>
+      </main>
+
+      <!-- Bottom Bar: Multimodal Channel Readouts + CSV Logger / Playback -->
+      <footer class="row-dock">
+        <div class="dock-multimodal"
+          data-tip-title="MULTIMODAL CHANNELS — 다종 촉각센서 통합 수신 채널"
+          data-tip-desc="[설명] 전단력(SHEAR) 및 확장 채널인 압력(PRESS), 진동(VIB), 온도(TEMP) 센서 데이터를 통합 표시합니다.&#10;[활용법] 시리얼 패킷 또는 window.TactileBridge.pushMultimodal({ pressure, vibration, temp }) 호출 시 즉시 수치가 갱신됩니다.">
+          <div class="mm-cell active">
+            <span class="mm-name">SHEAR</span>
+            <strong class="mm-val" id="mmValShear">0 cnt</strong>
+          </div>
+          <div class="mm-cell" id="mmSlotPressure">
+            <span class="mm-name">PRESS</span>
+            <strong class="mm-val" id="mmValPressure">-- kPa</strong>
+          </div>
+          <div class="mm-cell" id="mmSlotVibration">
+            <span class="mm-name">VIB</span>
+            <strong class="mm-val" id="mmValVibration">-- Hz</strong>
+          </div>
+          <div class="mm-cell" id="mmSlotTemp">
+            <span class="mm-name">TEMP</span>
+            <strong class="mm-val" id="mmValTemp">-- °C</strong>
+          </div>
+        </div>
+
+        <div class="dock-logger"
+          data-tip-title="DATA LOGGER & PLAYBACK — 센서/제어 이력 기록 및 재생"
+          data-tip-desc="[설명] 미끄러짐 발생 전후의 센서 데이터(dx, dy, slip, grip_force, 멀티모달 채널)를 실시간 녹화(REC)하고 CSV로 저장하거나 타임라인 슬라이더로 재생(PLAY)합니다.&#10;[활용법] REC를 눌러 기록한 뒤 PLAY 또는 슬라이더를 움직여 미끄러짐 순간을 프레임 단위로 재분석하세요.">
+          <button type="button" class="dock-btn" id="btnRecToggle">REC</button>
+          <span class="dock-counter" id="recCountLabel">0000f</span>
+          <button type="button" class="dock-btn" id="btnPlayToggle" disabled>PLAY</button>
+          <input type="range" id="sliderPlayback" min="0" max="0" value="0" disabled class="dock-scrubber">
+          <button type="button" class="dock-btn" id="btnExportCsv" disabled>SAVE CSV</button>
+          <button type="button" class="dock-btn" id="btnImportCsv">LOAD CSV</button>
+          <input type="file" id="fileImportCsv" accept=".csv" class="hidden">
+        </div>
+      </footer>
+    </div>
+  </div>
+
+  <!-- Setup Modal -->
+  <dialog id="configModal" closedby="any" aria-labelledby="cfgTitle" class="swiss-dialog">
+    <form method="dialog" id="configForm">
+      <div class="dlg-bar">
+        <span id="cfgTitle">SETUP</span>
+        <button type="button" class="dlg-x" id="btnCloseCfg">✕</button>
+      </div>
+
+      <div class="dlg-content">
+        <div class="field-group"
+          data-tip-title="SERIAL LINK — 센서 수신 전용"
+          data-tip-desc="[설명] 아두이노가 출력하는 센서 CSV를 수신하며 장비 명령은 전송하지 않습니다.&#10;[활용법] Arduino 시리얼 모니터를 닫고 921600 baud → PORT CONNECT → 연결한 USB COM 포트를 선택하세요. 4채널 센서 하나는 LEFT 2×2에 표시됩니다.">
+          <label class="field-title" for="selectBaudRate">SERIAL · SENSOR ONLY</label>
+          <div class="inline-row">
+            <select id="selectBaudRate" class="swiss-select" style="max-width:140px;">
+              <option value="921600" selected>921600 baud</option>
+              <option value="115200">115200 baud</option>
+              <option value="2000000">2000000 baud</option>
+            </select>
+            <button type="button" class="mech-btn" id="btnSerialConnect">PORT CONNECT</button>
+            <span class="serial-LastCmd" id="lastTxCmdLabel">TX: IDLE</span>
+          </div>
+          <p>센서 1개 · 4채널 → LEFT 2×2 / RIGHT 미연결 · 장비 명령 송신 없음</p>
+        </div>
+
+        <div class="field-group"
+          data-tip-title="ARRAY — 센서 배열 크기 (독립 타일 동작)"
+          data-tip-desc="[설명] 1×1부터 8×8까지 배열 크기를 선택합니다.&#10;[활용법] 모든 배열 크기에서 각 타일은 인접 타일과 뭉개지지 않고 2×2와 동일하게 독립적인 센서 셀로 동작합니다.">
+          <span class="field-title" id="arrayGroupLabel">ARRAY</span>
+          <div class="seg-bar full" id="resSelectGroup" role="group" aria-labelledby="arrayGroupLabel">
+            <button type="button" class="seg-opt" data-res="1">1×1</button>
+            <button type="button" class="seg-opt active" data-res="2">2×2</button>
+            <button type="button" class="seg-opt" data-res="4">4×4</button>
+            <button type="button" class="seg-opt" data-res="6">6×6</button>
+            <button type="button" class="seg-opt" data-res="8">8×8</button>
+          </div>
+        </div>
+
+        <div class="field-group"
+          data-tip-title="SLIP THRESHOLD — 이동 증가 후보 기준 (counts/scan)"
+          data-tip-desc="[설명] 센서 수신 중에는 노이즈를 제거한 채널의 최대 이동량을 이 값과 비교합니다. 설정한 횟수만큼 연속 초과하면 PC에서 SLIP 후보로 표시합니다. 실제 미끄러짐 확정이나 장비 명령을 뜻하지 않습니다.">
+          <div class="inline-row" style="justify-content:space-between;">
+            <label class="field-title" for="sliderSlipThresh">SLIP THRESHOLD</label>
+            <strong class="fixed-cnt" id="valSlipThresh" style="font-size:11.5px;">12 cnt</strong>
+          </div>
+          <input type="range" id="sliderSlipThresh" min="4" max="3000" step="1" value="12" style="width:100%;">
+        </div>
+
+        <div class="field-group">
+          <span class="field-title">SENSOR SIGNAL · RAW / FILTERED</span>
+          <div class="inline-row" style="gap:12px; flex-wrap:wrap;">
+            <label class="swiss-toggle">
+              <input type="checkbox" id="chkSensorFilter" checked>
+              <span class="toggle-box"></span><span>Noise filter</span>
+            </label>
+            <button type="button" class="mech-btn" id="btnCalibrateNoise">3초 정지 보정</button>
+            <strong class="fixed-cnt" id="sensorSampleRate">0 Hz</strong>
+          </div>
+          <div class="inline-row" style="gap:18px; flex-wrap:wrap; margin-top:10px;">
+            <span>원시 최대 <strong id="sensorRawPeak">0 cnt</strong></span>
+            <span>처리 최대 <strong id="sensorFilteredPeak">0 cnt</strong></span>
+            <span>연속 <strong id="sensorConfirmCount">0 / 3</strong></span>
+            <span>후보 이벤트 <strong id="sensorEventCount">0</strong></span>
+          </div>
+          <p id="sensorNoiseProfile">미보정 · 센서를 가만히 두고 정지 보정을 실행하세요.</p>
+          <p>작은 흔들림은 제거하고 단발성 튐은 확정하지 않습니다. 원시값은 유지하며, 읽기 실패는 노이즈로 학습하지 않습니다.</p>
+        </div>
+
+        <div class="field-group"
+          data-tip-title="PACKET INJECT — CSV / JSON 프레임 수동 주입"
+          data-tip-desc="[설명] 하드웨어 미연결 상태에서 6열/21열 CSV 또는 멀티모달 JSON 패킷 파서를 테스트합니다.&#10;[활용법] 시리얼 출력 라인을 입력하고 적용을 누르면 즉시 반영됩니다.">
+          <label class="field-title" for="csvInputLine">PACKET INJECT (CSV / JSON)</label>
+          <div class="inline-row">
+            <input type="text" id="csvInputLine" class="swiss-select" value="12340, -18, 6, 142, 37, 91, 14, -9, 140, 38, 93, -12, 11, 144, 36, 90, 8, 15, 141, 37, 92">
+            <button type="button" class="mech-btn" id="btnApplyCsv">적용</button>
+          </div>
+        </div>
+
+        <div class="field-group"
+          data-tip-title="COLOR & DISPLAY — 컬러맵 및 표시 옵션"
+          data-tip-desc="[설명] 히트맵 컬러 스케일과 벡터 화살표(Vectors), 타일 경계(Tiles), Z축 읽기 실패 대체값(0,0,0,0,255) 테스트를 설정합니다.">
+          <label class="field-title" for="selectColormap">COLOR & DISPLAY</label>
+          <div class="inline-row" style="gap:12px; flex-wrap:wrap;">
+            <select id="selectColormap" class="swiss-select" style="max-width:130px;">
+              <option value="swiss_thermal">Thermal</option>
+              <option value="ink_density">Monochrome</option>
+              <option value="viridis">Viridis</option>
+            </select>
+            <label class="swiss-toggle">
+              <input type="checkbox" id="chkArrows" checked>
+              <span class="toggle-box"></span>
+              <span>Vectors</span>
+            </label>
+            <label class="swiss-toggle">
+              <input type="checkbox" id="chkNodes" checked>
+              <span class="toggle-box"></span>
+              <span>Tiles</span>
+            </label>
+            <label class="swiss-toggle">
+              <input type="checkbox" id="chkSimReadFail">
+              <span class="toggle-box"></span>
+              <span>Z-Noise</span>
+            </label>
+          </div>
+        </div>
+      </div>
+
+      <div class="dlg-bottom">
+        <button type="submit" class="mech-btn primary">DONE</button>
+      </div>
+    </form>
+  </dialog>
+
+  <!-- Explicit WebSerial port selection, above SETUP while requestPort is pending. -->
+  <dialog id="serialPortModal" class="swiss-dialog port-dialog"
+    aria-labelledby="serialPortTitle" aria-describedby="serialPortHint">
+    <form method="dialog" id="serialPortForm">
+      <div class="dlg-bar">
+        <span id="serialPortTitle">센서 포트 선택</span>
+        <button type="button" class="dlg-x" id="btnCloseSerialPort" aria-label="포트 선택 취소">✕</button>
+      </div>
+      <div class="dlg-content">
+        <p id="serialPortHint">연결할 센서의 포트를 선택하세요. 연결 시 보드가 재시작될 수 있습니다.</p>
+        <span class="field-title" id="serialPortListTitle">사용 가능한 포트</span>
+        <div class="port-list" id="serialPortList" role="radiogroup" aria-labelledby="serialPortListTitle"></div>
+        <p id="serialPortEmpty" role="status" hidden>사용 가능한 포트가 없습니다. USB 연결을 확인하세요. 새 포트는 자동으로 표시됩니다.</p>
+      </div>
+      <div class="dlg-bottom port-actions">
+        <button type="button" class="mech-btn" id="btnCancelSerialPort" autofocus>취소</button>
+        <button type="submit" class="mech-btn primary" id="btnConfirmSerialPort" disabled>연결</button>
+      </div>
+    </form>
+  </dialog>
+
+  <!-- Hover Description Overlay -->
+  <div id="hoverOverlay" class="hover-overlay hidden" role="tooltip" aria-hidden="true">
+    <div class="ho-title" id="hoTitle"></div>
+    <div class="ho-desc" id="hoDesc"></div>
+  </div>
+
+  <script src="signal-filter.js"></script>
+  <script src="serial-port-picker.js"></script>
+  <script src="app.js"></script>
+  <script src="gripper-model.bundle.js"></script>
+</body>
+</html>

@@ -1,0 +1,21 @@
+{
+  "schemaVersion": 1,
+  "fixtures": [
+    { "csv": "normal-1ch.csv", "config": "normal-1ch.config.json", "expected": "normal-1ch.expected.json" },
+    { "csv": "normal-4ch.csv", "config": "normal-4ch.config.json", "expected": "normal-4ch.expected.json" },
+    { "csv": "normal-8ch.csv", "config": "normal-8ch.config.json", "expected": "normal-8ch.expected.json" }
+  ],
+  "scenarios": [
+    { "id": "lf-whole", "lineEnding": "LF", "mode": "whole" },
+    { "id": "lf-boundaries", "lineEnding": "LF", "mode": "boundaries" },
+    { "id": "lf-fixed", "lineEnding": "LF", "mode": "fixed-bytes", "chunkBytes": 7 },
+    { "id": "lf-multiline", "lineEnding": "LF", "mode": "row-batches", "rowsPerChunk": 3 },
+    { "id": "lf-gap", "lineEnding": "LF", "mode": "row-batches", "rowsPerChunk": 1, "gapMs": 250, "gapAfterChunk": 2 },
+    { "id": "crlf-whole", "lineEnding": "CRLF", "mode": "whole" },
+    { "id": "crlf-boundaries", "lineEnding": "CRLF", "mode": "boundaries" },
+    { "id": "crlf-fixed", "lineEnding": "CRLF", "mode": "fixed-bytes", "chunkBytes": 7 },
+    { "id": "crlf-multiline", "lineEnding": "CRLF", "mode": "row-batches", "rowsPerChunk": 3 },
+    { "id": "crlf-gap", "lineEnding": "CRLF", "mode": "row-batches", "rowsPerChunk": 1, "gapMs": 250, "gapAfterChunk": 2 },
+    { "id": "crlf-between", "lineEnding": "CRLF", "mode": "crlf-split" }
+  ]
+}

@@ -1,0 +1,164 @@
+@import 'tailwindcss';
+/* 글꼴 파일은 fonts.ts에서 불러오고, 선택한 글꼴은 --f로 바뀐다 */
+
+/* 택로봇 네이비 브랜드. 면은 두 가지(본 화면 흰색, 사이드바 옅은 회청색)만 쓰고
+   테두리 박스 대신 여백으로 나눈다. 색은 이상 상태에서만 강하게. */
+:root {
+  --surface: #ffffff;
+  --side: #f5f7fa;
+  --panel: #ffffff;
+  --panel-2: #eef1f5;
+  --line: #e1e5eb;
+  --faint: #edf0f4;
+  --fg: #16233b;
+  --muted: #6b7686;
+  --brand: #1d3157;
+  --on-brand: #ffffff;
+  --ok: #2b8550;
+  --ok-bg: #e2f1e7;
+  --warn: #a86e00;
+  --warn-bg: #f8e7bd;
+  --slip: #c42d27;
+  --slip-bg: #f8dcd9;
+  --fault: #5a636e;
+  --fault-bg: #e6e9ed;
+  --metal: #aab3bf;
+  --s0: #1d3157;
+  --s1: #1a8f9b;
+  --s2: #8a46c2;
+  --s3: #8a95a5;
+  --f: 'IBM Plex Sans KR', 'Malgun Gothic', system-ui, sans-serif;
+  color-scheme: light;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --surface: #141922;
+    --side: #10141b;
+    --panel: #141922;
+    --panel-2: #1f2631;
+    --line: #2a3240;
+    --faint: #1f2631;
+    --fg: #e4e9f1;
+    --muted: #8b96a7;
+    --brand: #a9bde4;
+    --on-brand: #0f1a2e;
+    --ok: #4cbc7e;
+    --ok-bg: #173022;
+    --warn: #e6aa3c;
+    --warn-bg: #3a2c0d;
+    --slip: #ff6a60;
+    --slip-bg: #3d1714;
+    --fault: #9aa3ae;
+    --fault-bg: #232933;
+    --metal: #4c5664;
+    --s0: #a9bde4;
+    --s1: #45c0ca;
+    --s2: #c08ff0;
+    --s3: #a3aebb;
+    color-scheme: dark;
+  }
+}
+
+@theme inline {
+  --color-background: var(--surface);
+  --color-foreground: var(--fg);
+  --color-sidebar: var(--side);
+  --color-muted: var(--panel-2);
+  --color-muted-foreground: var(--muted);
+  --color-border: var(--line);
+  --color-input: var(--line);
+  --color-ring: var(--brand);
+  --color-primary: var(--brand);
+  --color-primary-foreground: var(--on-brand);
+  --color-popover: var(--surface);
+  --color-popover-foreground: var(--fg);
+  --color-ok: var(--ok);
+  --color-ok-bg: var(--ok-bg);
+  --color-warn: var(--warn);
+  --color-warn-bg: var(--warn-bg);
+  --color-slip: var(--slip);
+  --color-slip-bg: var(--slip-bg);
+  --color-fault: var(--fault);
+  --color-fault-bg: var(--fault-bg);
+  --font-sans: var(--f);
+}
+
+html,
+body,
+#root {
+  height: 100%;
+  margin: 0;
+}
+body {
+  background: var(--surface);
+  color: var(--fg);
+  font-family: var(--f);
+  font-size: 14px;
+  line-height: 1.5;
+  font-variant-numeric: tabular-nums;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* 캔버스는 부모 크기를 꽉 채운다 */
+.cwrap {
+  position: relative;
+  flex: 1;
+  min-height: 0;
+}
+.cwrap > canvas,
+.cwrap > .uplot {
+  position: absolute;
+  inset: 0;
+}
+
+/* 상태 줄: 평상시 투명, 이상 상태에서만 색 */
+.strip {
+  transition:
+    background-color 0.25s,
+    color 0.25s;
+}
+.strip.ok .word {
+  color: var(--ok);
+}
+.strip.idle .word {
+  color: var(--muted);
+}
+.strip.warn {
+  background: var(--warn-bg);
+}
+.strip.warn .word {
+  color: var(--warn);
+}
+.strip.slip {
+  background: var(--slip);
+  color: #fff;
+}
+.strip.slip .word,
+.strip.slip .metric b {
+  color: #fff;
+}
+.strip.slip .metric span {
+  color: rgba(255, 255, 255, 0.75);
+}
+.strip.fault {
+  background: var(--fault-bg);
+}
+
+@keyframes evin {
+  from {
+    background: color-mix(in srgb, var(--brand) 10%, transparent);
+  }
+  to {
+    background: transparent;
+  }
+}
+.ev-new {
+  animation: evin 0.5s ease-out;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * {
+    transition: none !important;
+    animation: none !important;
+  }
+}
